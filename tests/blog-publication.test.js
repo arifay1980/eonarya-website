@@ -168,7 +168,7 @@ test("workflow adayı doğrulamadan final başarı yazmaz ve hata halinde öncek
   const verifyIndex = workflow.indexOf("Canlı public çıktıyı doğrula");
   const finalizeIndex = workflow.indexOf("Başarılı sonucu kesinleştir");
   assert.ok(verifyIndex > 0 && finalizeIndex > verifyIndex);
-  assert.match(workflow, /concurrency:\s+[\s\S]*group: eonarya-blog-publication[\s\S]*cancel-in-progress: false/);
+  assert.match(workflow, /concurrency:\s+[\s\S]*group: eonarya-pages[\s\S]*cancel-in-progress: false/);
   assert.match(workflow, /Başarısız adaydan önceki public sürüme dön/);
   assert.match(workflow, /artifact_name: github-pages-previous/);
   assert.doesNotMatch(workflow, /manifest|publication_jobs|deployment_jobs/);
