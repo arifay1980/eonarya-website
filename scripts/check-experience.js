@@ -5,7 +5,15 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 const root = path.resolve(__dirname, '..');
-const appRoot = path.resolve(process.env.EONARYA_APP_ROOT || path.join(root, '..', 'Eonarya'));
+const { uygulamaKokuZorunlu } = require('./kardes-uygulama');
+
+let appRoot;
+try {
+  appRoot = uygulamaKokuZorunlu();
+} catch (error) {
+  console.error(`✗ ${error.message}`);
+  process.exit(1);
+}
 const privatePages = ['mesaj.html', 'bilgi.html', 'onay.html', 'onay-hatirlatma.html', 'tercihler.html'];
 const publicPages = ['index.html'];
 const legalPages = ['gizlilik.html', 'kullanim-sartlari.html', 'aydinlatma.html', 'kvkk.html', 'ucuncu-kisi-aydinlatma.html', 'cerez-politikasi.html'];

@@ -11,7 +11,8 @@ const path = require('node:path');
 const { senkronize, CEREZ_BAGLANTISI, MANIFEST_GORELI } = require('../scripts/sync-legal-content.js');
 
 const websiteRoot = path.resolve(__dirname, '..');
-const appRoot = path.resolve(process.env.EONARYA_APP_ROOT || path.join(websiteRoot, '..', 'Eonarya'));
+const { uygulamaKoku } = require('../scripts/kardes-uygulama');
+const appRoot = uygulamaKoku();
 const contractsKaynagi = fs.readFileSync(path.join(appRoot, 'services', 'contracts.js'), 'utf8');
 const dogrulama = require(path.join(appRoot, 'scripts', 'hukuki-surum-dogrulama.cjs'));
 const defter = dogrulama.defteriOku(appRoot);

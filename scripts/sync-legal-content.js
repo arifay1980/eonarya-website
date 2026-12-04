@@ -10,7 +10,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const websiteRootVarsayilan = path.resolve(__dirname, '..');
-const appRootVarsayilan = path.resolve(process.env.EONARYA_APP_ROOT || path.join(websiteRootVarsayilan, '..', 'Eonarya'));
+const { uygulamaKoku } = require('./kardes-uygulama');
+
+const appRootVarsayilan = uygulamaKoku();
 const MANIFEST_GORELI = path.join('generated', 'legal-parity-manifest.json');
 const SAYFA_ALT_BASLIKLARI = /^(Kimlik bilgileri|İletişim bilgileri|Eonarya içindeki rol ve ilişki bilgileri|Teslimat ve işlem bilgileri|Hayattayım Protokolü kapsamında|Teknik ve güvenlik kayıtları|Mesaj ve içerik alıcısıysanız|Plan veya hatırlatma alıcısıysanız|Güvenilir Kişiyseniz|Onay Grubu üyesiyseniz|Tüm üçüncü kişiler bakımından)$/;
 const CEREZ_BAGLANTISI = '<a href="/cerez-politikasi.html">Çerez Politikası</a>';

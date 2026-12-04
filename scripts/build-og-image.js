@@ -5,7 +5,15 @@
 const path = require('node:path');
 
 const websiteRoot = path.resolve(__dirname, '..');
-const appRoot = path.resolve(process.env.EONARYA_APP_ROOT || path.join(websiteRoot, '..', 'Eonarya'));
+const { uygulamaKokuZorunlu } = require('./kardes-uygulama');
+
+let appRoot;
+try {
+  appRoot = uygulamaKokuZorunlu();
+} catch (error) {
+  console.error(`✗ ${error.message}`);
+  process.exit(1);
+}
 const sharp = require(path.join(appRoot, 'node_modules', 'sharp'));
 const FONT_DIR = path.join(appRoot, 'node_modules', '@expo-google-fonts', 'manrope');
 

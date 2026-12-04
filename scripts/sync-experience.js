@@ -5,7 +5,15 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 
 const websiteRoot = path.resolve(__dirname, '..');
-const appRoot = path.resolve(process.env.EONARYA_APP_ROOT || path.join(websiteRoot, '..', 'Eonarya'));
+const { uygulamaKokuZorunlu, satirSonuLf } = require('./kardes-uygulama');
+
+let appRoot;
+try {
+  appRoot = uygulamaKokuZorunlu();
+} catch (error) {
+  console.error(`✗ ${error.message}`);
+  process.exit(1);
+}
 const checkOnly = process.argv.includes('--check');
 const sharp = require(path.join(appRoot, 'node_modules', 'sharp'));
 
@@ -58,6 +66,8 @@ function buildCss(tokens) {
 function assertOrWrite(file, buffer) {
   const current = fs.existsSync(file) ? fs.readFileSync(file) : null;
   if (current?.equals(buffer)) return;
+  // Metin çıktısı yalnız satır sonunda farklıysa (Windows CRLF kopyası) güncel sayılır ve yeniden yazılmaz.
+  if (current && !file.endsWith('.png') && satirSonuLf(current).equals(buffer)) return;
   if (checkOnly) throw new Error(`Senkron dışı çıktı: ${path.relative(websiteRoot, file)}`);
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, buffer);
@@ -71,8 +81,9 @@ async function resizedPng(sourcePath, width) {
 }
 
 async function main() {
-  const tokensRaw = fs.readFileSync(source.tokens);
-  const contentRaw = fs.readFileSync(source.content);
+  // Kaynak özeti satır sonundan bağımsızdır; aynı commit Windows ve Linux'ta aynı manifesti üretir.
+  const tokensRaw = satirSonuLf(fs.readFileSync(source.tokens));
+  const contentRaw = satirSonuLf(fs.readFileSync(source.content));
   const tokens = readJson(source.tokens);
   const content = readJson(source.content);
 

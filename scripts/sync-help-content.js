@@ -13,6 +13,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { uygulamaKokuZorunlu, satirSonuLf } = require('./kardes-uygulama');
 
 function requireFromEither(pkg, appRepoDir) {
   try {
@@ -24,7 +25,7 @@ function requireFromEither(pkg, appRepoDir) {
     } catch (e2) {
       throw new Error(
         `'${pkg}' bulunamadı. Ya eonarya-website içinde 'npm install' çalıştırın ` +
-        `ya da EONARYA_APP_REPO ortam değişkeninin (varsayılan: kardeş '../Eonarya' klasörü) ` +
+        `ya da EONARYA_APP_ROOT ortam değişkeninin (varsayılan: kardeş '../Eonarya' klasörü) ` +
         `geçerli bir Eonarya uygulama reposu checkout'una işaret ettiğinden emin olun.\n` +
         `Denenen yollar: require('${pkg}'), '${fallback}'`
       );
@@ -32,13 +33,11 @@ function requireFromEither(pkg, appRepoDir) {
   }
 }
 
-const APP_REPO = process.env.EONARYA_APP_REPO
-  ? path.resolve(process.env.EONARYA_APP_REPO)
-  : path.resolve(__dirname, '../../Eonarya');
-
-if (!fs.existsSync(APP_REPO)) {
-  console.error(`HATA: Uygulama reposu bulunamadı: ${APP_REPO}`);
-  console.error(`EONARYA_APP_REPO ortam değişkeniyle doğru yolu belirtin.`);
+let APP_REPO;
+try {
+  APP_REPO = uygulamaKokuZorunlu();
+} catch (error) {
+  console.error(`HATA: ${error.message}`);
   process.exit(1);
 }
 
@@ -245,7 +244,7 @@ function main() {
   if (!fs.existsSync(YARDIM_HTML)) {
     throw new Error(`yardim.html bulunamadı (önce sayfa şablonu oluşturulmalı): ${YARDIM_HTML}`);
   }
-  let html = fs.readFileSync(YARDIM_HTML, 'utf8');
+  let html = satirSonuLf(fs.readFileSync(YARDIM_HTML, 'utf8'));
   const startIdx = html.indexOf(START);
   const endIdx = html.indexOf(END);
   if (startIdx === -1 || endIdx === -1) {
@@ -263,8 +262,9 @@ function main() {
 
   const outputJson = JSON.stringify(payload, null, 2) + '\n';
   if (CHECK_ONLY) {
-    const mevcutJson = fs.existsSync(OUTPUT_JSON) ? fs.readFileSync(OUTPUT_JSON, 'utf8') : '';
-    const mevcutHtml = fs.readFileSync(YARDIM_HTML, 'utf8');
+    // Satır sonundan bağımsız: Windows CRLF kopyası içerik aynıyken FAIL vermez.
+    const mevcutJson = satirSonuLf(fs.existsSync(OUTPUT_JSON) ? fs.readFileSync(OUTPUT_JSON, 'utf8') : '');
+    const mevcutHtml = satirSonuLf(fs.readFileSync(YARDIM_HTML, 'utf8'));
     if (mevcutJson !== outputJson || mevcutHtml !== html) {
       throw new Error('Yardım Merkezi çıktıları canonical kaynaklarla eşleşmiyor. npm run sync:help çalıştırın.');
     }

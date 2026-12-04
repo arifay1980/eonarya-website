@@ -16,13 +16,18 @@ C:\Arif\Eonarya\Eonarya            (uygulama reposu)
 C:\Arif\Eonarya\eonarya-website    (bu repo)
 ```
 
-Farklı bir yerdeyse yardım senkronu için `EONARYA_APP_REPO`, deneyim senkronu
-için `EONARYA_APP_ROOT` ortam değişkenini o checkout'un tam yoluna ayarlayın:
+Farklı bir yerdeyse bütün senkron/kontrol betikleri ve hukuki testler için tek değişken
+`EONARYA_APP_ROOT` o checkout'un tam yoluna ayarlanır (eski `EONARYA_APP_REPO` adı açık
+hatayla reddedilir). Yol çözümü tek yerde: `scripts/kardes-uygulama.js`. Depo bulunamazsa
+betikler ham modül hatası yerine ne yapılacağını söyleyen hatayla durur.
 
 ```bash
-EONARYA_APP_REPO=/path/to/Eonarya node scripts/sync-help-content.js
-EONARYA_APP_ROOT=/path/to/Eonarya node scripts/sync-experience.js
+EONARYA_APP_ROOT=/path/to/Eonarya npm run check:help
+EONARYA_APP_ROOT=/path/to/Eonarya npm run check:experience
 ```
+
+Karşılaştırmalar ve kaynak özetleri satır sonundan bağımsızdır: Windows'ta `core.autocrlf=true`
+kopyası içerik aynıyken FAIL vermez, aynı commit Windows ve Linux'ta aynı manifesti üretir.
 
 Script'ler `@babel/parser` ve `@babel/traverse` kullanır (kaynak dosyayı hiç
 `require`/`import` **etmeden**, yalnızca AST üzerinden okur — bu yüzden uygulamanın
