@@ -222,7 +222,7 @@
 </main>
 
 <script src="/generated/experience-content.js"></script>
-<script src="/assets/private-shell.js"></script>
+<script src="/assets/private-shell.js?v=20261210"></script>
 <script>
   const EDGE  = 'https://jvakvxaadntxzrbxrzcx.supabase.co/functions/v1/get-approval-intro';
   const PRIVATE_PARAMS = window.EonaryaPrivate.captureSensitiveParams(['token', 'ot', 'confirm']);
@@ -267,7 +267,7 @@
     }
     if (!token) { gosterHata('token_eksik'); return; }
     try {
-      const res  = await fetch(EDGE + '?token=' + encodeURIComponent(token));
+      const res  = await window.EonaryaPrivate.readWithToken(EDGE, { token });
       const data = await res.json();
 
       if (!data.ok) { gosterHata(data.hata); return; }
@@ -275,7 +275,7 @@
       doldur(data.sender_name || 'Eonarya');
 
       document.getElementById('footerOptOut').innerHTML =
-        '<a href="tercihler.html?token=' + encodeURIComponent(token) + '">Mesaj Tercihleri</a>';
+        '<a href="tercihler.html#token=' + encodeURIComponent(token) + '">Mesaj Tercihleri</a>';
 
       goster('icerik');
     } catch {

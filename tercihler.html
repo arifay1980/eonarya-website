@@ -372,7 +372,7 @@
 </main>
 
 <script src="/generated/experience-content.js"></script>
-<script src="/assets/private-shell.js"></script>
+<script src="/assets/private-shell.js?v=20261210"></script>
 <script>
   const OPT_OUT_EDGE = 'https://jvakvxaadntxzrbxrzcx.supabase.co/functions/v1/message-opt-out';
   const CONTACT_EDGE = 'https://jvakvxaadntxzrbxrzcx.supabase.co/functions/v1/recipient-contact-update';
@@ -438,7 +438,7 @@
 
   async function confirmBilgiGetir() {
     try {
-      const res  = await fetch(CONTACT_EDGE + '?confirm=' + encodeURIComponent(confirmAdim) + '&token=' + encodeURIComponent(token));
+      const res  = await window.EonaryaPrivate.readWithToken(CONTACT_EDGE, { confirm: confirmAdim, token });
       const data = await res.json();
       if (!data.ok) { gosterHata(data.hata); return; }
 
@@ -483,7 +483,7 @@
     }
     if (!token) { gosterHata('token_eksik'); return; }
     try {
-      const res  = await fetch(OPT_OUT_EDGE + '?token=' + encodeURIComponent(token));
+      const res  = await window.EonaryaPrivate.readWithToken(OPT_OUT_EDGE, { token });
       const data = await res.json();
 
       if (!data.ok) { gosterHata(data.hata); return; }

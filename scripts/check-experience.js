@@ -211,6 +211,7 @@ const fakeHistory = {
 const fakeDocument = { body: {}, querySelectorAll: () => [] };
 const context = {
   URL,
+  URLSearchParams,
   window: { location: fakeLocation, history: fakeHistory, EONARYA_EXPERIENCE: {} },
   document: fakeDocument,
   MutationObserver: class { observe() {} },

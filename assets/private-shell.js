@@ -3,14 +3,27 @@
 
   const experience = window.EONARYA_EXPERIENCE || {};
 
+  // URL-TOKEN-PARCA-20261210: yeni e-posta bağlantıları token'ı parça (`#token=…`) olarak taşır; parça sunucuya,
+  // CDN erişim kaydına ve yönlendirmelere gitmez. Gönderilmiş eski bağlantılar sorgu (`?token=…`) biçimindedir
+  // ve süreleri boyunca okunmaya devam eder. Aynı ad iki yerde varsa parça önceliklidir. Okunan değerler adres
+  // çubuğundan silinir ve yalnız sekme geçmiş durumunda (history.state) tutulur; sayfa yenilense de çalışır.
   function captureSensitiveParams(names) {
     const url = new URL(window.location.href);
+    // Yalnız `ad=değer` biçimli parça okunur; düz bağlantı çapası (`#bolum`) olduğu gibi kalır.
+    const hashHam = url.hash.replace(/^#/, '');
+    const parcaParametreli = hashHam.includes('=');
+    const fragment = new URLSearchParams(parcaParametreli ? hashHam : '');
     const previous = (window.history.state && window.history.state.eonaryaPrivateParams) || {};
     const values = { ...previous };
     let changed = false;
 
     names.forEach((name) => {
-      if (url.searchParams.has(name)) {
+      if (fragment.has(name)) {
+        values[name] = fragment.get(name) || '';
+        fragment.delete(name);
+        url.searchParams.delete(name);
+        changed = true;
+      } else if (url.searchParams.has(name)) {
         values[name] = url.searchParams.get(name) || '';
         url.searchParams.delete(name);
         changed = true;
@@ -20,10 +33,21 @@
     });
 
     if (changed) {
+      const kalanParca = parcaParametreli ? fragment.toString() : hashHam;
       const nextState = { ...(window.history.state || {}), eonaryaPrivateParams: values };
-      window.history.replaceState(nextState, '', `${url.pathname}${url.search}${url.hash}`);
+      window.history.replaceState(nextState, '', `${url.pathname}${url.search}${kalanParca ? '#' + kalanParca : ''}`);
     }
     return values;
+  }
+
+  // URL-TOKEN-GOVDE-20261210: token'lı okuma isteği adres satırına yazılmaz; Edge'e POST gövdesiyle gider
+  // (Supabase Edge erişim logu sorgu dizesini saklar, gövdeyi saklamaz). Yanıt nesnesi fetch ile aynıdır.
+  function readWithToken(endpoint, fields) {
+    return window.fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ eylem: 'oku', ...fields }),
+    });
   }
 
   function hydrateSharedContent() {
@@ -71,7 +95,7 @@
     });
   });
 
-  window.EonaryaPrivate = Object.freeze({ captureSensitiveParams });
+  window.EonaryaPrivate = Object.freeze({ captureSensitiveParams, readWithToken });
   hydrateSharedContent();
   navigationGuard.observe(document.body, { childList: true, subtree: true });
 })();
