@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="/assets/consent.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Privacy Policy — Eonarya</title>
+  <meta name="description" content="How Eonarya processes, stores and protects your personal data.">
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    a{text-decoration:none;color:inherit}
+
+    :root{
+      --lav-300:#B9A4F2;
+      --bg:#FBFAFE;
+      --surface:#FFFFFF;
+      --ink:#16121F;
+      --ink-soft:#534E61;
+      --ink-faint:#938DA6;
+      --line:#ECE6F7;
+      --d-bg:#0A0713;
+      --d-ink:#F4EFFF;
+      --d-ink-soft:#BCB1D8;
+      --d-ink-faint:#8479A6;
+      --d-line:rgba(180,150,255,.16);
+      --accent:#6D4CFF;
+      --font-head:'Manrope';
+      --font-body:'Manrope',-apple-system,system-ui,sans-serif;
+      --wrap:1180px;
+    }
+
+    body{font-family:var(--font-body);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+    .wrap{max-width:var(--wrap);margin:0 auto;padding:0 40px}
+
+    /* Nav */
+    .nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(251,250,254,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    .nav-inner{max-width:var(--wrap);margin:0 auto;padding:18px 40px;display:flex;align-items:center;gap:32px}
+    .brand{display:flex;align-items:center;gap:11px}
+    .brand-word{font-family:'Jost',sans-serif;font-weight:400;letter-spacing:.42em;font-size:16px;text-indent:.42em;color:var(--ink)}
+    .nav-links{display:flex;gap:30px;margin-left:auto}
+    .nav-links a{font-size:14.5px;font-weight:500;color:var(--ink-soft);transition:color .25s}
+    .nav-links a:hover{color:var(--ink)}
+
+    /* Hero */
+    .page-hero{padding:130px 40px 56px;background:var(--d-bg);text-align:center}
+    .page-hero-label{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--lav-300);margin-bottom:14px}
+    .page-hero h1{font-family:var(--font-head),sans-serif;font-size:clamp(26px,4vw,40px);font-weight:700;color:var(--d-ink);letter-spacing:-.02em;line-height:1.2}
+    .page-hero-meta{margin-top:14px;font-size:13.5px;color:var(--d-ink-faint)}
+
+    /* Content */
+    .content{max-width:720px;margin:0 auto;padding:64px 40px 100px}
+    .doc-section{margin-top:44px}
+    .doc-section:first-child{margin-top:0}
+    .doc-section-title{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:18px}
+    .doc-body{font-size:15px;line-height:1.8;color:var(--ink-soft);margin-bottom:10px}
+    .doc-lead{font-size:15px;line-height:1.8;color:var(--ink-soft);margin-bottom:6px}
+    .doc-bullets{list-style:none;padding:0;margin-bottom:10px}
+    .doc-bullets li{display:flex;gap:12px;font-size:15px;line-height:1.8;color:var(--ink-soft);margin-bottom:4px}
+    .doc-bullets li::before{content:'';display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--ink-faint);margin-top:13px;flex-shrink:0}
+
+    /* Footer */
+    .footer{background:#070411;color:var(--d-ink);padding:80px 0 40px}
+    .footer-inner{display:flex;justify-content:space-between;align-items:flex-start;gap:40px;flex-wrap:wrap;padding-bottom:48px;border-bottom:1px solid var(--d-line)}
+    .footer-brand .brand-word{color:#fff;font-size:22px;letter-spacing:.46em;text-indent:.46em}
+    .footer-tagline{margin-top:16px;font-family:'Jost',sans-serif;font-weight:300;font-size:15px;letter-spacing:.06em;color:var(--lav-300)}
+    .footer-links{display:flex;flex-wrap:wrap;gap:14px 34px}
+    .footer-links a{font-size:14.5px;color:var(--d-ink-soft);transition:color .25s}
+    .footer-links a:hover{color:#fff}
+    .footer-base{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-top:30px}
+    .footer-mail{font-size:14.5px;color:var(--d-ink-soft);transition:color .25s}
+    .footer-mail:hover{color:var(--lav-300)}
+    .footer-copy{font-size:13.5px;color:var(--d-ink-faint)}
+
+    @media(max-width:700px){
+      .nav-inner{padding:16px 20px}
+      .nav-links{display:none}
+      .page-hero{padding:120px 20px 48px}
+      .content{padding:48px 20px 80px}
+      .wrap{padding:0 20px}
+      .footer-inner{flex-direction:column}
+      .footer-base{flex-direction:column;align-items:flex-start}
+    }
+  </style>
+  <link rel="stylesheet" href="/assets/page-shell.css">
+  <link rel="stylesheet" href="/assets/experience-tokens.css">
+  <link rel="stylesheet" href="/assets/footer-family.css">
+  <link rel="stylesheet" href="/assets/consent.css">
+</head>
+<body data-footer-variant="legal">
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/en/" aria-label="Eonarya home">
+      <img class="brand-logo" src="/assets/brand/logo-dark.png" width="720" height="86" alt="Eonarya">
+    </a>
+    <nav class="nav-links" aria-label="Main sections">
+      <a href="/en/#urun">What is Eonarya?</a>
+      <a href="/en/#nasil">How It Works</a>
+      <a href="/en/#guven">Trust</a>
+      <a href="/en/#basla">Frequently Asked Questions</a>
+    </nav>
+  </div>
+</header>
+
+<section class="page-hero">
+  <p class="page-hero-label">Legal</p>
+  <h1>Privacy Policy</h1>
+  <p class="page-hero-meta">Last updated November 9, 2026</p>
+</section>
+
+<main class="content" data-legal-canonical="GIZLILIK_POLITIKASI">
+
+  <div class="doc-section">
+    <h2 class="doc-section-title">1. Purpose and Scope</h2>
+    <p class="doc-body">This Privacy Policy informs users, recipients, approval group members and other data subjects about personal data processed by the Eonarya mobile app and related services.</p>
+    <p class="doc-body">It explains which data is processed, why, on what legal grounds, who may receive it, how long it is retained and what rights data subjects have.</p>
+    <p class="doc-body">This Policy covers personal data processing only. The User Agreement separately governs app usage, delivery mechanisms, liability and other legal matters.</p>
+  </div>
+
+  <div class="doc-section">
+    <h2 class="doc-section-title">2. Nature of the Service</h2>
+    <p class="doc-body">The app is an experimental digital tool that helps users store messages and deliver them when specified conditions are met.</p>
+    <p class="doc-sub">The app:</p>
+    <ul class="doc-bullets">
+      <li>Does not provide a formal will preparation service</li>
+      <li>Does not give legal advice</li>
+      <li>Does not officially verify deaths</li>
+      <li>Does not provide a formal notification or legal document service</li>
+    </ul>
+  </div>
+
+  <div class="doc-section">
+    <h2 class="doc-section-title">3. Data Collected</h2>
+    <p class="doc-body">The following personal data may be processed through the app.</p>
+    <p class="doc-sub">Identity Information:</p>
+    <ul class="doc-bullets">
+      <li>First name</li>
+      <li>Last name</li>
+      <li>Date of birth</li>
+    </ul>
+    <p class="doc-sub">Identity Verification Data (NFC Identity Matching):</p>
+    <ul class="doc-bullets">
+      <li>First name, last name and date of birth (read on your device from the NFC chip of your Republic of Türkiye identity card and sent to Eonarya’s server for matching)</li>
+    </ul>
+    <p class="doc-sub">NFC Card Access Information:</p>
+    <ul class="doc-bullets">
+      <li>Document number, date of birth and expiration date (used only on your device to access the card chip. These are not sent to the server during standard NFC Identity Matching or permanently retained as part of the match record)</li>
+    </ul>
+    <p class="doc-body">In standard NFC Identity Matching, the app sends only the first name, last name and date of birth read from the chip to Eonarya’s server. The server decides whether they match the account details. Raw chip data, including DG1 and EF.SOD, the Turkish national identity number, card access information and card images are not sent. After a successful match, only a limited record of the match is retained, including its method and version, the identity declaration version and the time of acceptance. After unsuccessful attempts, the names of mismatched fields may be kept in a security log without the field values.</p>
+    <p class="doc-body">An active NFC identity match is a security requirement for deliveries to third parties selected by the user via channels such as email or SMS. The requirement reduces the risk of incorrect or unauthorized third-party delivery.</p>
+    <p class="doc-body">Identity Information Update is currently disabled. No name update process under this feature reads or processes raw DG1 and EF.SOD card data on the server. Standard NFC Identity Matching remains available and runs separately using the limited information described above.</p>
+    <p class="doc-sub">Contact Information:</p>
+    <ul class="doc-bullets">
+      <li>Email address</li>
+      <li>Phone number</li>
+    </ul>
+    <p class="doc-sub">User-Generated Content:</p>
+    <ul class="doc-bullets">
+      <li>Messages</li>
+      <li>Notes</li>
+      <li>Instructions</li>
+      <li>Files</li>
+      <li>Other content created by the user</li>
+    </ul>
+    <p class="doc-sub">Information About Third Parties Added by the User:</p>
+    <ul class="doc-bullets">
+      <li>First name</li>
+      <li>Last name</li>
+      <li>Phone number</li>
+      <li>Email address</li>
+      <li>Other contact information added by the user</li>
+    </ul>
+    <p class="doc-sub">Technical Data:</p>
+    <ul class="doc-bullets">
+      <li>Device information</li>
+      <li>App usage logs</li>
+      <li>IP information where necessary</li>
+      <li>Session logs</li>
+      <li>Security logs</li>
+      <li>Notification preferences</li>
+      <li>App settings</li>
+    </ul>
+    <p class="doc-body">If users include special categories of personal data in messages, that data may be processed only on their instructions and to provide the service.</p>
+  </div>
+
+  <div class="doc-section">
+    <h2 class="doc-section-title">4. Privacy of Message Content</h2>
+    <p class="doc-body">User-created messages may be personal and private.</p>
+    <p class="doc-sub">The Service Provider:</p>
+    <ul class="doc-bullets">
+      <li>Does not review message content</li>
+      <li>Does not check message content</li>
+      <li>Does not guarantee the accuracy of message content</li>
+    </ul>
+    <p class="doc-body">Message content is stored with restricted access and is accessible only to authorized system components.</p>
+    <p class="doc-body">Email, SMS and similar notifications from Eonarya do not carry message content. They are generated only for delivery, information or access. Message content can be viewed only through secure access methods provided by Eonarya.</p>
+  </div>
+
+  <div class="doc-section">
+    <h2 class="doc-section-title">5. Purposes of Processing</h2>
+    <p class="doc-sub">Personal data may be processed for the following purposes:</p>
+    <ul class="doc-bullets">
+      <li>Creating and managing user accounts</li>
+      <li>Performing identity verification (NFC Identity Matching)</li>
+      <li>Storing messages securely</li>
+      <li>Carrying out delivery processes set by the user</li>
+      <li>Operating the I’m Alive Protocol</li>
+      <li>Running approval group processes</li>
+      <li>Sending notifications and performing verifications</li>
+      <li>Creating secure access links</li>
+      <li>Preventing fraud and abuse</li>
+      <li>Maintaining information security</li>
+      <li>Analyzing technical problems and performance</li>
+      <li>Responding to support requests</li>
+      <li>Meeting regulatory obligations</li>
+      <li>Meeting evidentiary requirements in legal disputes</li>
+    </ul>
+    <p class="doc-body">In NFC Identity Matching, the first name, last name and date of birth read from the card on the device are matched against account details on the server. Processing is based on the data controller’s legitimate interests (KVKK Art. 5(2)(f)) to improve account security, reduce identity misuse and reduce incorrect or unauthorized third-party deliveries. This process does not constitute explicit consent under the KVKK. Other personal data is processed to establish or perform the contract for the service and meet regulatory obligations. The Privacy Notice explains these grounds in detail.</p>
+    <p class="doc-body">Personal data is not used for unrelated purposes.</p>
+  </div>
+
+  <div class="doc-section">
+    <h2 class="doc-section-title">6. Message Delivery System</h2>
+    <p class="doc-body">The app may start sending a message or notification automatically when system records indicate that a date, time, I’m Alive check, approval group process or other delivery condition set by the user has been met.</p>
+    <p class="doc-body">The process follows rules set in advance by the user.</p>
+    <p class="doc-sub">The Service Provider:</p>
+    <ul class="doc-bullets">
+      <li>does not officially verify whether the user is alive,</li>
+      <li>does not officially determine death, legal absence or similar legal status,</li>
+      <li>does not independently query civil registry or health records,</li>
+      <li>does not guarantee the accuracy of information from approval group members, and</li>
+      <li>does not make delivery decisions on behalf of the user.</li>
+    </ul>
+    <p class="doc-body">Processing of messages and notifications may be affected by user settings, infrastructure, communications providers and other technical conditions.</p>
+    <p class="doc-body">Delivery on a specific date, at a specific time or within a particular period is therefore not guaranteed.</p>
+  </div>
+
+  <div class="doc-section">
+    <h2 class="doc-section-title">7. People Added by Users</h2>
+    <p class="doc-body">Users may add third parties’ contact details for recipients, approval group members or other roles.</p>
+    <p class="doc-sub">The user declares that:</p>
+    <ul class="doc-bullets">
+      <li>they obtained this information lawfully,</li>
+      <li>they are authorized to share it, and</li>
+      <li>the information is accurate and current.</li>
+    </ul>
+    <p class="doc-sub">Information added may be used for:</p>
+    <ul class="doc-bullets">
+      <li>carrying out message delivery,</li>
+      <li>running approval processes,</li>
+      <li>security checks,</li>
+      <li>delivery verification, and</li>
+      <li>managing communication preferences.</li>
+    </ul>
+    <p class="doc-sub">The Service Provider:</p>
+    <ul class="doc-bullets">
+      <li>does not independently verify the identity of added contacts,</li>
+      <li>does not guarantee that contact details are current, and</li>
+      <li>is not directly responsible for information the user adds unlawfully.</li>
+    </ul>
+  </div>
+
+  <div class="doc-section">
+    <h2 class="doc-section-title">8. Data Security</h2>
+    <p class="doc-body">The Service Provider applies technical and administrative measures appropriate to the service to keep personal data secure.</p>
+    <p class="doc-sub">These may include, where necessary:</p>
+    <ul class="doc-bullets">
+      <li>access authorization,</li>
+      <li>identity verification,</li>
+      <li>secure connections,</li>
+      <li>encryption,</li>
+      <li>logging,</li>
+      <li>backups,</li>
+      <li>access restrictions, and</li>
+      <li>security monitoring.</li>
+    </ul>
+    <p class="doc-sub">Some risks cannot be eliminated entirely, including:</p>
+    <ul class="doc-bullets">
+      <li>cyberattacks,</li>
+      <li>communications infrastructure problems,</li>
+      <li>hardware failures,</li>
+      <li>third-party service outages,</li>
+      <li>internet-related problems, and</li>
+      <li>security vulnerabilities on users’ devices.</li>
+    </ul>
+    <p class="doc-body">The Service Provider evaluates security incidents under applicable law and applies the necessary technical measures.</p>
+  </div>
+
+  <div class="doc-section">
+    <h2 class="doc-section-title">9. Data Retention</h2>
+    <p class="doc-sub">Personal data may be retained:</p>
+    <ul class="doc-bullets">
+      <li>for as long as its processing purpose continues,</li>
+      <li>for periods required by applicable law, or</li>
+      <li>for as long as needed to meet evidentiary requirements in potential legal disputes.</li>
+    </ul>
+    <p class="doc-sub">When the processing purpose ends or there is no longer a retention requirement, personal data is:</p>
+    <ul class="doc-bullets">
+      <li>deleted,</li>
+      <li>destroyed,</li>
+      <li>anonymized, or</li>
+    </ul>
+    <p class="doc-body">disposed of under applicable law.</p>
+    <p class="doc-body">Records in backup systems may be retained for a limited time until technical deletion processes finish.</p>
+  </div>
+
+  <div class="doc-section">
+    <h2 class="doc-section-title">10. Data Sharing</h2>
+    <p class="doc-body">Personal data may be shared only as necessary to provide the service or fulfill legal obligations.</p>
+    <p class="doc-sub">For those purposes, it may be shared with:</p>
+    <ul class="doc-bullets">
+      <li>technical infrastructure providers,</li>
+      <li>data hosting providers,</li>
+      <li>communications providers,</li>
+      <li>security providers, and</li>
+      <li>public institutions and bodies with legal authority.</li>
+    </ul>
+    <p class="doc-body">Personal data is not sold to third parties. Sections 11 and 12 explain how advertising technologies in the iOS app process data.</p>
+  </div>
+
+  <div class="doc-section">
+    <h2 class="doc-section-title">11. Third-Party Services</h2>
+    <p class="doc-body">The app may rely on technical infrastructure, hosting, communications and similar third-party service providers.</p>
+    <p class="doc-body">The iOS app uses the Google Mobile Ads (AdMob) SDK to serve ads and Google Sign-In when a user chooses to sign in with Google. Their data processing depends on their functions and the providers’ technical practices.</p>
+    <p class="doc-body">Standard NFC Identity Matching uses no separate third-party identity verification service. Matching runs within Eonarya’s app and server process. The first name, last name and date of birth sent to the server may be processed by infrastructure and hosting services. Raw DG1 and EF.SOD card data is not sent to the server in standard matching.</p>
+    <p class="doc-body">Providers may be based in Türkiye or abroad. The service currently runs on a cloud hosting provider based abroad, so personal data is transferred abroad under Article 9 of the KVKK.</p>
+    <p class="doc-body">These providers may process or transfer personal data only as necessary to provide the service and in compliance with applicable law.</p>
+    <p class="doc-body">The Service Provider is taking the technical and administrative steps needed to bring transfers into compliance with the appropriate safeguards under the KVKK.</p>
+    <p class="doc-body">The Service Provider imposes reasonable data security obligations on the providers it works with.</p>
+  </div>
+
+  <div class="doc-section">
+    <h2 class="doc-section-title">12. Cookies and Tracking Technologies</h2>
+    <p class="doc-body">The Eonarya iOS app uses the Google Mobile Ads (AdMob) SDK to display ads. Initial requests use non-personalized ads. The advertising provider may still process data. Depending on the functions and technical conditions, the SDK may process app or ad interactions, device or app identifiers, approximate location derived from IP addresses, and performance and diagnostic data. Choosing non-personalized ads alone does not rule out third-party SDK data collection or tracking across users.</p>
+    <p class="doc-body">The app stores session information securely on the device. Session storage and data processing by the ad provider’s SDK are separate activities. Message content and session keys are not intentionally included in ad requests.</p>
+    <p class="doc-body">The public eonarya.com website may use Google Analytics only with explicit consent and independently of the app. Its purpose is to understand general public page usage and performance. Google Analytics is not used in sensitive areas such as private access, message viewing or approvals.</p>
+    <p class="doc-body">For details about analytics cookies, user preferences and data excluded from Google Analytics, see the <a href="/en/cerez-politikasi.html">Cookie Policy</a>.</p>
+  </div>
+
+  <div class="doc-section">
+    <h2 class="doc-section-title">13. Responsibility for Emotional and Social Impact</h2>
+    <p class="doc-body">Messages sent through the app may have emotional or social effects on recipients. These effects depend entirely on the user who created the message. The Service Provider cannot be held responsible for them.</p>
+  </div>
+
+  <div class="doc-section">
+    <h2 class="doc-section-title">14. Communication Preferences and Stopping Notifications</h2>
+    <p class="doc-body">People who receive messages or notifications through Eonarya can use Eonarya’s communication preference tools to stop future deliveries and notifications. Once they do so, no new delivery or notification processes will be carried out for them.</p>
+  </div>
+
+  <div class="doc-section">
+    <h2 class="doc-section-title">15. Rights of Data Subjects</h2>
+    <p class="doc-body">Data subjects may exercise their rights under applicable data protection law.</p>
+    <p class="doc-sub">These include the right to:</p>
+    <ul class="doc-bullets">
+      <li>learn whether personal data is processed,</li>
+      <li>request information about personal data processed,</li>
+      <li>request correction of incomplete or inaccurate data,</li>
+      <li>request deletion, destruction or anonymization when legal conditions are met,</li>
+      <li>object to processing, and</li>
+      <li>exercise other remedies available under law.</li>
+    </ul>
+    <p class="doc-body">These rights are subject to the procedures and requirements of applicable law.</p>
+  </div>
+
+  <div class="doc-section">
+    <h2 class="doc-section-title">16. Policy Changes</h2>
+    <p class="doc-body">The Service Provider may update this Policy to reflect changes in law, technical requirements or the service.</p>
+    <p class="doc-body">Users are informed through appropriate channels before material changes take effect.</p>
+    <p class="doc-body">The current Privacy Policy remains available in the app.</p>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <img class="footer-brand-logo" src="/assets/brand/logo-light.png" width="720" height="86" alt="Eonarya">
+      <p class="footer-tagline">LEAVE IT BEYOND TIME</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/en/gizlilik.html">Privacy Policy</a>
+      <a href="/en/kullanim-sartlari.html">Terms of Use</a>
+      <a href="/en/kvkk.html">KVKK</a>
+      <a href="/en/aydinlatma.html">Privacy Notice</a>
+      <a href="/en/yardim.html">Help Center</a>
+      <a href="/en/yardim.html#destek">Contact</a>
+
+      <a href="/en/cerez-politikasi.html" data-cookie-settings>Cookie Settings</a></nav>
+  </div>
+  <div class="wrap footer-base">
+    <a href="mailto:destek@eonarya.com" class="footer-mail">destek@eonarya.com</a>
+    <span class="footer-copy">© Eonarya</span>
+  </div>
+</footer>
+
+</body>
+</html>

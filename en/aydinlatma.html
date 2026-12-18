@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="/assets/consent.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Privacy Notice — Eonarya</title>
+  <meta name="description" content="Eonarya’s notice on processing personal data.">
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    a{text-decoration:none;color:inherit}
+
+    :root{
+      --lav-300:#B9A4F2;
+      --bg:#FBFAFE;
+      --ink:#16121F;
+      --ink-soft:#534E61;
+      --ink-faint:#938DA6;
+      --line:#ECE6F7;
+      --d-bg:#0A0713;
+      --d-ink:#F4EFFF;
+      --d-ink-soft:#BCB1D8;
+      --d-ink-faint:#8479A6;
+      --d-line:rgba(180,150,255,.16);
+      --accent:#6D4CFF;
+      --font-head:'Manrope';
+      --font-body:'Manrope',-apple-system,system-ui,sans-serif;
+      --wrap:1180px;
+    }
+
+    body{font-family:var(--font-body);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+    .wrap{max-width:var(--wrap);margin:0 auto;padding:0 40px}
+
+    .nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(251,250,254,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    .nav-inner{max-width:var(--wrap);margin:0 auto;padding:18px 40px;display:flex;align-items:center;gap:32px}
+    .brand{display:flex;align-items:center;gap:11px}
+    .brand-word{font-family:'Jost',sans-serif;font-weight:400;letter-spacing:.42em;font-size:16px;text-indent:.42em;color:var(--ink)}
+    .nav-links{display:flex;gap:30px;margin-left:auto}
+    .nav-links a{font-size:14.5px;font-weight:500;color:var(--ink-soft);transition:color .25s}
+    .nav-links a:hover{color:var(--ink)}
+
+    .page-hero{padding:130px 40px 56px;background:var(--d-bg);text-align:center}
+    .page-hero-label{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--lav-300);margin-bottom:14px}
+    .page-hero h1{font-family:var(--font-head),sans-serif;font-size:clamp(26px,4vw,40px);font-weight:700;color:var(--d-ink);letter-spacing:-.02em;line-height:1.2}
+    .page-hero-meta{margin-top:14px;font-size:13.5px;color:var(--d-ink-faint)}
+
+    .content{max-width:720px;margin:0 auto;padding:64px 40px 100px}
+    .doc-section{margin-top:44px}
+    .doc-section:first-child{margin-top:0}
+    .doc-section-title{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:18px}
+    .doc-body{font-size:15px;line-height:1.8;color:var(--ink-soft);margin-bottom:10px}
+    .doc-lead{font-size:15px;line-height:1.8;color:var(--ink-soft);margin-bottom:6px}
+    .doc-sub{font-size:14px;font-weight:600;color:var(--ink);margin-top:16px;margin-bottom:6px}
+    .doc-bullets{list-style:none;padding:0;margin-bottom:10px}
+    .doc-bullets li{display:flex;gap:12px;font-size:15px;line-height:1.8;color:var(--ink-soft);margin-bottom:4px}
+    .doc-bullets li::before{content:'';display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--ink-faint);margin-top:13px;flex-shrink:0}
+    .contact-block{background:#F4F1FC;border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:14px 18px;margin-top:12px;font-size:14.5px;color:var(--ink-soft);line-height:1.7}
+    .contact-block a{color:var(--accent);font-weight:500}
+
+    .footer{background:#070411;color:var(--d-ink);padding:80px 0 40px}
+    .footer-inner{display:flex;justify-content:space-between;align-items:flex-start;gap:40px;flex-wrap:wrap;padding-bottom:48px;border-bottom:1px solid var(--d-line)}
+    .footer-brand .brand-word{color:#fff;font-size:22px;letter-spacing:.46em;text-indent:.46em}
+    .footer-tagline{margin-top:16px;font-family:'Jost',sans-serif;font-weight:300;font-size:15px;letter-spacing:.06em;color:var(--lav-300)}
+    .footer-links{display:flex;flex-wrap:wrap;gap:14px 34px}
+    .footer-links a{font-size:14.5px;color:var(--d-ink-soft);transition:color .25s}
+    .footer-links a:hover{color:#fff}
+    .footer-base{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-top:30px}
+    .footer-mail{font-size:14.5px;color:var(--d-ink-soft);transition:color .25s}
+    .footer-mail:hover{color:var(--lav-300)}
+    .footer-copy{font-size:13.5px;color:var(--d-ink-faint)}
+
+    @media(max-width:700px){
+      .nav-inner{padding:16px 20px}
+      .nav-links{display:none}
+      .page-hero{padding:120px 20px 48px}
+      .content{padding:48px 20px 80px}
+      .wrap{padding:0 20px}
+      .footer-inner{flex-direction:column}
+      .footer-base{flex-direction:column;align-items:flex-start}
+    }
+  </style>
+  <link rel="stylesheet" href="/assets/page-shell.css">
+  <link rel="stylesheet" href="/assets/experience-tokens.css">
+  <link rel="stylesheet" href="/assets/footer-family.css">
+  <link rel="stylesheet" href="/assets/consent.css">
+</head>
+<body data-footer-variant="legal">
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/en/" aria-label="Eonarya home">
+      <img class="brand-logo" src="/assets/brand/logo-dark.png" width="720" height="86" alt="Eonarya">
+    </a>
+    <nav class="nav-links" aria-label="Main sections">
+      <a href="/en/#urun">What is Eonarya?</a>
+      <a href="/en/#nasil">How It Works</a>
+      <a href="/en/#guven">Trust</a>
+      <a href="/en/#basla">Frequently Asked Questions</a>
+    </nav>
+  </div>
+</header>
+
+<section class="page-hero">
+  <p class="page-hero-label">Legal</p>
+  <h1>Privacy Notice</h1>
+  <p class="page-hero-meta">On the Processing of Personal Data · September 27, 2026</p>
+</section>
+
+<main class="content" data-legal-canonical="AYDINLATMA_METNI">
+
+  <div class="doc-section">
+    <h2 class="doc-section-title">1. Data Controller</h2>
+    <p class="doc-body">The Service Provider identified below prepared this Privacy Notice as the data controller for personal data processed through the Eonarya mobile app under Personal Data Protection Law No. 6698 (&quot;KVKK&quot;).</p>
+    <p class="doc-body">Data Controller: Arif Yıldırım</p>
+    <p class="doc-body">Service / Brand: Eonarya</p>
+    <p class="doc-body">Email: eonarya@eonarya.com</p>
+    <p class="doc-body">Web: eonarya.com</p>
+    <p class="doc-body">Eonarya is operated by the individual listed above until a company is established. This information will be updated if a company is established or the data controller’s structure changes.</p>
+    <p class="doc-body">This Notice explains what personal data is processed about users, people users add to the system and other data subjects whose data is processed through the app, and the purposes and legal grounds for that processing.</p>
+  </div>
+
+  <div class="doc-section">
+    <h2 class="doc-section-title">2. Personal Data Processed</h2>
+    <p class="doc-body">The following personal data may be processed when the app is used.</p>
+    <p class="doc-sub">Identity Information:</p>
+    <ul class="doc-bullets">
+      <li>First name</li>
+      <li>Last name</li>
+      <li>Date of birth</li>
+    </ul>
+    <p class="doc-sub">Identity Verification Data (NFC Identity Matching):</p>
+    <ul class="doc-bullets">
+      <li>First name, last name and date of birth (read on your device from the NFC chip of your Republic of Türkiye identity card and sent to Eonarya’s server for matching)</li>
+    </ul>
+    <p class="doc-sub">NFC Card Access Information:</p>
+    <ul class="doc-bullets">
+      <li>Document number, date of birth and expiration date (used only on your device to access the card chip. These are not sent to the server during standard NFC Identity Matching or permanently retained as part of the match record)</li>
+    </ul>
+    <p class="doc-body">In standard NFC Identity Matching, the app sends only the first name, last name and date of birth read from the chip to Eonarya’s server. The server decides whether they match the account details. Raw chip data, including DG1 and EF.SOD, the Turkish national identity number, card access information and card images are not sent. After a successful match, only a limited record of the match is retained, including its method and version, the identity declaration version and the time of acceptance. After unsuccessful attempts, the names of mismatched fields may be kept in a security log without the field values.</p>
+    <p class="doc-body">An active NFC identity match is a security requirement for deliveries to third parties selected by the user via channels such as email or SMS. The requirement reduces the risk of incorrect or unauthorized third-party delivery.</p>
+    <p class="doc-body">Identity Information Update is currently disabled. No name update process under this feature reads or processes raw DG1 and EF.SOD card data on the server. Standard NFC Identity Matching remains available and runs separately using the limited information described above.</p>
+    <p class="doc-sub">Contact Information:</p>
+    <ul class="doc-bullets">
+      <li>Email address</li>
+      <li>Phone number</li>
+    </ul>
+    <p class="doc-sub">User-Generated Content:</p>
+    <ul class="doc-bullets">
+      <li>Message content</li>
+      <li>Notes</li>
+      <li>Instructions</li>
+      <li>Other text content created by the user</li>
+    </ul>
+    <p class="doc-sub">Information About People Added by the User:</p>
+    <ul class="doc-bullets">
+      <li>Contact name</li>
+      <li>Email address</li>
+      <li>Phone number</li>
+    </ul>
+    <p class="doc-sub">Technical Data:</p>
+    <ul class="doc-bullets">
+      <li>Device information</li>
+      <li>App usage data</li>
+      <li>App settings</li>
+    </ul>
+  </div>
+
+  <div class="doc-section">
+    <h2 class="doc-section-title">3. Purposes of Processing Personal Data</h2>
+    <p class="doc-sub">Personal data may be processed for the following purposes:</p>
+    <ul class="doc-bullets">
+      <li>Creating and managing user accounts</li>
+      <li>Performing identity verification (NFC Identity Matching)</li>
+      <li>Reducing the risk of incorrect or unauthorized third-party delivery</li>
+      <li>Operating the app</li>
+      <li>Storing messages and notes created by users</li>
+      <li>Delivering messages to people chosen by users</li>
+      <li>Operating automated message triggers</li>
+      <li>Keeping the app secure</li>
+      <li>Identifying and resolving technical issues</li>
+      <li>Providing user support</li>
+      <li>Meeting legal obligations</li>
+    </ul>
+  </div>
+
+  <div class="doc-section">
+    <h2 class="doc-section-title">4. Transfer of Personal Data</h2>
+    <p class="doc-sub">Personal data may be transferred, only to the extent necessary to fulfill the purposes stated in this Notice, to:</p>
+    <ul class="doc-bullets">
+      <li>email and notification service providers,</li>
+      <li>SMS and communications service providers,</li>
+      <li>cloud infrastructure, data hosting and security providers,</li>
+      <li>technical support and operations providers, and</li>
+      <li>public institutions and bodies with legal authority.</li>
+    </ul>
+    <p class="doc-body">The first name, last name and date of birth sent to the server during standard NFC Identity Matching may be processed using Eonarya’s server, cloud infrastructure and data hosting services for identity matching. No separate third-party identity verification service is used. Raw DG1 and EF.SOD data, the Turkish national identity number and card access information are not sent to the server in standard matching.</p>
+    <p class="doc-body">The service currently uses a cloud hosting provider based abroad, so your personal data is transferred abroad under Article 9 of the KVKK. The Service Provider is taking the administrative and technical steps needed to bring this transfer into compliance with the KVKK’s appropriate safeguards, including the standard contract published by the Board. Completion depends on the outcome of the relevant administrative procedures.</p>
+    <p class="doc-body">Personal data is not transferred to third parties outside these circumstances.</p>
+  </div>
+
+  <div class="doc-section">
+    <h2 class="doc-section-title">5. How Personal Data Is Collected and the Legal Grounds</h2>
+    <p class="doc-sub">Personal data is collected electronically through:</p>
+    <ul class="doc-bullets">
+      <li>information entered by the user in the mobile app,</li>
+      <li>first name, last name and date of birth read on the device from a Republic of Türkiye identity card chip during NFC Identity Matching initiated by the user,</li>
+      <li>document number, date of birth and expiration date entered by the user to access the card chip via NFC,</li>
+      <li>technical data generated while using the app, and</li>
+      <li>user settings and preferences.</li>
+    </ul>
+    <p class="doc-body">Personal data relating to account creation, message storage and delivery processes chosen by the user is processed because it directly relates to establishing and performing a contract (KVKK Art. 5(2)(c)) or because processing is expressly prescribed by law or necessary to meet a legal obligation (KVKK Art. 5(2)(a) and 5(2)(ç)).</p>
+    <p class="doc-body">NFC Identity Matching compares the first name, last name and date of birth with account details on the basis of the data controller’s legitimate interests (KVKK Art. 5(2)(f)). Its purposes are improving account and delivery security, reducing identity misuse and preventing incorrect or unauthorized third-party delivery. The user initiates NFC Identity Matching voluntarily. This does not constitute explicit consent under the KVKK, and this processing does not rely on explicit consent.</p>
+  </div>
+
+  <div class="doc-section">
+    <h2 class="doc-section-title">6. Data of Third Parties Added by Users</h2>
+    <p class="doc-body">Users may add third parties’ names, email addresses, phone numbers and similar contact information to the system through the app.</p>
+    <p class="doc-body">People added to the system do not have to use the app.</p>
+    <p class="doc-sub">This information may be processed for:</p>
+    <ul class="doc-bullets">
+      <li>creating messages,</li>
+      <li>carrying out delivery plans,</li>
+      <li>sending notifications,</li>
+      <li>keeping deliveries secure,</li>
+      <li>managing communication preferences, and</li>
+      <li>carrying out approval processes.</li>
+    </ul>
+    <p class="doc-body">The Service Provider does not verify the accuracy of contact information users provide or whether users are authorized to share it.</p>
+    <p class="doc-body">Users declare that they obtained the personal data added to the system lawfully and are authorized to share it.</p>
+    <p class="doc-body">Third parties are informed under the KVKK to the extent required by applicable law and at the appropriate time.</p>
+  </div>
+
+  <div class="doc-section">
+    <h2 class="doc-section-title">7. Message Content and Automated Delivery</h2>
+    <p class="doc-body">Eonarya is a technical digital platform that stores user-created messages and delivers them according to preset triggers.</p>
+    <p class="doc-sub">The system may perform automated actions based on:</p>
+    <ul class="doc-bullets">
+      <li>specific dates,</li>
+      <li>time-based triggers such as birthdays,</li>
+      <li>the I’m Alive Protocol, and</li>
+      <li>approval processes set up by the user.</li>
+    </ul>
+    <p class="doc-sub">The Service Provider:</p>
+    <ul class="doc-bullets">
+      <li>does not verify whether the user is alive,</li>
+      <li>does not check official death records,</li>
+      <li>does not guarantee that rules created by users accurately reflect real-world events, and</li>
+      <li>does not make decisions on the user’s behalf.</li>
+    </ul>
+    <p class="doc-body">Emails, SMS and similar notifications do not contain the message itself. Message content can be viewed only through secure access methods.</p>
+  </div>
+
+  <div class="doc-section">
+    <h2 class="doc-section-title">8. Retention of Personal Data</h2>
+    <p class="doc-body">Personal data is retained only for as long as the processing purpose requires.</p>
+    <p class="doc-sub">Data may be deleted or anonymized when:</p>
+    <ul class="doc-bullets">
+      <li>the user account is deleted,</li>
+      <li>the processing purpose no longer applies, or</li>
+      <li>legal retention periods expire.</li>
+    </ul>
+  </div>
+
+  <div class="doc-section">
+    <h2 class="doc-section-title">9. Security of Personal Data</h2>
+    <p class="doc-body">The Service Provider applies reasonable technical and administrative safeguards to preserve the confidentiality, integrity and availability of personal data.</p>
+    <p class="doc-body">Security measures may be updated in line with technological developments and risk assessments.</p>
+    <p class="doc-sub">Some security risks cannot be eliminated entirely, including those arising from:</p>
+    <ul class="doc-bullets">
+      <li>internet infrastructure problems,</li>
+      <li>third-party service outages,</li>
+      <li>cyberattacks,</li>
+      <li>technical failures,</li>
+      <li>software errors, and</li>
+      <li>force majeure.</li>
+    </ul>
+    <p class="doc-body">This provision does not relieve the Service Provider of its data security obligations under applicable law.</p>
+  </div>
+
+  <div class="doc-section">
+    <h2 class="doc-section-title">10. Rights of Data Subjects Under the KVKK</h2>
+    <p class="doc-sub">Under Article 11 of the KVKK, data subjects have the right to:</p>
+    <ul class="doc-bullets">
+      <li>Learn whether their personal data is processed</li>
+      <li>Request information if their personal data has been processed</li>
+      <li>Learn the purpose of processing</li>
+      <li>Know the third parties to whom their data has been transferred</li>
+      <li>Request correction of personal data</li>
+      <li>Request deletion or destruction of personal data</li>
+      <li>Request that third parties be informed of these actions</li>
+      <li>Object to outcomes arising from automated systems</li>
+      <li>Claim compensation for damage resulting from unlawful data processing</li>
+    </ul>
+  </div>
+
+  <div class="doc-section">
+    <h2 class="doc-section-title">11. Communication Preferences and Stopping Notifications</h2>
+    <p class="doc-body">People who receive messages or notifications through Eonarya can use Eonarya’s communication preference tools to stop future deliveries and notifications. Once they do so, no new delivery or notification processes will be carried out for them.</p>
+  </div>
+
+  <div class="doc-section">
+    <h2 class="doc-section-title">12. How to Submit a Request</h2>
+    <p class="doc-body">You can submit requests concerning your rights under Article 11 of the KVKK to the data controller by the methods permitted under applicable law.</p>
+    <p class="doc-body">Request channels and current contact information are published in the app or on the official website.</p>
+    <p class="doc-body">Email: eonarya@eonarya.com</p>
+    <p class="doc-body">Requests are reviewed and resolved within the time limits under Article 13 of the KVKK and the relevant secondary legislation.</p>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <img class="footer-brand-logo" src="/assets/brand/logo-light.png" width="720" height="86" alt="Eonarya">
+      <p class="footer-tagline">LEAVE IT BEYOND TIME</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/en/gizlilik.html">Privacy Policy</a>
+      <a href="/en/kullanim-sartlari.html">Terms of Use</a>
+      <a href="/en/kvkk.html">KVKK</a>
+      <a href="/en/aydinlatma.html">Privacy Notice</a>
+      <a href="/en/yardim.html">Help Center</a>
+      <a href="/en/yardim.html#destek">Contact</a>
+
+      <a href="/en/cerez-politikasi.html" data-cookie-settings>Cookie Settings</a></nav>
+  </div>
+  <div class="wrap footer-base">
+    <a href="mailto:destek@eonarya.com" class="footer-mail">destek@eonarya.com</a>
+    <span class="footer-copy">© Eonarya</span>
+  </div>
+</footer>
+
+</body>
+</html>

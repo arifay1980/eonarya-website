@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="/assets/consent.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Terms of Use — Eonarya</title>
+  <meta name="description" content="Eonarya’s terms of use and user agreement.">
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    a{text-decoration:none;color:inherit}
+
+    :root{
+      --lav-300:#B9A4F2;
+      --bg:#FBFAFE;
+      --ink:#16121F;
+      --ink-soft:#534E61;
+      --ink-faint:#938DA6;
+      --line:#ECE6F7;
+      --d-bg:#0A0713;
+      --d-ink:#F4EFFF;
+      --d-ink-soft:#BCB1D8;
+      --d-ink-faint:#8479A6;
+      --d-line:rgba(180,150,255,.16);
+      --accent:#6D4CFF;
+      --font-head:'Manrope';
+      --font-body:'Manrope',-apple-system,system-ui,sans-serif;
+      --wrap:1180px;
+    }
+
+    body{font-family:var(--font-body);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+    .wrap{max-width:var(--wrap);margin:0 auto;padding:0 40px}
+
+    .nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(251,250,254,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    .nav-inner{max-width:var(--wrap);margin:0 auto;padding:18px 40px;display:flex;align-items:center;gap:32px}
+    .brand{display:flex;align-items:center;gap:11px}
+    .brand-word{font-family:'Jost',sans-serif;font-weight:400;letter-spacing:.42em;font-size:16px;text-indent:.42em;color:var(--ink)}
+    .nav-links{display:flex;gap:30px;margin-left:auto}
+    .nav-links a{font-size:14.5px;font-weight:500;color:var(--ink-soft);transition:color .25s}
+    .nav-links a:hover{color:var(--ink)}
+
+    .page-hero{padding:130px 40px 56px;background:var(--d-bg);text-align:center}
+    .page-hero-label{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--lav-300);margin-bottom:14px}
+    .page-hero h1{font-family:var(--font-head),sans-serif;font-size:clamp(26px,4vw,40px);font-weight:700;color:var(--d-ink);letter-spacing:-.02em;line-height:1.2}
+    .page-hero-meta{margin-top:14px;font-size:13.5px;color:var(--d-ink-faint)}
+
+    .content{max-width:720px;margin:0 auto;padding:64px 40px 100px}
+    .doc-section{margin-top:44px}
+    .doc-section:first-child{margin-top:0}
+    .doc-section-title{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:18px}
+    .doc-body{font-size:15px;line-height:1.8;color:var(--ink-soft);margin-bottom:10px}
+    .doc-lead{font-size:15px;line-height:1.8;color:var(--ink-soft);margin-bottom:6px}
+    .doc-bullets{list-style:none;padding:0;margin-bottom:10px}
+    .doc-bullets li{display:flex;gap:12px;font-size:15px;line-height:1.8;color:var(--ink-soft);margin-bottom:4px}
+    .doc-bullets li::before{content:'';display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--ink-faint);margin-top:13px;flex-shrink:0}
+
+    .footer{background:#070411;color:var(--d-ink);padding:80px 0 40px}
+    .footer-inner{display:flex;justify-content:space-between;align-items:flex-start;gap:40px;flex-wrap:wrap;padding-bottom:48px;border-bottom:1px solid var(--d-line)}
+    .footer-brand .brand-word{color:#fff;font-size:22px;letter-spacing:.46em;text-indent:.46em}
+    .footer-tagline{margin-top:16px;font-family:'Jost',sans-serif;font-weight:300;font-size:15px;letter-spacing:.06em;color:var(--lav-300)}
+    .footer-links{display:flex;flex-wrap:wrap;gap:14px 34px}
+    .footer-links a{font-size:14.5px;color:var(--d-ink-soft);transition:color .25s}
+    .footer-links a:hover{color:#fff}
+    .footer-base{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-top:30px}
+    .footer-mail{font-size:14.5px;color:var(--d-ink-soft);transition:color .25s}
+    .footer-mail:hover{color:var(--lav-300)}
+    .footer-copy{font-size:13.5px;color:var(--d-ink-faint)}
+
+    @media(max-width:700px){
+      .nav-inner{padding:16px 20px}
+      .nav-links{display:none}
+      .page-hero{padding:120px 20px 48px}
+      .content{padding:48px 20px 80px}
+      .wrap{padding:0 20px}
+      .footer-inner{flex-direction:column}
+      .footer-base{flex-direction:column;align-items:flex-start}
+    }
+  </style>
+  <link rel="stylesheet" href="/assets/page-shell.css">
+  <link rel="stylesheet" href="/assets/experience-tokens.css">
+  <link rel="stylesheet" href="/assets/footer-family.css">
+  <link rel="stylesheet" href="/assets/consent.css">
+</head>
+<body data-footer-variant="legal">
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/en/" aria-label="Eonarya home">
+      <img class="brand-logo" src="/assets/brand/logo-dark.png" width="720" height="86" alt="Eonarya">
+    </a>
+    <nav class="nav-links" aria-label="Main sections">
+      <a href="/en/#urun">What is Eonarya?</a>
+      <a href="/en/#nasil">How It Works</a>
+      <a href="/en/#guven">Trust</a>
+      <a href="/en/#basla">Frequently Asked Questions</a>
+    </nav>
+  </div>
+</header>
+
+<section class="page-hero">
+  <p class="page-hero-label">Legal</p>
+  <h1>Terms of Use</h1>
+  <p class="page-hero-meta">Last updated July 19, 2026</p>
+</section>
+
+<main class="content" data-legal-canonical="KULLANICI_SOZLESMESI">
+
+  <div class="doc-section">
+    <h2 class="doc-section-title">1. Parties and Formation of the Agreement</h2>
+    <p class="doc-body">This User Agreement (&quot;Agreement&quot;) is between the individual or legal entity that owns and operates the Eonarya mobile app and related services, whose identity and contact details are given in the app or relevant legal notices (&quot;Service Provider&quot;), and the person who creates an account or uses the app’s services (&quot;User&quot;).</p>
+    <p class="doc-body">The User accepts the terms of this Agreement by reading and approving it when creating an account. Downloading the app alone does not constitute acceptance.</p>
+    <p class="doc-body">Electronic acceptance establishes a binding contract between the parties.</p>
+  </div>
+
+  <div class="doc-section">
+    <h2 class="doc-section-title">2. Description of the Service and Role of the Platform</h2>
+    <p class="doc-body">The app is a technical digital platform that helps Users store messages, notes, information, documents and other digital content they create, and deliver them according to people, times, events, checks, approvals or other conditions they set in advance.</p>
+    <p class="doc-sub">The Service Provider:</p>
+    <ul class="doc-bullets">
+      <li>does not create content on the User’s behalf,</li>
+      <li>does not verify the legal, substantive or factual accuracy of User-created content,</li>
+      <li>does not make editorial decisions about content,</li>
+      <li>does not express intent on the User’s behalf,</li>
+      <li>does not make legal or official findings about whether real-world events took place,</li>
+      <li>does not assess the legal suitability or consequences of rules set by the User, and</li>
+      <li>does not make decisions on the User’s behalf.</li>
+    </ul>
+    <p class="doc-body">The app only processes User-created content and applies predefined technical rules.</p>
+    <p class="doc-sub">In particular, the app does not provide:</p>
+    <ul class="doc-bullets">
+      <li>formal will preparation,</li>
+      <li>notarial services,</li>
+      <li>legal advice,</li>
+      <li>estate planning,</li>
+      <li>official death verification or civil registry checks,</li>
+      <li>official notifications or service of process,</li>
+      <li>document verification, or</li>
+      <li>medical, psychological or crisis counseling.</li>
+    </ul>
+    <p class="doc-body">Messages, notes, instructions and other content in the app do not constitute or replace wills, inheritance agreements, official documents, service of process or binding legal acts unless they meet the formal requirements set by law.</p>
+  </div>
+
+  <div class="doc-section">
+    <h2 class="doc-section-title">3. Nature and Continuity of the Service</h2>
+    <p class="doc-body">The app is a digital service for storing, scheduling and delivering messages and other digital content under conditions set by the User.</p>
+    <p class="doc-body">The Service Provider takes reasonable technical and administrative measures to operate the service securely and effectively. Delays, outages or delivery problems may nevertheless result from factors outside its direct control, such as the internet, devices, operating systems, communications networks, hosting, email, mobile communications and third-party services.</p>
+    <p class="doc-sub">Accordingly, the Service Provider does not guarantee that:</p>
+    <ul class="doc-bullets">
+      <li>messages or notifications will be sent without interruption,</li>
+      <li>they will be processed at the chosen date or time,</li>
+      <li>they will reach recipients in every circumstance,</li>
+      <li>recipients will read messages or use access links, or</li>
+      <li>the service will operate without interruption or error.</li>
+    </ul>
+    <p class="doc-body">This provision does not exclude liability for intentional acts, gross negligence or liabilities that cannot be excluded by contract under applicable law.</p>
+  </div>
+
+  <div class="doc-section">
+    <h2 class="doc-section-title">4. Conditions of Use and User Obligations</h2>
+    <p class="doc-sub">When using the app, the User agrees and undertakes to:</p>
+    <ul class="doc-bullets">
+      <li>provide accurate, current account information belonging to them,</li>
+      <li>refrain from using a false identity or another person’s identity information,</li>
+      <li>refrain from creating misleading, threatening, harassing, extortionate or unlawful content,</li>
+      <li>refrain from creating content that constitutes or encourages a crime or infringes third-party rights,</li>
+      <li>respect intellectual property, personality rights, privacy and data protection rights,</li>
+      <li>lawfully obtain and have authority to share information they add about third parties,</li>
+      <li>check that contact information they add is accurate and current,</li>
+      <li>update recipient information when necessary before messages are sent, and</li>
+      <li>refrain from activities that disrupt the service, introduce security vulnerabilities or lead to unauthorized access.</li>
+    </ul>
+    <p class="doc-body">The User should include special categories of personal data in messages, such as health information, biometrics, religious beliefs, political opinions, criminal convictions or sexual life, only where there is a valid legal basis and it is genuinely necessary.</p>
+    <p class="doc-body">The User is responsible for content they create or upload through the app and instructions they give.</p>
+    <p class="doc-body">This provision does not remove the Service Provider’s non-transferable obligations under applicable law.</p>
+  </div>
+
+  <div class="doc-section">
+    <h2 class="doc-section-title">5. Message Content and User Responsibility</h2>
+    <p class="doc-body">The User determines the messages, notes, instructions, files and other content they create in the app.</p>
+    <p class="doc-sub">As a rule, the Service Provider:</p>
+    <ul class="doc-bullets">
+      <li>does not review content in advance,</li>
+      <li>does not verify whether it is accurate, current or complete,</li>
+      <li>does not assess its legal compliance,</li>
+      <li>does not change it on the User’s behalf,</li>
+      <li>does not give it the status of an official document, will or legal instruction, and</li>
+      <li>does not guarantee its personal, social, emotional or legal consequences for recipients.</li>
+    </ul>
+    <p class="doc-body">The User is responsible for ensuring their content is lawful and accurate, respects third-party rights and for any consequences resulting from sending it.</p>
+    <p class="doc-body">The Service Provider may take action under applicable law concerning content that is clearly unlawful, is duly reported to it or that competent authorities request be removed.</p>
+    <p class="doc-body">This section does not remove the Service Provider’s mandatory legal obligations or liability arising from its own fault.</p>
+  </div>
+
+  <div class="doc-section">
+    <h2 class="doc-section-title">6. Triggers, Checks, Approvals and Delivery</h2>
+    <p class="doc-body">The app may automatically start delivery when system records indicate that a date, period, lack of response, check, approval group decision or other technical condition set in advance by the User has occurred.</p>
+    <p class="doc-body">These mechanisms neither directly detect nor officially verify real-world events. The system evaluates the User’s rules, app records and relevant people’s responses through the system on a technical basis only.</p>
+    <p class="doc-sub">The Service Provider:</p>
+    <ul class="doc-bullets">
+      <li>does not officially verify whether the User is alive,</li>
+      <li>does not independently check civil registry, medical, judicial or other official records,</li>
+      <li>does not declare death or legal absence on the User’s behalf,</li>
+      <li>does not guarantee that information from approval group members is accurate,</li>
+      <li>does not guarantee that the User’s triggers accurately reflect real-world circumstances, and</li>
+      <li>does not decide to send a message on the User’s behalf. It only applies preset technical rules.</li>
+    </ul>
+    <p class="doc-body">The User must carefully choose triggers, check intervals, approval groups, recipients and delivery preferences and update them as circumstances change.</p>
+    <p class="doc-body">Email, SMS, mobile notifications and similar notifications from the app do not carry message content unless expressly stated. They are sent only to provide information, verification, approval requests, delivery or secure access.</p>
+    <p class="doc-body">Message content can be viewed only through the app’s access and verification methods.</p>
+  </div>
+
+  <div class="doc-section">
+    <h2 class="doc-section-title">7. Incorrect, Delayed or Unexpected Deliveries</h2>
+    <p class="doc-sub">Messages or notifications may be sent early, late, incompletely or to the wrong person, or may not be sent at all, for reasons such as:</p>
+    <ul class="doc-bullets">
+      <li>incorrect or incomplete contact information entered by the User,</li>
+      <li>contact information that is no longer current,</li>
+      <li>a phone number later reassigned to someone else,</li>
+      <li>a change in who owns or uses an email account,</li>
+      <li>a work contact address reassigned to another employee,</li>
+      <li>a recipient changing their phone number or email address,</li>
+      <li>third parties using a recipient’s account, device or communication channel,</li>
+      <li>email filters, spam folders or security systems,</li>
+      <li>communications providers’ blocking, routing or delivery policies,</li>
+      <li>a recipient’s device being off, unavailable or offline,</li>
+      <li>expiration of a secure access link,</li>
+      <li>incorrect or outdated triggers set by the User,</li>
+      <li>incorrect, incomplete or false information from third parties, or</li>
+      <li>a technical fault, maintenance, system outage or third-party service disruption.</li>
+    </ul>
+    <p class="doc-body">The Service Provider cannot be held liable for consequences caused by these factors when they are outside its reasonable control.</p>
+    <p class="doc-body">The Service Provider retains liability for intentional acts, gross negligence, breach of security obligations and liabilities that cannot be excluded by contract under applicable law.</p>
+  </div>
+
+  <div class="doc-section">
+    <h2 class="doc-section-title">8. Data Storage, Security and Technical Risks</h2>
+    <p class="doc-body">Information about Users, recipients and other relevant people, and User-created content, may be stored and processed electronically to provide the service.</p>
+    <p class="doc-body">The Service Provider uses reasonable technical and administrative safeguards suited to the service to protect personal data and content. These may include access authorization, identity verification, encryption, logging, secure connections, backups and similar controls.</p>
+    <p class="doc-sub">Some risks cannot be eliminated entirely, including:</p>
+    <ul class="doc-bullets">
+      <li>hardware or software failure,</li>
+      <li>data loss or corruption,</li>
+      <li>internet and communications outages,</li>
+      <li>technical infrastructure outages,</li>
+      <li>third-party service outages,</li>
+      <li>cyberattacks,</li>
+      <li>unauthorized access attempts,</li>
+      <li>device, operating system or app store incompatibilities, and</li>
+      <li>exceptional events and force majeure.</li>
+    </ul>
+    <p class="doc-body">The Service Provider investigates, responds to and reports security or technical incidents as required under applicable law.</p>
+  </div>
+
+  <div class="doc-section">
+    <h2 class="doc-section-title">9. Account, Device and Identity Security</h2>
+    <p class="doc-sub">The User is responsible for securing:</p>
+    <ul class="doc-bullets">
+      <li>the email address used to access the account,</li>
+      <li>their phone number,</li>
+      <li>their password,</li>
+      <li>one-time verification codes,</li>
+      <li>their device, and</li>
+      <li>biometric or other authentication methods.</li>
+    </ul>
+    <p class="doc-body">The User must protect their device and must not share passwords or verification codes or let others use the account.</p>
+    <p class="doc-body">The User must promptly update their account and inform the Service Provider if their phone number changes or is reassigned, their SIM is replaced, their email account is compromised, or their device is lost or stolen.</p>
+    <p class="doc-body">The User is responsible for activity resulting from a breach of their security obligations or sharing account access methods with others.</p>
+    <p class="doc-body">If the User believes an unauthorized person has taken over the account despite taking the necessary precautions, the User must use the security tools available and notify the Service Provider without delay.</p>
+    <p class="doc-body">If the Service Provider detects suspicious or unauthorized use, it may temporarily restrict the account, require further verification or apply necessary security measures.</p>
+    <p class="doc-body">This provision does not remove the Service Provider’s liability arising from its own systems or from breach of its security obligations.</p>
+    <p class="doc-body">The user initiates NFC Identity Matching voluntarily. The User declares that the Republic of Türkiye identity card scanned belongs to them and that the information provided for verification is accurate and current. The User agrees not to use anyone else’s card, identity information or verification method and is responsible for the consequences of any misleading, fraudulent or unauthorized verification attempt.</p>
+    <p class="doc-body">This section neither removes nor transfers the Service Provider’s obligations as data controller under the KVKK regarding notice, legal grounds, data security, data minimization, international transfers or data subject rights. The Privacy Policy and Privacy Notice explain these obligations.</p>
+  </div>
+
+  <div class="doc-section">
+    <h2 class="doc-section-title">10. Third Parties Added by the User</h2>
+    <p class="doc-body">The User may add third parties’ names, email addresses, phone numbers and similar information to the app for recipients, approval group members, Trusted People or other roles.</p>
+    <p class="doc-sub">The User declares and undertakes that:</p>
+    <ul class="doc-bullets">
+      <li>they obtained the information lawfully,</li>
+      <li>they have the legal authority to enter it in the app and use it in the relevant processes,</li>
+      <li>the information is accurate and current,</li>
+      <li>it does not infringe the person’s rights or reasonable expectation of privacy, and</li>
+      <li>they will update contact information if it changes.</li>
+    </ul>
+    <p class="doc-sub">The Service Provider:</p>
+    <ul class="doc-bullets">
+      <li>does not independently verify the identity of people the User adds,</li>
+      <li>does not guarantee who owns the contact details, and</li>
+      <li>does not continuously monitor how the User obtains them.</li>
+    </ul>
+    <p class="doc-body">The User is responsible for harm directly caused by their fault in adding third-party information unlawfully, without authorization, inaccurately or in a misleading way.</p>
+    <p class="doc-body">The Service Provider retains its own legal obligations for notice, security, deletion, responding to requests and other data protection duties. These do not transfer to the User.</p>
+  </div>
+
+  <div class="doc-section">
+    <h2 class="doc-section-title">11. Changes, Suspension and Termination of the Service</h2>
+    <p class="doc-body">The Service Provider may change, update or suspend app features or end the service altogether for security, compliance, technical necessity, service improvement, maintenance, business requirements or similar valid reasons.</p>
+    <p class="doc-body">If the service changes substantially or ends, Users will be notified a reasonable time in advance by an in-app notice, email or other appropriate means, unless urgent security or legal reasons require otherwise.</p>
+    <p class="doc-sub">If the account or service ends:</p>
+    <ul class="doc-bullets">
+      <li>scheduled messages that have not yet been sent may be stopped,</li>
+      <li>the User may lose service access,</li>
+      <li>data may be deleted, destroyed or anonymized under applicable law, retention obligations and relevant policies, and</li>
+      <li>backup records may be kept for a limited time until technical deletion cycles finish.</li>
+    </ul>
+    <p class="doc-body">If the User purchased a paid service, the relevant sales and subscription terms govern fees, refunds and unused periods if the service ends.</p>
+  </div>
+
+  <div class="doc-section">
+    <h2 class="doc-section-title">12. Emotional, Social and Psychological Effects</h2>
+    <p class="doc-body">Messages sent through the app may have emotional, social or psychological effects depending on their content and the recipient’s circumstances.</p>
+    <p class="doc-body">The User must consider these effects when choosing the content, recipient, delivery time and delivery conditions.</p>
+    <p class="doc-body">The Service Provider is not liable for emotional, social or psychological effects on recipients of User-created content that do not arise from the Service Provider’s own fault.</p>
+    <p class="doc-body">The Service Provider does not offer psychological counseling, crisis intervention, health services or emergency assistance.</p>
+    <p class="doc-body">This provision does not exclude liability for intentional acts, gross negligence or mandatory liability under applicable law.</p>
+  </div>
+
+  <div class="doc-section">
+    <h2 class="doc-section-title">13. Limitation of Liability</h2>
+    <p class="doc-sub">To the extent applicable law permits, the Service Provider is not liable for the following where they do not arise from its own fault:</p>
+    <ul class="doc-bullets">
+      <li>the accuracy, legality or consequences of User-created messages or other content,</li>
+      <li>the emotional, social, psychological or personal effects of messages on recipients,</li>
+      <li>incorrect, incomplete or outdated information entered by the User,</li>
+      <li>incorrect recipients, triggers or delivery settings chosen by the User,</li>
+      <li>incorrect, incomplete or misleading information provided by the User or third parties,</li>
+      <li>changes or reassignments of recipients’ contact information,</li>
+      <li>the User’s breach of their account and device security obligations,</li>
+      <li>problems arising from email, mobile communications, internet, devices, operating systems or third-party service providers,</li>
+      <li>force majeure events, or</li>
+      <li>delays, interruptions or delivery failures outside the Service Provider’s reasonable control.</li>
+    </ul>
+    <p class="doc-body">Liability is determined by the Service Provider’s own fault in the event causing the damage and by the limits permitted by law.</p>
+    <p class="doc-sub">This limitation does not cover the Service Provider’s:</p>
+    <ul class="doc-bullets">
+      <li>intentional conduct,</li>
+      <li>gross negligence,</li>
+      <li>breach of mandatory data protection obligations,</li>
+      <li>liability under consumer law that cannot be excluded by contract, or</li>
+      <li>liability under any other mandatory laws.</li>
+    </ul>
+    <p class="doc-body">Nothing in this Agreement removes statutory rights that the User cannot waive in advance.</p>
+  </div>
+
+  <div class="doc-section">
+    <h2 class="doc-section-title">14. Changes to the Agreement</h2>
+    <p class="doc-body">The Service Provider may update this Agreement to reflect changes in law, service improvements, security needs, technical requirements or operational changes.</p>
+    <p class="doc-body">Changes materially affecting the User’s rights and obligations are communicated before they take effect, via an in-app notice, email or other appropriate means.</p>
+    <p class="doc-body">Typographical corrections, contact information updates or changes that do not materially affect the User’s rights may take effect on publication.</p>
+    <p class="doc-body">The User’s renewed acceptance is obtained before material changes apply when required by law or by the nature of the change.</p>
+  </div>
+
+  <div class="doc-section">
+    <h2 class="doc-section-title">15. Governing Law and Disputes</h2>
+    <p class="doc-body">This Agreement is governed by the law of the Republic of Türkiye.</p>
+    <p class="doc-body">Applicable rules on jurisdiction and venue govern disputes between the parties.</p>
+    <p class="doc-body">For transactions where the User is a consumer, remedies and jurisdiction under consumer law are preserved, including consumer arbitration committees, consumer courts and competent authorities where the consumer resides.</p>
+    <p class="doc-body">For disputes where the User is not a consumer, the courts and enforcement offices at the Service Provider’s place of residence have jurisdiction, subject to the jurisdiction of other courts and enforcement offices under law.</p>
+  </div>
+
+  <div class="doc-section">
+    <h2 class="doc-section-title">16. Heirs, Relatives and Third-Party Requests</h2>
+    <p class="doc-body">A User’s death, legal absence, loss of legal capacity or a similar event does not automatically give heirs, relatives, representatives or other third parties access to the account, messages or other content.</p>
+    <p class="doc-sub">Account information and message content may be shared or made accessible only on the basis of:</p>
+    <ul class="doc-bullets">
+      <li>delivery and access rules set in advance by the User,</li>
+      <li>a valid court order,</li>
+      <li>a request from a competent authority,</li>
+      <li>an express legal obligation, or</li>
+      <li>legally valid evidence of representation or authorization.</li>
+    </ul>
+    <p class="doc-body">The Service Provider may request further information or documents to verify the requester’s identity, authority and documentation.</p>
+    <p class="doc-body">Heirs and relatives cannot, solely on the basis of that status, request disclosure, alteration, cancellation or delivery to them of unsent messages.</p>
+    <p class="doc-body">Applicable laws on personal data protection, communications confidentiality, privacy and related matters remain in force.</p>
+  </div>
+
+  <div class="doc-section">
+    <h2 class="doc-section-title">17. Force Majeure</h2>
+    <p class="doc-body">Events beyond the parties’ reasonable control that cannot be foreseen or prevented constitute force majeure.</p>
+    <p class="doc-sub">Examples of force majeure include:</p>
+    <ul class="doc-bullets">
+      <li>natural disasters,</li>
+      <li>fire,</li>
+      <li>epidemics,</li>
+      <li>war,</li>
+      <li>terrorist incidents,</li>
+      <li>civil unrest,</li>
+      <li>power or internet outages,</li>
+      <li>decisions by public authorities,</li>
+      <li>legal regulations or access restrictions,</li>
+      <li>telecommunications infrastructure outages,</li>
+      <li>widespread cyberattacks, and</li>
+      <li>exceptional, widespread outages in technical infrastructure or third-party services.</li>
+    </ul>
+    <p class="doc-body">Performance of affected obligations may be delayed or temporarily suspended for the duration of the event.</p>
+    <p class="doc-body">The Service Provider will make reasonable efforts, as circumstances permit, to mitigate the effects and restore service.</p>
+  </div>
+
+  <div class="doc-section">
+    <h2 class="doc-section-title">18. Age Limits and Minors</h2>
+    <p class="doc-body">The app is intended for people aged 18 or older who have legal capacity.</p>
+    <p class="doc-body">People under 18 may use the app only with their legal representative’s knowledge and, where legally required, consent.</p>
+    <p class="doc-body">If there is reasonable doubt about the User’s age or capacity, the Service Provider may ask for further verification, temporarily restrict the account or close it.</p>
+    <p class="doc-body">If a minor’s account is found to have been created without the required consent of a legal representative, the account and relevant data may be deleted under applicable law and deletion policies.</p>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <img class="footer-brand-logo" src="/assets/brand/logo-light.png" width="720" height="86" alt="Eonarya">
+      <p class="footer-tagline">LEAVE IT BEYOND TIME</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/en/gizlilik.html">Privacy Policy</a>
+      <a href="/en/kullanim-sartlari.html">Terms of Use</a>
+      <a href="/en/kvkk.html">KVKK</a>
+      <a href="/en/aydinlatma.html">Privacy Notice</a>
+      <a href="/en/yardim.html">Help Center</a>
+      <a href="/en/yardim.html#destek">Contact</a>
+
+      <a href="/en/cerez-politikasi.html" data-cookie-settings>Cookie Settings</a></nav>
+  </div>
+  <div class="wrap footer-base">
+    <a href="mailto:destek@eonarya.com" class="footer-mail">destek@eonarya.com</a>
+    <span class="footer-copy">© Eonarya</span>
+  </div>
+</footer>
+
+</body>
+</html>
