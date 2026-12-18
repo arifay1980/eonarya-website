@@ -200,16 +200,17 @@ function renderHead({ title, description, canonical, image = DEFAULT_SOCIAL_IMAG
   <link rel="stylesheet" href="/assets/site.css">
   <link rel="stylesheet" href="/assets/footer-family.css">
   <link rel="stylesheet" href="/assets/consent.css">
-  <link rel="stylesheet" href="/assets/blog.css">${jsonLdValue ? `
+  <link rel="stylesheet" href="/assets/blog.css">
+  <link rel="stylesheet" href="/assets/language-switch.css">${jsonLdValue ? `
   <script type="application/ld+json">${jsonLd(jsonLdValue)}</script>` : ""}`;
 }
 
-function renderHeader() {
+function renderHeader(showLanguageSwitch = false) {
   return `<a class="skip" href="#icerik">İçeriğe geç</a>
   <header class="nav"><div class="wrap nav-inner">
     <a class="brand" href="/" aria-label="Eonarya ana sayfa"><img src="/assets/brand/logo-light.png" width="720" height="86" alt="Eonarya"></a>
     <button class="menu-toggle" type="button" aria-label="Menüyü aç" aria-controls="main-nav" aria-expanded="false"><span></span></button>
-    <nav class="nav-links" id="main-nav" aria-label="Ana bölümler"><a href="/#nasil">Nasıl çalışır?</a><a href="/#urun">Ürün</a><a href="/#guven">Güven</a><a href="/yardim.html">Yardım</a><a href="/blog/" aria-current="page">Rehber</a></nav>
+    <nav class="nav-links" id="main-nav" aria-label="Ana bölümler"><a href="/#nasil">Nasıl çalışır?</a><a href="/#urun">Ürün</a><a href="/#guven">Güven</a><a href="/yardim.html">Yardım</a><a href="/blog/" aria-current="page">Rehber</a></nav>${showLanguageSwitch ? '\n    <nav class="language-switch" aria-label="Site dili"><a href="/blog/" lang="tr" hreflang="tr" aria-label="Türkçe" aria-current="page">TR</a><a href="/en/blog/" lang="en" hreflang="en" aria-label="English">EN</a></nav>' : ""}
   </div></header>`;
 }
 
@@ -237,7 +238,7 @@ function renderList(posts) {
   })}
 </head>
 <body data-footer-variant="public">
-  ${renderHeader()}
+  ${renderHeader(true)}
   <main id="icerik" class="blog-main">
     <section class="blog-hero"><div class="wrap blog-narrow"><p class="eyebrow">EONARYA REHBER</p><h1>Önemli olanı geleceğe taşımak için sade rehberler.</h1><p>Dijital süreklilik, planlar ve zamanı geldiğinde ulaşmasını istediğin içerikler hakkında anlaşılır bilgiler.</p></div></section>
     <section class="wrap blog-list" aria-label="Rehber içerikleri">
