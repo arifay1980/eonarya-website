@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="/assets/consent.js" defer></script>
+  <meta charset="UTF-8">
+  <link rel="canonical" href="https://eonarya.com/en/kvkk.html">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>KVKK Overview — Eonarya</title>
+  <meta name="description" content="How Eonarya handles personal data under Türkiye’s Personal Data Protection Law No. 6698, including your rights and how to submit a request.">
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    a{text-decoration:none;color:inherit}
+
+    :root{
+      --lav-300:#B9A4F2;
+      --bg:#FBFAFE;
+      --ink:#16121F;
+      --ink-soft:#534E61;
+      --ink-faint:#938DA6;
+      --line:#ECE6F7;
+      --d-bg:#0A0713;
+      --d-ink:#F4EFFF;
+      --d-ink-soft:#BCB1D8;
+      --d-ink-faint:#8479A6;
+      --d-line:rgba(180,150,255,.16);
+      --accent:#6D4CFF;
+      --font-head:'Manrope';
+      --font-body:'Manrope',-apple-system,system-ui,sans-serif;
+      --wrap:1180px;
+    }
+
+    body{font-family:var(--font-body);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+    .wrap{max-width:var(--wrap);margin:0 auto;padding:0 40px}
+
+    .nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(251,250,254,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    .nav-inner{max-width:var(--wrap);margin:0 auto;padding:18px 40px;display:flex;align-items:center;gap:32px}
+    .brand{display:flex;align-items:center;gap:11px}
+    .brand-word{font-family:'Jost',sans-serif;font-weight:400;letter-spacing:.42em;font-size:16px;text-indent:.42em;color:var(--ink)}
+    .nav-links{display:flex;gap:30px;margin-left:auto}
+    .nav-links a{font-size:14.5px;font-weight:500;color:var(--ink-soft);transition:color .25s}
+    .nav-links a:hover{color:var(--ink)}
+
+    .page-hero{padding:130px 40px 56px;background:var(--d-bg);text-align:center}
+    .page-hero-label{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--lav-300);margin-bottom:14px}
+    .page-hero h1{font-family:var(--font-head),sans-serif;font-size:clamp(26px,4vw,40px);font-weight:700;color:var(--d-ink);letter-spacing:-.02em;line-height:1.2}
+    .page-hero-meta{margin-top:14px;font-size:13.5px;color:var(--d-ink-faint)}
+
+    .content{max-width:720px;margin:0 auto;padding:64px 40px 100px}
+    .doc-section{margin-top:44px}
+    .doc-section:first-child{margin-top:0}
+    .doc-section-title{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:18px}
+    .doc-body{font-size:15px;line-height:1.8;color:var(--ink-soft);margin-bottom:10px}
+    .doc-lead{font-size:15px;line-height:1.8;color:var(--ink-soft);margin-bottom:6px}
+    .doc-bullets{list-style:none;padding:0;margin-bottom:10px}
+    .doc-bullets li{display:flex;gap:12px;font-size:15px;line-height:1.8;color:var(--ink-soft);margin-bottom:4px}
+    .doc-bullets li::before{content:'';display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--ink-faint);margin-top:13px;flex-shrink:0}
+    .contact-block{background:#F4F1FC;border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:14px 18px;margin-top:12px;font-size:14.5px;color:var(--ink-soft);line-height:1.7}
+    .contact-block a{color:var(--accent);font-weight:500}
+    .doc-link{display:inline-flex;align-items:center;margin-top:10px;padding:11px 16px;border:1px solid var(--line);border-radius:8px;color:var(--accent);font-size:14px;font-weight:600;background:#fff}
+    .doc-link:hover{border-color:var(--accent)}
+
+    .footer{background:#070411;color:var(--d-ink);padding:80px 0 40px}
+    .footer-inner{display:flex;justify-content:space-between;align-items:flex-start;gap:40px;flex-wrap:wrap;padding-bottom:48px;border-bottom:1px solid var(--d-line)}
+    .footer-brand .brand-word{color:#fff;font-size:22px;letter-spacing:.46em;text-indent:.46em}
+    .footer-tagline{margin-top:16px;font-family:'Jost',sans-serif;font-weight:300;font-size:15px;letter-spacing:.06em;color:var(--lav-300)}
+    .footer-links{display:flex;flex-wrap:wrap;gap:14px 34px}
+    .footer-links a{font-size:14.5px;color:var(--d-ink-soft);transition:color .25s}
+    .footer-links a:hover{color:#fff}
+    .footer-base{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-top:30px}
+    .footer-mail{font-size:14.5px;color:var(--d-ink-soft);transition:color .25s}
+    .footer-mail:hover{color:var(--lav-300)}
+    .footer-copy{font-size:13.5px;color:var(--d-ink-faint)}
+
+    @media(max-width:700px){
+      .nav-inner{padding:16px 20px}
+      .nav-links{display:none}
+      .page-hero{padding:120px 20px 48px}
+      .content{padding:48px 20px 80px}
+      .wrap{padding:0 20px}
+      .footer-inner{flex-direction:column}
+      .footer-base{flex-direction:column;align-items:flex-start}
+    }
+  </style>
+  <link rel="stylesheet" href="/assets/page-shell.css">
+  <link rel="stylesheet" href="/assets/experience-tokens.css">
+  <link rel="stylesheet" href="/assets/footer-family.css">
+  <link rel="stylesheet" href="/assets/consent.css">
+</head>
+<body data-footer-variant="legal">
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/en/" aria-label="Eonarya home">
+      <img class="brand-logo" src="/assets/brand/logo-dark.png" width="720" height="86" alt="Eonarya">
+    </a>
+    <nav class="nav-links" aria-label="Main sections">
+      <a href="/en/#urun">What is Eonarya?</a>
+      <a href="/en/#nasil">How It Works</a>
+      <a href="/en/#guven">Trust</a>
+      <a href="/en/#basla">Frequently Asked Questions</a>
+    </nav>
+  </div>
+</header>
+
+<section class="page-hero">
+  <p class="page-hero-label">Legal</p>
+  <h1>KVKK Overview</h1>
+  <p class="page-hero-meta">Personal Data Protection Law No. 6698 · November 9, 2026</p>
+</section>
+
+<main class="content">
+
+  <div class="doc-section">
+    <h2 class="doc-section-title">1. Purpose of This Page</h2>
+    <p class="doc-body">This page summarizes Eonarya’s approach under Personal Data Protection Law No. 6698 (“KVKK”), the rights of data subjects and how to submit a request.</p>
+    <p class="doc-body">The authoritative and current document describing which personal data Eonarya processes, for what purposes, by what methods and on what legal grounds is the <strong>Privacy Notice</strong>. This page does not replace the Privacy Notice or establish a second data processing policy.</p>
+    <a class="doc-link" href="/aydinlatma.html" hreflang="tr">Open the Privacy Notice</a>
+  </div>
+
+  <div class="doc-section">
+    <h2 class="doc-section-title">2. Our Approach to Data Protection</h2>
+    <p class="doc-lead">When processing personal data, Eonarya follows these principles:</p>
+    <ul class="doc-bullets">
+      <li>process data for specific, explicit and legitimate purposes,</li>
+      <li>use data only where it is relevant, limited and proportionate to the processing purpose,</li>
+      <li>retain data only for as long as necessary,</li>
+      <li>apply appropriate technical and administrative measures against unauthorized access, and</li>
+      <li>enable users and other data subjects to exercise their rights under the KVKK.</li>
+    </ul>
+  </div>
+
+  <!-- English translation of the NFC section generated in the Turkish page. -->
+  <div class="doc-section">
+    <h2 class="doc-section-title">3. NFC Identity Matching</h2>
+    <p class="doc-body">The Privacy Notice and Privacy Policy explain which data NFC Identity Matching reads, sends to the server, processes temporarily and stores, as well as the purpose and legal basis for processing.</p>
+    <p class="doc-body">Current versions: Privacy Notice 1.4 and Privacy Policy 1.4.</p>
+    <a class="doc-link" href="/aydinlatma.html" hreflang="tr">Open the Privacy Notice</a>
+    <a class="doc-link" href="/gizlilik.html" hreflang="tr">Open the Privacy Policy</a>
+  </div>
+
+  <div class="doc-section">
+    <h2 class="doc-section-title">4. Transfer of Personal Data</h2>
+    <p class="doc-body">Personal data may be processed or transferred through technical infrastructure, hosting, communications or similar service providers only to the extent necessary to deliver the service, maintain security or meet legal obligations.</p>
+    <p class="doc-body">The service currently runs on technical infrastructure operated by a cloud hosting provider based abroad. Your personal data is therefore transferred abroad under Article 9 of the KVKK. The Service Provider is taking the administrative and technical steps needed to bring the transfer into compliance with the appropriate safeguards under the KVKK.</p>
+    <p class="doc-body">Personal data is not sold to third parties for commercial purposes.</p>
+  </div>
+
+  <div class="doc-section">
+    <h2 class="doc-section-title">5. Retention and Deletion</h2>
+    <p class="doc-body">Personal data is retained for as long as the processing purpose requires and within the periods mandated by applicable law. When retention is no longer required, data is deleted, destroyed or anonymized in accordance with applicable law and technical requirements.</p>
+    <p class="doc-body">Certain security, audit or legal evidence records may be kept for periods different from those for primary user data, for as long as the processing purpose and legal need continue.</p>
+  </div>
+
+  <div class="doc-section">
+    <h2 class="doc-section-title">6. Your Rights Under the KVKK</h2>
+    <p class="doc-lead">Under Article 11 of the KVKK, when the applicable conditions are met, you have the right to:</p>
+    <ul class="doc-bullets">
+      <li>learn whether your personal data is being processed,</li>
+      <li>request information about such processing,</li>
+      <li>learn why your data is processed and whether it is used for that purpose,</li>
+      <li>know the third parties to whom your personal data has been transferred,</li>
+      <li>request correction of incomplete or inaccurate data,</li>
+      <li>request deletion or destruction of personal data when the legal conditions are met,</li>
+      <li>request that third parties who received the data be told of its correction, deletion or destruction,</li>
+      <li>object to an outcome against you that results solely from automated analysis, and</li>
+      <li>claim compensation if you suffer damage from unlawful processing.</li>
+    </ul>
+  </div>
+
+  <div class="doc-section">
+    <h2 class="doc-section-title">7. How to Submit a Request</h2>
+    <p class="doc-body">You may submit requests under the KVKK to the data controller using the methods prescribed by applicable law. Current request procedures and contact details are published on the official website or in the app.</p>
+    <div class="contact-block">
+      E-posta: <a href="mailto:eonarya@eonarya.com">eonarya@eonarya.com</a>
+    </div>
+    <p class="doc-body">Requests are reviewed under Article 13 of the KVKK and relevant secondary legislation.</p>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <img class="footer-brand-logo" src="/assets/brand/logo-light.png" width="720" height="86" alt="Eonarya">
+      <p class="footer-tagline">LEAVE IT BEYOND TIME</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/gizlilik.html" hreflang="tr">Privacy Policy</a>
+      <a href="/kullanim-sartlari.html" hreflang="tr">Terms of Use</a>
+      <a href="/en/kvkk.html">KVKK</a>
+      <a href="/aydinlatma.html" hreflang="tr">Privacy Notice</a>
+      <a href="/en/yardim.html">Help Center</a>
+      <a href="/en/yardim.html#destek">Contact</a>
+
+      <button type="button" data-cookie-settings>Cookie Settings</button></nav>
+  </div>
+  <div class="wrap footer-base">
+    <a href="mailto:destek@eonarya.com" class="footer-mail">destek@eonarya.com</a>
+    <span class="footer-copy">© Eonarya</span>
+  </div>
+</footer>
+
+</body>
+</html>

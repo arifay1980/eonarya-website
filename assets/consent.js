@@ -7,7 +7,8 @@
   const REJECTED = 'rejected';
   const SCRIPT_ID = 'eonarya-ga4';
   const DISABLE_KEY = `ga-disable-${MEASUREMENT_ID}`;
-  const POLICY_PATH = '/cerez-politikasi.html';
+  const english = document.documentElement.lang === 'en';
+  const POLICY_PATH = english ? '/en/cerez-politikasi.html' : '/cerez-politikasi.html';
 
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function gtag() {
@@ -192,7 +193,7 @@
     const region = document.createElement('section');
     region.className = 'eonarya-consent';
     region.setAttribute('role', 'region');
-    region.setAttribute('aria-label', 'Çerez tercihleri');
+    region.setAttribute('aria-label', english ? 'Cookie preferences' : 'Çerez tercihleri');
     region.setAttribute('aria-describedby', 'eonarya-consent-description');
     region.setAttribute('aria-hidden', 'true');
     region.hidden = true;
@@ -202,17 +203,17 @@
 
     const description = document.createElement('p');
     description.id = 'eonarya-consent-description';
-    description.append('Site kullanımını anlamak ve deneyimi geliştirmek için, izninizle analitik çerezler kullanıyoruz. Kabul etmezseniz analitik çerezler çalışmaz. ');
+    description.append(english ? 'With your permission, we use analytics cookies to understand how the site is used and improve your experience. If you decline, analytics cookies will stay off. ' : 'Site kullanımını anlamak ve deneyimi geliştirmek için, izninizle analitik çerezler kullanıyoruz. Kabul etmezseniz analitik çerezler çalışmaz. ');
     const policy = document.createElement('a');
     policy.href = POLICY_PATH;
-    policy.textContent = 'Çerez Politikası';
+    policy.textContent = english ? 'Cookie Policy' : 'Çerez Politikası';
     description.appendChild(policy);
     copy.append(description);
 
     const actions = document.createElement('div');
     actions.className = 'eonarya-consent__actions';
-    const rejectButton = makeButton('Reddet', reject);
-    const acceptButton = makeButton('Kabul Et', accept);
+    const rejectButton = makeButton(english ? 'Reject' : 'Reddet', reject);
+    const acceptButton = makeButton(english ? 'Accept' : 'Kabul Et', accept);
     actions.append(rejectButton, acceptButton);
     region.append(copy, actions);
 

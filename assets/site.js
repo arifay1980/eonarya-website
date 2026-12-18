@@ -1,10 +1,11 @@
 const toggle=document.querySelector('.menu-toggle');
 const menu=document.querySelector('#main-nav');
+const english=document.documentElement.lang==='en';
 const experience=window.EONARYA_EXPERIENCE||{};
 document.querySelectorAll('[data-content-path]').forEach(node=>{const value=(node.getAttribute('data-content-path')||'').split('.').reduce((current,key)=>current&&current[key],experience);if(typeof value==='string')node.textContent=value});
 document.querySelectorAll('[data-support-link]').forEach(node=>{const kind=node.getAttribute('data-support-link');const support=experience.SUPPORT_COPY||{};const labelKey=kind==='message'?'messageLabel':'helpLabel';const hrefKey=kind==='message'?'messageHref':'helpHref';if(typeof support[labelKey]==='string')node.textContent=support[labelKey];if(typeof support[hrefKey]==='string')node.setAttribute('href',support[hrefKey])});
-function closeMenu(){menu.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Menüyü aç')}
-toggle.addEventListener('click',()=>{const open=menu.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Menüyü kapat':'Menüyü aç')});
+function closeMenu(){menu.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label',english?'Open menu':'Menüyü aç')}
+toggle.addEventListener('click',()=>{const open=menu.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?(english?'Close menu':'Menüyü kapat'):(english?'Open menu':'Menüyü aç'))});
 menu.querySelectorAll('a').forEach(link=>link.addEventListener('click',closeMenu));
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&menu.classList.contains('open')){closeMenu();toggle.focus()}});
 if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el))}else{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'))}
@@ -23,7 +24,7 @@ document.querySelectorAll('[data-carousel]').forEach(carousel=>{
     if(userAction)stop();
   }
   function stop(){if(timer){clearInterval(timer);timer=null}carousel.dataset.paused='true'}
-  slides.forEach((slide,i)=>{slide.setAttribute('role','group');slide.setAttribute('aria-label',`${i+1} / ${slides.length}`);const dot=document.createElement('button');dot.type='button';dot.className='carousel-dot';dot.setAttribute('role','tab');dot.setAttribute('aria-label',`${i+1}. ekranı göster`);dot.addEventListener('click',()=>show(i,true));dots.appendChild(dot)});
+  slides.forEach((slide,i)=>{slide.setAttribute('role','group');slide.setAttribute('aria-label',`${i+1} / ${slides.length}`);const dot=document.createElement('button');dot.type='button';dot.className='carousel-dot';dot.setAttribute('role','tab');dot.setAttribute('aria-label',english?`Show screen ${i+1}`:`${i+1}. ekranı göster`);dot.addEventListener('click',()=>show(i,true));dots.appendChild(dot)});
   carousel.querySelector('[data-carousel-prev]').addEventListener('click',()=>show(active-1,true));
   carousel.querySelector('[data-carousel-next]').addEventListener('click',()=>show(active+1,true));
   carousel.addEventListener('pointerdown',()=>stop(),{once:true});

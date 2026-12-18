@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="/assets/consent.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Help Center — Eonarya</title>
+<meta name="description" content="Eonarya Help Center: answers about Messages, After I’m Gone, the I’m Alive Protocol, Plans, Contacts, Account Verification and more. Contact us directly if you can’t find your answer.">
+<meta name="theme-color" content="#FBFAFE">
+<meta name="author" content="Eonarya">
+<link rel="canonical" href="https://eonarya.com/en/yardim.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%230A0713'/%3E%3Ccircle cx='20' cy='20' r='12' fill='none' stroke='%239C82F0' stroke-width='2.4'/%3E%3Ccircle cx='32' cy='20' r='3.4' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%230A0713'/%3E%3Ccircle cx='20' cy='20' r='12' fill='none' stroke='%239C82F0' stroke-width='2.4'/%3E%3Ccircle cx='32' cy='20' r='3.4' fill='%23fff'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Eonarya">
+<meta property="og:title" content="Help Center — Eonarya">
+<meta property="og:description" content="Find answers to your questions about Eonarya. If you can’t find what you need, contact us directly.">
+<meta property="og:url" content="https://eonarya.com/en/yardim.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Help Center — Eonarya">
+<meta name="twitter:description" content="Find answers to your questions about Eonarya. If you can’t find what you need, contact us directly.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+a{text-decoration:none;color:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+
+:root{
+  --lav-050:#F7F4FF;--lav-100:#EFE7FF;--lav-200:#DDD0FB;--lav-300:#B9A4F2;
+  --purple-500:#7C5CE6;--purple-600:#6D4CFF;--indigo-700:#4B2BE0;
+  --bg:#FBFAFE;--bg-soft:#F4F1FC;--surface:#FFFFFF;
+  --ink:#16121F;--ink-soft:#534E61;--ink-faint:#938DA6;
+  --line:#ECE6F7;--line-strong:#E0D8F2;
+  --d-bg:#0A0713;--d-ink:#F4EFFF;--d-ink-soft:#BCB1D8;--d-ink-faint:#8479A6;--d-line:rgba(180,150,255,.16);
+  --accent:#6D4CFF;
+  --font-head:'Manrope';--font-body:'Manrope',-apple-system,system-ui,sans-serif;
+  --wrap:1180px;--radius:16px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+
+body{font-family:var(--font-body);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.55}
+h1,h2,h3{font-family:var(--font-head),sans-serif;letter-spacing:-.01em;line-height:1.15}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 40px}
+
+/* Nav (aynı desen: index.html / gizlilik.html) */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(251,250,254,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-inner{max-width:var(--wrap);margin:0 auto;padding:18px 40px;display:flex;align-items:center;gap:32px}
+.brand{display:flex;align-items:center;gap:11px}
+.brand-word{font-family:'Jost',sans-serif;font-weight:400;letter-spacing:.42em;font-size:16px;text-indent:.42em;color:var(--ink)}
+.nav-links{display:flex;gap:30px;margin-left:auto}
+.nav-links a{font-size:14.5px;font-weight:500;color:var(--ink-soft);transition:color .25s}
+.nav-links a:hover,.nav-links a[aria-current="page"]{color:var(--accent)}
+
+/* Hero */
+.page-hero{padding:130px 40px 44px;background:var(--d-bg);text-align:center}
+.page-hero-label{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--lav-300);margin-bottom:14px}
+.page-hero h1{font-size:clamp(28px,4.4vw,44px);font-weight:700;color:var(--d-ink)}
+.page-hero p{margin-top:14px;font-size:15.5px;color:var(--d-ink-soft);max-width:44ch;margin-left:auto;margin-right:auto}
+
+/* Arama */
+.search-wrap{max-width:520px;margin:30px auto 0}
+.search-input{
+  width:100%;font:inherit;font-size:15px;color:var(--d-ink);background:rgba(255,255,255,.06);
+  border:1px solid var(--d-line);border-radius:999px;padding:14px 22px;outline:none;
+  transition:border-color .25s,background .25s;
+}
+.search-input::placeholder{color:var(--d-ink-faint)}
+.search-input:focus{border-color:var(--lav-300);background:rgba(255,255,255,.1)}
+
+/* Kategori sekmeleri */
+.cat-nav{position:sticky;top:64px;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}
+.cat-nav-inner{display:inline-flex;gap:8px;padding:14px 40px;max-width:var(--wrap);margin:0 auto}
+.cat-chip{flex:0 0 auto;font-size:13.5px;font-weight:600;color:var(--ink-soft);background:var(--surface);border:1px solid var(--line-strong);border-radius:999px;padding:9px 18px;transition:border-color .2s,color .2s,background .2s}
+.cat-chip:hover{border-color:var(--accent);color:var(--accent)}
+.cat-chip.is-empty{display:none}
+
+/* İçerik */
+.content{max-width:760px;margin:0 auto;padding:56px 40px 20px}
+.ym-empty-state{display:none;text-align:center;padding:60px 20px;color:var(--ink-faint);font-size:15px}
+.ym-section{margin-top:56px}
+.ym-section:first-child{margin-top:0}
+.ym-section-title{font-size:22px;color:var(--ink);padding-bottom:14px;border-bottom:1px solid var(--line-strong);margin-bottom:6px}
+.ym-section.is-empty{display:none}
+
+.faq{display:flex;flex-direction:column}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-item.is-hidden{display:none}
+.faq-item summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 2px;font-size:16px;font-weight:600;color:var(--ink);transition:color .2s}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary:hover{color:var(--accent)}
+.faq-ico{position:relative;width:15px;height:15px;flex:0 0 auto}
+.faq-ico::before,.faq-ico::after{content:"";position:absolute;top:50%;left:50%;width:13px;height:1.6px;border-radius:2px;background:var(--accent);transform:translate(-50%,-50%);transition:transform .3s var(--ease)}
+.faq-ico::after{transform:translate(-50%,-50%) rotate(90deg)}
+.faq-item[open] .faq-ico::after{transform:translate(-50%,-50%) rotate(0)}
+.faq-a{overflow:hidden}
+.faq-a p{padding:0 2px 22px;font-size:15px;color:var(--ink-soft);line-height:1.65;max-width:64ch}
+.faq-a p.is-pending{color:var(--ink-faint);font-style:italic}
+
+/* Destek bölümü */
+.support{background:var(--bg-soft);margin-top:70px;padding:70px 0 90px}
+.support-head{max-width:560px;margin:0 auto 36px;text-align:center}
+.support-head .kicker{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.support-head h2{font-size:clamp(22px,3vw,30px)}
+.support-head p{margin-top:12px;font-size:15px;color:var(--ink-soft)}
+.support-form{max-width:560px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:32px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{margin-bottom:18px;text-align:left}
+.field label{display:block;font-size:13px;font-weight:600;color:var(--ink-soft);margin-bottom:7px}
+.field input,.field select,.field textarea{
+  width:100%;font:inherit;font-size:15px;color:var(--ink);background:var(--bg);
+  border:1px solid var(--line-strong);border-radius:10px;padding:12px 14px;outline:none;
+  transition:border-color .2s;resize:vertical;
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent)}
+.field textarea{min-height:120px}
+.field.has-error input,.field.has-error textarea{border-color:#D64545}
+.field-error{display:none;margin-top:6px;font-size:12.5px;color:#D64545}
+.field.has-error .field-error{display:block}
+.hp-field{position:absolute;left:-9999px;top:-9999px}
+.form-submit{
+  width:100%;display:inline-flex;align-items:center;justify-content:center;gap:.5em;
+  font-family:inherit;font-weight:600;font-size:15px;color:#fff;background:var(--accent);
+  border:none;border-radius:999px;padding:14px 28px;cursor:pointer;transition:opacity .2s,transform .2s;
+}
+.form-submit:hover{transform:translateY(-1px)}
+.form-submit:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.form-status{margin-top:16px;border-radius:10px;padding:14px 16px;font-size:14px;line-height:1.55;display:none}
+.form-status.is-visible{display:block}
+.form-status.is-success{background:#E9F7EE;color:#1F7A3E}
+.form-status.is-error{background:#FBEAEA;color:#9B2C2C}
+
+/* Footer (index.html ile aynı) */
+.footer{background:#070411;color:var(--d-ink);padding:80px 0 40px}
+.footer-inner{display:flex;justify-content:space-between;align-items:flex-start;gap:40px;flex-wrap:wrap;padding-bottom:48px;border-bottom:1px solid var(--d-line)}
+.footer-brand .brand-word{color:#fff}
+.footer-tagline{margin-top:16px;font-family:'Jost',sans-serif;font-weight:300;font-size:15px;letter-spacing:.06em;color:var(--lav-300)}
+.footer-links{display:flex;flex-wrap:wrap;gap:14px 34px}
+.footer-links a{font-size:14.5px;color:var(--d-ink-soft);transition:color .25s}
+.footer-links a:hover{color:#fff}
+.footer-base{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-top:30px}
+.footer-mail{font-size:14.5px;color:var(--d-ink-soft);transition:color .25s}
+.footer-mail:hover{color:var(--lav-300)}
+.footer-copy{font-size:13.5px;color:var(--d-ink-faint)}
+
+@media (max-width:700px){
+  .nav-inner{padding:16px 20px}
+  .nav-links{display:none}
+  .page-hero{padding:118px 20px 40px}
+  .cat-nav-inner{padding:12px 20px}
+  .content{padding:44px 20px 10px}
+  .support-form{padding:24px}
+  .form-row{grid-template-columns:1fr}
+  .wrap{padding:0 20px}
+  .footer-inner{flex-direction:column}
+  .footer-base{flex-direction:column;align-items:flex-start}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition-duration:.001ms!important;animation-duration:.001ms!important}
+}
+</style>
+  <link rel="stylesheet" href="/assets/page-shell.css">
+  <link rel="stylesheet" href="/assets/experience-tokens.css">
+  <link rel="stylesheet" href="/assets/footer-family.css">
+  <link rel="stylesheet" href="/assets/consent.css">
+</head>
+<body data-footer-variant="support">
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/en/" aria-label="Eonarya home">
+      <img class="brand-logo" src="/assets/brand/logo-dark.png" width="720" height="86" alt="Eonarya">
+    </a>
+    <nav class="nav-links" aria-label="Main sections">
+      <a href="/en/#urun">What is Eonarya?</a>
+      <a href="/en/#nasil">How It Works</a>
+      <a href="/en/yardim.html" aria-current="page">Help Center</a>
+      <a href="#destek">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="page-hero">
+  <p class="page-hero-label">Help Center</p>
+  <h1>How can we help you?</h1>
+  <p>Find answers about Messages, After I’m Gone, the I’m Alive Protocol, Plans and your account.</p>
+  <div class="search-wrap">
+    <label for="ym-search" class="visually-hidden" style="position:absolute;left:-9999px">Search the Help Center</label>
+    <input type="search" id="ym-search" class="search-input" placeholder="Search for a topic, e.g. “I’m Alive,” “NFC,” or “plan”…" autocomplete="off">
+  </div>
+</section>
+
+<nav class="cat-nav" aria-label="Kategoriler">
+  <div class="cat-nav-inner" id="ym-cat-nav"></div>
+</nav>
+
+<main class="content">
+  <p class="ym-empty-state" id="ym-empty-state">We couldn’t find a question matching your search. Try another word.</p>
+  <div id="ym-icerik"></div>
+</main>
+
+<section class="support" id="destek">
+  <div class="wrap">
+    <div class="support-head">
+      <p class="kicker">Can’t find the answer you’re looking for?</p>
+      <h2>Write to us directly.</h2>
+      <p>Leave us a short message and we’ll get back to you as soon as possible.</p>
+    </div>
+    <form class="support-form" id="support-form" novalidate>
+      <div class="form-row">
+        <div class="field" id="field-name">
+          <label for="sf-name">Full name</label>
+          <input type="text" id="sf-name" name="name" maxlength="120" required>
+          <p class="field-error">Please enter your first and last name.</p>
+        </div>
+        <div class="field" id="field-email">
+          <label for="sf-email">Email</label>
+          <input type="email" id="sf-email" name="email" maxlength="254" required>
+          <p class="field-error">A valid email address is required.</p>
+        </div>
+      </div>
+      <div class="field" id="field-category">
+        <label for="sf-category">How can we help?</label>
+        <select id="sf-category" name="category" required>
+          <option value="iletisim">Contact us</option>
+          <option value="sorun">Report an issue</option>
+        </select>
+        <p class="field-error">Please choose a support category.</p>
+      </div>
+      <div class="field" id="field-subject">
+        <label for="sf-subject">Subject</label>
+        <input type="text" id="sf-subject" name="subject" maxlength="200" required>
+        <p class="field-error">Please enter a short subject.</p>
+      </div>
+      <div class="field" id="field-message">
+        <label for="sf-message">Message</label>
+        <textarea id="sf-message" name="message" maxlength="4000" required></textarea>
+        <p class="field-error">Please enter your message.</p>
+      </div>
+      <!-- Honeypot — gerçek kullanıcılar görmez/doldurmaz -->
+      <div class="hp-field" aria-hidden="true">
+        <label for="sf-website">Website</label>
+        <input type="text" id="sf-website" name="website" tabindex="-1" autocomplete="off">
+      </div>
+      <button type="submit" class="form-submit" id="sf-submit">Send</button>
+      <div class="form-status" id="sf-status" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <img class="footer-brand-logo" src="/assets/brand/logo-light.png" width="720" height="86" alt="Eonarya">
+      <p class="footer-tagline">LEAVE IT BEYOND TIME</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/gizlilik.html" hreflang="tr">Privacy Policy</a>
+      <a href="/kullanim-sartlari.html" hreflang="tr">Terms of Use</a>
+      <a href="/en/kvkk.html">KVKK</a>
+      <a href="/aydinlatma.html" hreflang="tr">Privacy Notice</a>
+      <a href="/en/yardim.html">Help Center</a>
+      <a href="#destek">Send Us a Message</a>
+
+      <a href="/en/cerez-politikasi.html" data-cookie-settings>Cookie Settings</a></nav>
+  </div>
+  <div class="wrap footer-base">
+    <a href="#destek" class="footer-mail">Send Us a Message</a>
+    <span class="footer-copy">© Eonarya</span>
+  </div>
+</footer>
+
+<script type="application/json" id="help-content-data">
+{
+  "generatedAt": "2026-10-17T12:02:39.901Z",
+  "sourceNote": "English translation of the Help Center content generated from Eonarya/shared/content/helpContent.data.js.",
+  "categories": [
+    {
+      "id": "mesajlar",
+      "label": "Messages",
+      "questions": [
+        {
+          "id": "mesaj-nedir",
+          "question": "What is a message?",
+          "answer": "Messages are words or information you want the people you choose to receive, today, in the future or after you’re gone, at a time or under a condition you set."
+        },
+        {
+          "id": "mesaj-turleri",
+          "question": "What types of messages are available?",
+          "answer": "You can create four types: On a Specific Date, Every Year on the Same Date, On a Birthday and After I’m Gone."
+        },
+        {
+          "id": "mesaj-duzenleme",
+          "question": "Can I edit a message?",
+          "answer": "You can edit a one-time message before an actual delivery attempt begins. Once delivery starts, the content, recipient and schedule are locked. You can edit annual, birthday and special occasion messages for future occurrences."
+        },
+        {
+          "id": "mesaj-silme",
+          "question": "What happens if I delete a message?",
+          "answer": "The message is deleted permanently."
+        },
+        {
+          "id": "mesaj-kanal",
+          "question": "How are messages sent?",
+          "answer": "Messages currently go by email. SMS and WhatsApp are not active yet. The verification methods on your account determine your permission to send to other people, and this is checked again at send time. That third-party verification requirement does not apply when you send to yourself."
+        },
+        {
+          "id": "mesaj-akilli-teslimat",
+          "question": "How does Smart Delivery work?",
+          "answer": "You set a separate channel order for each actual recipient. There is no default order. If a message is unopened on one channel, Eonarya moves to that recipient’s next channel after 24 hours. Opening the message stops the remaining steps. If Repeat Delivery is on, the entire sequence can run one more time at most. Messages currently go by email, while SMS and WhatsApp are inactive. This means there is currently one step, and if Repeat Delivery is on, the email can be sent once more if it remains unopened. Smart Delivery does not apply to deliveries to yourself. Any channels you select are used together in the standard delivery step."
+        },
+        {
+          "id": "mesaj-on-okuma",
+          "question": "Can a message be read before delivery?",
+          "answer": "No. Recipients can see your message only once the time or condition you set is reached. The access link is created at send time."
+        }
+      ]
+    },
+    {
+      "id": "benden-sonra",
+      "label": "After I’m Gone",
+      "questions": [
+        {
+          "id": "bs-nedir",
+          "question": "What is an After I’m Gone message?",
+          "answer": "After I’m Gone is a delivery condition that starts the process of sending the messages and things you’ve entrusted to Eonarya when the conditions set under the I’m Alive Protocol are met."
+        },
+        {
+          "id": "bs-ne-zaman",
+          "question": "When is it sent?",
+          "answer": "The delivery process begins when the conditions set under the I’m Alive Protocol are met."
+        },
+        {
+          "id": "bs-hemen-mi",
+          "question": "Is it sent immediately?",
+          "answer": "No. Verification and the waiting period are completed first."
+        },
+        {
+          "id": "bs-degistirme",
+          "question": "Can I change it later?",
+          "answer": "You can edit an After I’m Gone message until an actual delivery attempt begins. The message is locked once delivery starts."
+        },
+        {
+          "id": "bs-kimler-gorebilir",
+          "question": "Who can see my messages?",
+          "answer": "Only the recipient you choose can see them. Eonarya does not review or check message content."
+        }
+      ]
+    },
+    {
+      "id": "hayattayim",
+      "label": "I’m Alive Protocol",
+      "questions": [
+        {
+          "id": "ht-nedir",
+          "question": "What is the I’m Alive Protocol?",
+          "answer": "The I’m Alive Protocol waits for you to open Eonarya within three intervals you set. Each time you open Eonarya, those intervals restart. If you do not respond within the set intervals, the delivery process starts for messages you created as After I’m Gone. You can add Trusted People to involve people you choose and protect delivery with an additional security step."
+        },
+        {
+          "id": "ht-nasil-calisir",
+          "question": "How does it work?",
+          "answer": "When your chosen interval ends, you receive an I’m Alive notification. If you do not respond, a second notification follows after a delay, then a final one. If you still do not respond and have added Trusted People, they receive a verification request."
+        },
+        {
+          "id": "ht-yanit-verirsem",
+          "question": "What happens if I respond?",
+          "answer": "The process resets and the timer starts again."
+        },
+        {
+          "id": "ht-yanit-vermezsem",
+          "question": "What happens if I don’t respond?",
+          "answer": "Verification moves to the next step."
+        },
+        {
+          "id": "ht-guvenilir-kisi-devreye",
+          "question": "When are Trusted People contacted?",
+          "answer": "If you do not respond to consecutive I’m Alive notifications, Trusted People receive a verification request after the final notification."
+        },
+        {
+          "id": "ht-guvenilir-kisi-yok",
+          "question": "What happens if there are no Trusted People?",
+          "answer": "If you haven’t added Trusted People, the final waiting period begins after the last notification. If you open the app during that time, the process resets. Otherwise, the delivery process for your After I’m Gone messages begins."
+        },
+        {
+          "id": "ht-uygulama-silme",
+          "question": "Does uninstalling the app stop the I’m Alive Protocol?",
+          "answer": "No. Uninstalling the app does not stop the protocol. See Account and Security for details."
+        },
+        {
+          "id": "ht-kapatma",
+          "question": "What happens if I turn off I’m Alive?",
+          "answer": "All pending checks are canceled and the process resets. It starts fresh when you turn it back on."
+        }
+      ]
+    },
+    {
+      "id": "guvenilir-kisiler",
+      "label": "Trusted People",
+      "questions": [
+        {
+          "id": "gk-nedir",
+          "question": "What is a Trusted Person?",
+          "answer": "Trusted People are people you select beforehand to help verify the situation if you cannot be reached. Their verification adds a security step before your After I’m Gone deliveries begin."
+        },
+        {
+          "id": "gk-kac-kisi",
+          "question": "How many people do I need to add?",
+          "answer": "You need to add at least five. There is no maximum."
+        },
+        {
+          "id": "gk-kac-onay",
+          "question": "How many confirmations are required?",
+          "answer": "By default, three Trusted People must respond “not alive.” When the threshold is met, the final waiting period begins before messages are sent. “Alive” responses and unanswered requests do not count toward the threshold."
+        },
+        {
+          "id": "gk-mesaj-gorebilir-mi",
+          "question": "Can a Trusted Person see my messages?",
+          "answer": "No. Trusted People only take part in verification and cannot see your messages."
+        },
+        {
+          "id": "gk-listeden-cikma",
+          "question": "What happens if a Trusted Person leaves the list?",
+          "answer": "Your number of active Trusted People is recalculated. If it approaches the approval threshold, you receive an email warning. If it drops below the threshold, the I’m Alive Protocol stops automatically and you are notified."
+        },
+        {
+          "id": "gk-iletisim-durdurma",
+          "question": "Can a Trusted Person stop communication from me?",
+          "answer": "Yes. A Trusted Person can stop all communication from you. They become inactive, no longer count toward verification and you are notified."
+        }
+      ]
+    },
+    {
+      "id": "planlar",
+      "label": "Plans",
+      "questions": [
+        {
+          "id": "plan-nedir",
+          "question": "What is a plan?",
+          "answer": "Plans help you track payments, money owed to you, dues, rent, installments and other recurring tasks, and remind the people involved when needed."
+        },
+        {
+          "id": "plan-paylasim",
+          "question": "What does sharing a plan do?",
+          "answer": "Sharing creates separate tracking records for the person. It does not send a message."
+        },
+        {
+          "id": "plan-silme",
+          "question": "What happens if I delete a plan?",
+          "answer": "The plan is deleted permanently."
+        },
+        {
+          "id": "plan-otomatik-mesaj",
+          "question": "Do plans send messages automatically?",
+          "answer": "When something is overdue, Eonarya can create a reminder message for the person involved on your behalf."
+        },
+        {
+          "id": "plan-gecikme-bildirimi",
+          "question": "What is an overdue notification?",
+          "answer": "It’s a reminder sent when an item remains incomplete after its expected date."
+        },
+        {
+          "id": "plan-gecikme-analizi",
+          "question": "How does Overdue Analysis work?",
+          "answer": "You can estimate interest on overdue plan items by selecting a statutory, deposit or dues rate. You can calculate for the whole plan, for one tag or for one person, choose open items or all items including completed ones, and set a date range. The calculation reads rates from the current table each time. If a monthly rate is missing, the nearest earlier rate is used and shown to you. If no suitable earlier rate exists, the calculation stops. Amount changes and partial payments can make the result approximate. The result is for information only, does not change your plan records and does not replace a legal assessment."
+        }
+      ]
+    },
+    {
+      "id": "kisiler",
+      "label": "Contacts",
+      "questions": [
+        {
+          "id": "kisi-eklemek",
+          "question": "What does adding a contact do?",
+          "answer": "It saves the contact details you’ll use for messages and plans."
+        },
+        {
+          "id": "kisi-silme",
+          "question": "What happens if I delete a contact?",
+          "answer": "If the contact is used in a pending message or delivery, in an active plan or as a Trusted Person in the I’m Alive Protocol, you must first remove those links. Once the contact has no active links, you can permanently delete it."
+        },
+        {
+          "id": "kisi-iletisim-degisme",
+          "question": "What happens if contact details change?",
+          "answer": "You can update the contact’s details. Existing messages and shared plans keep the addresses selected when they were set up. You can use synchronization to update the active shares that should use the current address."
+        },
+        {
+          "id": "kisi-mesaj-istemiyor",
+          "question": "What happens if someone doesn’t want messages from me?",
+          "answer": "The contact becomes inactive and cannot be used in new messages or plans. If they’re a Trusted Person, they no longer count toward verification."
+        },
+        {
+          "id": "kisi-tekrar-ekleme",
+          "question": "Can I add the same person more than once?",
+          "answer": "Yes. You can add the same person more than once. The system does not automatically prevent duplicates."
+        }
+      ]
+    },
+    {
+      "id": "teslimatlar",
+      "label": "Deliveries",
+      "questions": [
+        {
+          "id": "teslimat-nedir",
+          "question": "What is a delivery?",
+          "answer": "A delivery is the process of getting a message to its recipient."
+        },
+        {
+          "id": "teslimat-ne-zaman-baslar",
+          "question": "When does delivery start?",
+          "answer": "Depending on the message type, it starts on the date you chose, on the recipient’s birthday or when the I’m Alive Protocol is complete."
+        },
+        {
+          "id": "teslimat-nasil-anlarim",
+          "question": "Where can I see whether my message was delivered?",
+          "answer": "You can see its status in the Messages list or in the message details. Plus includes a detailed recipient-by-recipient Delivery History."
+        },
+        {
+          "id": "teslimat-goruntulendi-mi",
+          "question": "Can I see whether it was viewed?",
+          "answer": "Yes. “Viewed” in Delivery History means the recipient opened the delivery page but hasn’t opened the message. “Opened” means they used “Open Message” to open the content. This does not prove they read it in full."
+        },
+        {
+          "id": "teslimat-basarisiz",
+          "question": "What happens if my message can’t be delivered?",
+          "answer": "If there is a technical problem, the system may try again where appropriate. If delivery cannot be completed, you can see the result and any available explanation in Messages. Plus includes recipient-level details in Delivery History."
+        }
+      ]
+    },
+    {
+      "id": "hesap-guvenlik",
+      "label": "Account and Security",
+      "questions": [
+        {
+          "id": "hg-pin",
+          "question": "What does a PIN protect?",
+          "answer": "It protects access to the app on this device."
+        },
+        {
+          "id": "hg-biyometrik",
+          "question": "What does biometric protection protect?",
+          "answer": "It protects access to the app on this device."
+        },
+        {
+          "id": "hg-uygulama-silme",
+          "question": "What happens if I uninstall the app?",
+          "answer": "Your account and data remain on the server, and uninstalling the app does not stop any processes, including the I’m Alive Protocol. After reinstalling, you can continue with the same account."
+        },
+        {
+          "id": "hg-hesap-silme",
+          "question": "What happens if I delete my account?",
+          "answer": "Account deletion is permanent. Your account is closed, your messages, plans and contacts are deleted, and the I’m Alive Protocol stops. Creating a new account with the same email address later does not restore your previous data."
+        },
+        {
+          "id": "hg-saglik-puani",
+          "question": "What does the Health Center score show?",
+          "answer": "The Health Center score is a weighted summary of your current readiness across I’m Alive, messages, your account, contacts, plans and security. It is separate from the Delivery Readiness indicator and does not guarantee a message will be delivered."
+        },
+        {
+          "id": "hg-veri-koruma",
+          "question": "How is my data protected?",
+          "answer": "Reasonable technical and administrative measures are used to protect your data. Access is limited to authorized system components."
+        }
+      ]
+    },
+    {
+      "id": "hesap-dogrulamalari",
+      "label": "Account Verification",
+      "questions": [
+        {
+          "id": "hd-neden-dogrulama",
+          "question": "Why do I need to verify my account?",
+          "answer": "Eonarya can deliver messages to others on your behalf under the conditions you set, as well as store your data. Delivery to others requires extra assurance that you control your account. Your verification methods determine which delivery channels you can use. You can use Eonarya without verification, create content for yourself, and select other people as recipients to save planned Messages or Plans. Actual deliveries to others and activation of the Additional I’m Alive Protocol require verification."
+        },
+        {
+          "id": "hd-eposta-dogrulama",
+          "question": "What does email verification mean?",
+          "answer": "Email verification confirms that you can access your registered email address. On its own, it does not prove your identity or replace the Republic of Türkiye identity card verification required for delivery to other people."
+        },
+        {
+          "id": "hd-apple",
+          "question": "What does verification with Apple do?",
+          "answer": "Linking your Apple account to Eonarya lets you sign in and keep the accounts linked. Sending messages to others requires verification with a Republic of Türkiye identity card."
+        },
+        {
+          "id": "hd-google",
+          "question": "What does verification with Google do?",
+          "answer": "Linking your Google account to Eonarya lets you sign in and keep the accounts linked. Sending messages to others requires verification with a Republic of Türkiye identity card."
+        },
+        {
+          "id": "hd-nfc",
+          "question": "What does verification with a Republic of Türkiye identity card and NFC do?",
+          "answer": "Matching your identity card through NFC provides the highest level of assurance in Eonarya. It is required to send messages to someone else and enables all supported delivery methods once complete. Information read from the card is used only to compare against your account during verification. It is not stored. Only the successful verification is recorded on your account."
+        },
+        {
+          "id": "hd-nfc-hangi-bilgiler",
+          "question": "What information is read from my identity card?",
+          "answer": "During NFC identity matching, your first name, last name and date of birth are read from the chip and used only to match against your Eonarya account details. Your Turkish national identity number is not extracted as a separate field, sent to the server during matching or recorded."
+        },
+        {
+          "id": "hd-nfc-saklama",
+          "question": "Do you store my Turkish national identity number or a copy of my card?",
+          "answer": "No. Your Turkish national identity number, the card’s raw NFC data, information you enter to read the card (document number, date of birth and expiration date), and copies of your identity card are not stored permanently."
+        },
+        {
+          "id": "hd-nfc-sonra-ne-oluyor",
+          "question": "What happens to the identity information after it is read?",
+          "answer": "Your first name, last name and date of birth are compared with the details on your account only during verification. Data read from the card is not stored. Your account keeps only a verification record showing that the identity match succeeded."
+        },
+        {
+          "id": "hd-nfc-zorunlu-mu",
+          "question": "Is identity matching with NFC required?",
+          "answer": "You can use Eonarya or create content for yourself without NFC identity matching. The requirement depends on the feature. Sending messages to others requires NFC identity matching. Apple and Google connections are for sign-in and account linking only. See the Apple and Google verification questions for details."
+        },
+        {
+          "id": "hd-birden-fazla-yontem",
+          "question": "Can I use more than one verification method?",
+          "answer": "Yes. You can link an Apple or Google account for sign-in and also verify your Republic of Türkiye identity card. Available delivery options are determined automatically based on the identity card verification on your account."
+        },
+        {
+          "id": "hd-cihaz-degisimi",
+          "question": "What happens if I change devices?",
+          "answer": "If you have verified your Republic of Türkiye identity card with NFC, you can switch between Android and iOS. Your Apple or Google connection is for sign-in only, and switching devices does not affect your delivery permissions."
+        },
+        {
+          "id": "hd-dogrulama-kaldirma",
+          "question": "What happens if my identity match is revoked?",
+          "answer": "If identity details on your account change, such as your date of birth, or the match is revoked for security reasons, your permission to send to others ends. Deliveries that come due are not sent. You regain permission when you match your card again."
+        },
+        {
+          "id": "hd-aliciya-gosterim",
+          "question": "Are verifications shown to the person who receives my message?",
+          "answer": "Yes. For deliveries to other people, the recipient sees the highest level of verification on your account, such as the fact that your Republic of Türkiye identity card was matched. This is shown on every such delivery and cannot be turned off. It is not shown on deliveries to yourself."
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  'use strict';
+
+  var NULL_ANSWER_TEXT = 'We’re still preparing an answer to this question.';
+
+  var payload = JSON.parse(document.getElementById('help-content-data').textContent);
+  var categories = payload.categories || [];
+
+  var catNav = document.getElementById('ym-cat-nav');
+  var content = document.getElementById('ym-icerik');
+  var emptyState = document.getElementById('ym-empty-state');
+
+  var sectionsById = {};
+  var chipsById = {};
+
+  categories.forEach(function(cat){
+    var chip = document.createElement('a');
+    chip.href = '#' + cat.id;
+    chip.className = 'cat-chip';
+    chip.textContent = cat.label;
+    catNav.appendChild(chip);
+    chipsById[cat.id] = chip;
+
+    var section = document.createElement('section');
+    section.className = 'ym-section';
+    section.id = cat.id;
+
+    var h2 = document.createElement('h2');
+    h2.className = 'ym-section-title';
+    h2.textContent = cat.label;
+    section.appendChild(h2);
+
+    var list = document.createElement('div');
+    list.className = 'faq';
+
+    cat.questions.forEach(function(q){
+      var details = document.createElement('details');
+      details.className = 'faq-item';
+      details.id = cat.id + '__' + q.id;
+
+      var summary = document.createElement('summary');
+      summary.appendChild(document.createTextNode(q.question));
+      var ico = document.createElement('span');
+      ico.className = 'faq-ico';
+      ico.setAttribute('aria-hidden', 'true');
+      summary.appendChild(ico);
+      details.appendChild(summary);
+
+      var answerWrap = document.createElement('div');
+      answerWrap.className = 'faq-a';
+      var p = document.createElement('p');
+      if (q.answer) {
+        p.textContent = q.answer;
+      } else {
+        p.textContent = NULL_ANSWER_TEXT;
+        p.classList.add('is-pending');
+      }
+      answerWrap.appendChild(p);
+      details.appendChild(answerWrap);
+
+      details.dataset.searchText = (q.question + ' ' + (q.answer || '')).toLocaleLowerCase('en');
+      setupAccordion(details);
+      list.appendChild(details);
+    });
+
+    section.appendChild(list);
+    content.appendChild(section);
+    sectionsById[cat.id] = section;
+  });
+
+  function setupAccordion(item){
+    var ans = item.querySelector('.faq-a');
+    ans.style.height = '0px';
+    ans.style.transition = 'height .32s cubic-bezier(.22,.61,.36,1)';
+    var sum = item.querySelector('summary');
+    sum.addEventListener('click', function(ev){
+      ev.preventDefault();
+      var isOpen = item.hasAttribute('open');
+      if (isOpen) {
+        ans.style.height = ans.scrollHeight + 'px';
+        requestAnimationFrame(function(){ ans.style.height = '0px'; });
+        ans.addEventListener('transitionend', function te(){ item.removeAttribute('open'); ans.removeEventListener('transitionend', te); });
+      } else {
+        item.setAttribute('open', '');
+        ans.style.height = ans.scrollHeight + 'px';
+        ans.addEventListener('transitionend', function te(){ ans.style.height = 'auto'; ans.removeEventListener('transitionend', te); });
+      }
+    });
+  }
+
+  function openItem(item){
+    if (item.hasAttribute('open')) return;
+    item.setAttribute('open', '');
+    var ans = item.querySelector('.faq-a');
+    ans.style.height = 'auto';
+  }
+
+  /* ---------- Arama ---------- */
+  var searchInput = document.getElementById('ym-search');
+  function applySearch(query){
+    var q = query.trim().toLocaleLowerCase('en');
+    var anyVisible = false;
+    categories.forEach(function(cat){
+      var section = sectionsById[cat.id];
+      var items = section.querySelectorAll('.faq-item');
+      var sectionHasMatch = false;
+      items.forEach(function(item){
+        var matches = !q || item.dataset.searchText.indexOf(q) !== -1;
+        item.classList.toggle('is-hidden', !matches);
+        if (matches) sectionHasMatch = true;
+      });
+      section.classList.toggle('is-empty', !sectionHasMatch);
+      chipsById[cat.id].classList.toggle('is-empty', !sectionHasMatch);
+      if (sectionHasMatch) anyVisible = true;
+    });
+    emptyState.style.display = anyVisible ? 'none' : 'block';
+  }
+  searchInput.addEventListener('input', function(){ applySearch(searchInput.value); });
+
+  /* ---------- Derin bağlantı: #kategoriId veya #kategoriId/soruId ---------- */
+  function openFromHash(){
+    var raw = decodeURIComponent(location.hash.replace('#', ''));
+    if (!raw || raw === 'destek') return;
+    var parts = raw.split('/');
+    var catId = parts[0];
+    var qId = parts[1];
+    var section = sectionsById[catId];
+    if (!section) return;
+    if (qId) {
+      var details = document.getElementById(catId + '__' + qId);
+      if (details) {
+        openItem(details);
+        details.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+    }
+    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  window.addEventListener('hashchange', openFromHash);
+  if (location.hash) openFromHash();
+
+  /* ---------- Destek formu ---------- */
+  var SUPPORT_ENDPOINT = 'https://iicxjffkuxkelmplvieg.supabase.co/functions/v1/support-request';
+  var HATA_METINLERI = {
+    bilgi_eksik: 'Please fill in all the fields.',
+    gecersiz_email: 'Enter a valid email address.',
+    alan_cok_uzun: 'One of the fields is too long. Please shorten it.',
+    cok_sik_istek: 'You sent several messages in a short time. Please try again later.',
+    kayit_hatasi: 'Something went wrong. Please try again later.',
+    gecersiz_istek: 'The request could not be sent. Refresh the page and try again.',
+  };
+
+  var form = document.getElementById('support-form');
+  var submitBtn = document.getElementById('sf-submit');
+  var statusEl = document.getElementById('sf-status');
+
+  function clearErrors(){
+    ['name', 'email', 'subject', 'message'].forEach(function(f){
+      document.getElementById('field-' + f).classList.remove('has-error');
+    });
+  }
+  function showStatus(kind, text){
+    statusEl.textContent = text;
+    statusEl.className = 'form-status is-visible is-' + kind;
+  }
+  function hideStatus(){
+    statusEl.className = 'form-status';
+    statusEl.textContent = '';
+  }
+
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    hideStatus();
+    clearErrors();
+
+    var name = document.getElementById('sf-name').value.trim();
+    var email = document.getElementById('sf-email').value.trim();
+    var category = document.getElementById('sf-category').value;
+    var subject = document.getElementById('sf-subject').value.trim();
+    var message = document.getElementById('sf-message').value.trim();
+    var website = document.getElementById('sf-website').value;
+
+    var hasError = false;
+    if (!name) { document.getElementById('field-name').classList.add('has-error'); hasError = true; }
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { document.getElementById('field-email').classList.add('has-error'); hasError = true; }
+    if (!subject) { document.getElementById('field-subject').classList.add('has-error'); hasError = true; }
+    if (!message) { document.getElementById('field-message').classList.add('has-error'); hasError = true; }
+    if (hasError) return;
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending…';
+
+    fetch(SUPPORT_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: name, email: email, category: category, subject: subject, message: message, website: website }),
+    })
+      .then(function(res){ return res.json().then(function(data){ return { status: res.status, data: data }; }); })
+      .then(function(result){
+        if (result.data && result.data.ok) {
+          form.reset();
+          showStatus('success', 'We received your message. Thank you. We’ll get back to you as soon as possible.');
+        } else {
+          var kod = result.data && result.data.hata;
+          showStatus('error', HATA_METINLERI[kod] || HATA_METINLERI.gecersiz_istek);
+        }
+      })
+      .catch(function(){
+        showStatus('error', 'Connection error. Check your internet connection and try again.');
+      })
+      .finally(function(){
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send';
+      });
+  });
+})();
+</script>
+</body>
+</html>
