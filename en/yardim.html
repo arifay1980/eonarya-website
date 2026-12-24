@@ -293,7 +293,7 @@ h1,h2,h3{font-family:var(--font-head),sans-serif;letter-spacing:-.01em;line-heig
         {
           "id": "mesaj-turleri",
           "question": "What types of messages are available?",
-          "answer": "You can create four types: On a Specific Date, Every Year on the Same Date, On a Birthday and After I’m Gone."
+          "answer": "You can create five types: On a Specific Date, Every Year on the Same Date, On a Birthday, On Important Days and After I’m Gone."
         },
         {
           "id": "mesaj-duzenleme",
@@ -318,7 +318,7 @@ h1,h2,h3{font-family:var(--font-head),sans-serif;letter-spacing:-.01em;line-heig
         {
           "id": "mesaj-on-okuma",
           "question": "Can a message be read before delivery?",
-          "answer": "No. Recipients can see your message only once the time or condition you set is reached. The access link is created at send time."
+          "answer": "No. Recipients can see your message only once the time or condition you set is reached. The access link is created at send time. If your membership is Free when the message is sent, the link is valid for 7 days. If it is Plus, the link is valid for 30 days. Later membership changes do not affect this period. The expiry date is shown in the recipient’s email."
         }
       ]
     },
@@ -395,7 +395,7 @@ h1,h2,h3{font-family:var(--font-head),sans-serif;letter-spacing:-.01em;line-heig
         {
           "id": "ht-kapatma",
           "question": "What happens if I turn off I’m Alive?",
-          "answer": "All pending checks are canceled and the process resets. It starts fresh when you turn it back on."
+          "answer": "Pending checks are canceled, and your Trusted People list, time periods and channel choices are deleted. Your After I’m Gone messages are not deleted, but they will not be sent until you set up the protocol again."
         }
       ]
     },
@@ -457,17 +457,22 @@ h1,h2,h3{font-family:var(--font-head),sans-serif;letter-spacing:-.01em;line-heig
         {
           "id": "plan-otomatik-mesaj",
           "question": "Do plans send messages automatically?",
-          "answer": "When something is overdue, Eonarya can create a reminder message for the person involved on your behalf."
+          "answer": "Only if you turn on Automatic Reminders. This is a Plus feature: for an overdue item, an email is sent to the person you chose without asking for your approval each time. When it is off, no message is sent automatically."
         },
         {
           "id": "plan-gecikme-bildirimi",
           "question": "What is an overdue notification?",
-          "answer": "It’s a reminder sent when an item remains incomplete after its expected date."
+          "answer": "It’s a reminder sent to you about an incomplete item. Depending on the timing you choose in the plan, it arrives as the due date approaches, on the due date or after it has passed."
         },
         {
           "id": "plan-gecikme-analizi",
           "question": "How does Overdue Analysis work?",
           "answer": "You can estimate interest on overdue plan items by selecting a statutory, deposit or dues rate. You can calculate for the whole plan, for one tag or for one person, choose open items or all items including completed ones, and set a date range. The calculation reads rates from the current table each time. If a monthly rate is missing, the nearest earlier rate is used and shown to you. If no suitable earlier rate exists, the calculation stops. Amount changes and partial payments can make the result approximate. The result is for information only, does not change your plan records and does not replace a legal assessment."
+        },
+        {
+          "id": "plan-takvim-senkronizasyonu",
+          "question": "How does calendar sync work?",
+          "answer": "Events you delete manually from Apple Calendar are not recreated automatically. If you choose to sync during setup, eligible events may be added again. For recurring events, the limit from today onward is 30 events for daily, 52 for weekly, 24 for monthly and 12 for yearly recurrence. If the end date or number of repeats allows fewer events, that limit applies."
         }
       ]
     },
@@ -498,7 +503,7 @@ h1,h2,h3{font-family:var(--font-head),sans-serif;letter-spacing:-.01em;line-heig
         {
           "id": "kisi-tekrar-ekleme",
           "question": "Can I add the same person more than once?",
-          "answer": "Yes. You can add the same person more than once. The system does not automatically prevent duplicates."
+          "answer": "The same phone number or email address cannot be saved twice. You can add the new information to the existing contact."
         }
       ]
     },
@@ -514,7 +519,7 @@ h1,h2,h3{font-family:var(--font-head),sans-serif;letter-spacing:-.01em;line-heig
         {
           "id": "teslimat-ne-zaman-baslar",
           "question": "When does delivery start?",
-          "answer": "Depending on the message type, it starts on the date you chose, on the recipient’s birthday or when the I’m Alive Protocol is complete."
+          "answer": "Depending on the message type, it starts on the date you chose, on the recipient’s birthday, on the important day or when the I’m Alive Protocol is complete."
         },
         {
           "id": "teslimat-nasil-anlarim",
@@ -555,7 +560,7 @@ h1,h2,h3{font-family:var(--font-head),sans-serif;letter-spacing:-.01em;line-heig
         {
           "id": "hg-hesap-silme",
           "question": "What happens if I delete my account?",
-          "answer": "Account deletion is permanent. Your account is closed, your messages, plans and contacts are deleted, and the I’m Alive Protocol stops. Creating a new account with the same email address later does not restore your previous data."
+          "answer": "Account deletion is permanent. Your account is closed, your messages, plans and contacts are deleted, and the I’m Alive Protocol stops. Creating a new account with the same email address later does not restore your previous data. If you have a Plus subscription, you also need to cancel it separately in your Apple Account settings."
         },
         {
           "id": "hg-saglik-puani",
@@ -631,7 +636,7 @@ h1,h2,h3{font-family:var(--font-head),sans-serif;letter-spacing:-.01em;line-heig
         {
           "id": "hd-dogrulama-kaldirma",
           "question": "What happens if my identity match is revoked?",
-          "answer": "If identity details on your account change, such as your date of birth, or the match is revoked for security reasons, your permission to send to others ends. Deliveries that come due are not sent. You regain permission when you match your card again."
+          "answer": "If identity details on your account change, such as your date of birth, or the match is revoked for security reasons, your permission to send to others ends. Deliveries that come due are not sent. You regain permission when you match your card again. Deliveries whose time passes during this period are not sent later."
         },
         {
           "id": "hd-aliciya-gosterim",

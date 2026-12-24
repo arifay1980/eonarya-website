@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-17T12:02:39.901Z",
+  "generatedAt": "2026-12-24T10:53:22.844Z",
   "sourceNote": "GENERATED — DO NOT EDIT. Kaynak: Eonarya/shared/content/helpContent.data.js (npm run sync:help ile üretildi).",
   "categories": [
     {
@@ -14,7 +14,7 @@
         {
           "id": "mesaj-turleri",
           "question": "Hangi mesaj türleri var?",
-          "answer": "Dört tür mesaj oluşturabilirsin: Belirli Tarihte gönderilen mesaj, Her Yıl Aynı Tarihte tekrarlanan mesaj, Doğum Gününde gönderilen mesaj ve Benden Sonra mesajı."
+          "answer": "Beş tür mesaj oluşturabilirsin: Belirli Tarihte, Her Yıl Aynı Tarihte, Doğum Gününde, Önemli Günlerde ve Benden Sonra."
         },
         {
           "id": "mesaj-duzenleme",
@@ -39,7 +39,7 @@
         {
           "id": "mesaj-on-okuma",
           "question": "Mesaj teslim edilmeden önce okunabilir mi?",
-          "answer": "Hayır. Alıcılar mesajını, belirlediğin zaman veya koşul gerçekleşmeden göremez; erişim bağlantısı gönderim anında oluşturulur."
+          "answer": "Hayır. Alıcılar mesajını, belirlediğin zaman veya koşul gerçekleşmeden göremez. Erişim bağlantısı gönderim anında oluşturulur. Gönderim sırasında üyeliğin Free ise bağlantı 7 gün, Plus ise 30 gün geçerlidir. Sonraki üyelik değişiklikleri bu süreyi değiştirmez. Bitiş tarihi alıcının e-postasında yer alır."
         }
       ]
     },
@@ -116,7 +116,7 @@
         {
           "id": "ht-kapatma",
           "question": "Hayattayım'ı kapatırsam ne olur?",
-          "answer": "Bekleyen tüm kontroller iptal edilir ve süreç sıfırlanır. Yeniden açtığında temiz bir başlangıçtan devam eder."
+          "answer": "Bekleyen kontroller iptal edilir; güvenilir kişi listen, sürelerin ve kanal seçimlerin silinir. Benden Sonra mesajların silinmez ama protokolü yeniden kurana kadar gönderilmez."
         }
       ]
     },
@@ -178,17 +178,22 @@
         {
           "id": "plan-otomatik-mesaj",
           "question": "Planlar otomatik mesaj gönderir mi?",
-          "answer": "Bir şey geciktiğinde Eonarya senin yerine ilgili kişiye hatırlatma mesajı oluşturabilir."
+          "answer": "Yalnız Otomatik Hatırlatmalar'ı açarsan. Plus özelliğidir; geciken kayıt için seçtiğin kişiye e-posta senin ayrıca onayın olmadan gönderilir. Kapalıyken kendiliğinden mesaj gönderilmez."
         },
         {
           "id": "plan-gecikme-bildirimi",
           "question": "Gecikme bildirimi nedir?",
-          "answer": "Beklenen tarih geçtiği halde tamamlanmamış bir kayıt olduğunda gönderilen hatırlatmadır."
+          "answer": "Tamamlanmamış bir kayıt için sana gönderilen hatırlatmadır. Planda seçtiğin zamana göre vade yaklaşırken, vade gününde veya vade geçtiğinde gelir."
         },
         {
           "id": "plan-gecikme-analizi",
           "question": "Gecikme Analizi nasıl çalışır?",
           "answer": "Geciken plan kayıtların için Yasal, Mevduat veya Aidat türünü seçerek tahmini faiz hesaplayabilirsin. Hesabı tüm planla, bir etiketle veya bir kişiyle sınırlayabilir; yalnız açık kayıtları ya da tamamlananlar dahil tüm kayıtları ve tarih aralığını seçebilirsin. Oranlar her hesaplamada güncel oran tablosundan okunur. Bir ayın oranı yoksa önceki en yakın tanımlı ay kullanılır ve bu sana gösterilir; daha eski uygun oran da yoksa hesaplama durur. Tutar değişiklikleri ve kısmi ödemeler sonucu yaklaşık hale getirebilir. Sonuç yalnız bilgi amaçlıdır, plan kayıtlarını değiştirmez ve hukuki değerlendirme yerine geçmez."
+        },
+        {
+          "id": "plan-takvim-senkronizasyonu",
+          "question": "Takvim senkronizasyonu nasıl çalışır?",
+          "answer": "Apple Takvim’den elle sildiğin etkinlikler otomatik olarak yeniden oluşturulmaz. Kurulumda Senkronize Et’i seçersen uygun etkinlikler yeniden eklenebilir. Tekrarlayan etkinliklerde bugün ve sonrası için üst sınır günlükte 30, haftalıkta 52, aylıkta 24, yıllıkta 12 etkinliktir. Bitiş tarihi veya tekrar sayısı daha az etkinliğe izin veriyorsa o sınır geçerlidir."
         }
       ]
     },
@@ -219,7 +224,7 @@
         {
           "id": "kisi-tekrar-ekleme",
           "question": "Aynı kişiyi birden fazla kez ekleyebilir miyim?",
-          "answer": "Evet, aynı kişiyi birden fazla kez ekleyebilirsin; sistem bunu otomatik olarak engellemez."
+          "answer": "Aynı telefon numarası veya e-posta ikinci kez kaydedilemez. Yeni bilgiyi mevcut kişiye ekleyebilirsin."
         }
       ]
     },
@@ -235,7 +240,7 @@
         {
           "id": "teslimat-ne-zaman-baslar",
           "question": "Teslimat ne zaman başlar?",
-          "answer": "Mesajın türüne göre belirlediğin tarihte, doğum gününde veya Hayattayım Protokolü tamamlandığında başlar."
+          "answer": "Mesajın türüne göre belirlediğin tarihte, doğum gününde, önemli günde veya Hayattayım Protokolü tamamlandığında başlar."
         },
         {
           "id": "teslimat-nasil-anlarim",
@@ -276,7 +281,7 @@
         {
           "id": "hg-hesap-silme",
           "question": "Hesabımı silersem ne olur?",
-          "answer": "Hesap silme geri alınamaz. Hesabın kapatılır; mesajların, planların ve kişi kayıtların silinir, Hayattayım Protokolü durdurulur. Daha sonra aynı e-posta adresiyle yeni bir hesap açsan bile önceki verilerin geri gelmez."
+          "answer": "Hesap silme geri alınamaz. Hesabın kapatılır; mesajların, planların ve kişi kayıtların silinir, Hayattayım Protokolü durdurulur. Daha sonra aynı e-posta adresiyle yeni bir hesap açsan bile önceki verilerin geri gelmez. Plus aboneliğin varsa ayrıca Apple Kimliği ayarlarından iptal etmen gerekir."
         },
         {
           "id": "hg-saglik-puani",
@@ -352,7 +357,7 @@
         {
           "id": "hd-dogrulama-kaldirma",
           "question": "Kimlik eşleşmem iptal olursa ne olur?",
-          "answer": "Hesabındaki doğum tarihi gibi kimlik bilgileri değişirse ya da güvenlik nedeniyle eşleşme iptal edilirse başka kişilere teslimat yetkin sona erer. Bu durumda zamanı gelen teslimatlar gönderilmez; kartını yeniden eşleştirdiğinde yetki yeniden açılır."
+          "answer": "Hesabındaki doğum tarihi gibi kimlik bilgileri değişirse ya da güvenlik nedeniyle eşleşme iptal edilirse başka kişilere teslimat yetkin sona erer. Bu durumda zamanı gelen teslimatlar gönderilmez; kartını yeniden eşleştirdiğinde yetki yeniden açılır. Bu sırada zamanı geçen gönderimler sonradan gönderilmez."
         },
         {
           "id": "hd-aliciya-gosterim",
