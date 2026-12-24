@@ -16,6 +16,8 @@ const publicPages = [
   'ucuncu-kisi-aydinlatma.html',
   'cerez-politikasi.html',
   'blog/index.html',
+  ...fs.readdirSync(path.join(root, 'en')).filter((ad) => ad.endsWith('.html')).map((ad) => `en/${ad}`),
+  'en/blog/index.html',
 ];
 const privatePages = ['bilgi.html', 'mesaj.html', 'onay.html', 'onay-hatirlatma.html', 'tercihler.html'];
 
@@ -66,7 +68,7 @@ function descendants(node) {
   return result;
 }
 
-function runtime({ stored = null, storageFails = false } = {}) {
+function runtime({ stored = null, storageFails = false, lang = 'tr' } = {}) {
   const values = new Map();
   if (stored !== null) values.set('eonarya_cookie_consent', stored);
   const settings = new FakeElement('button');
@@ -77,6 +79,7 @@ function runtime({ stored = null, storageFails = false } = {}) {
 
   const document = {
     readyState: 'complete',
+    documentElement: { lang },
     referrer: 'https://referrer.example/onceki?token=secret#private',
     head,
     body,
@@ -156,8 +159,10 @@ test('Çerez Politikası onaylı içeriği, ayar erişimini ve kanonik adresi ko
   assert.equal((html.match(/class="doc-section-title"/g) || []).length, 13);
   assert.match(html, /Google Analytics’e gönderilmeyen bilgiler/);
   assert.match(html, /data-cookie-settings/);
-  assert.match(source, /const POLICY_PATH = '\/cerez-politikasi\.html'/);
-  assert.match(source, /policy\.href = POLICY_PATH/);
+  for (const [lang, adres] of [['tr', '/cerez-politikasi.html'], ['en', '/en/cerez-politikasi.html']]) {
+    const politika = descendants(runtime({ lang }).body).find((element) => element.tagName === 'A');
+    assert.equal(politika.href, adres, `${lang}: panel kendi dilindeki politikaya bağlanır`);
+  }
 });
 
 test('ilk ziyaret ve geçersiz tercih fail-closed kalır, banner görünür', () => {

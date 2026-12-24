@@ -7,19 +7,19 @@
       "page": "kullanim-sartlari.html",
       "version": "1.1",
       "canonicalSha256": "894837ab6d60a95b12f886c69d242e11dbee924508ed9cabd2e4d0cb1a5285f2",
-      "pageVisibleTextSha256": "48461146cf5b5f0dfbac61f688106b2aa13d1a317b02a4fb58d53eed3be2cfee"
+      "pageVisibleTextSha256": "3504e7618d6ce01acd08004f14e907a711706fc8da678417c160fd64ecaf8148"
     },
     "GIZLILIK_POLITIKASI": {
       "page": "gizlilik.html",
       "version": "1.4",
       "canonicalSha256": "1c08d6beafbf33ad3166c6247d80d611e13d0c196be63948bff4801c51b8e902",
-      "pageVisibleTextSha256": "ae81db1b40a977923e1680601497e8c03247471db348eb04281aac3bbea95f7c"
+      "pageVisibleTextSha256": "071486fa697e89b6776f74f73d2c54ea323273afac23115fb6444cb93345f773"
     },
     "AYDINLATMA_METNI": {
       "page": "aydinlatma.html",
       "version": "1.4",
       "canonicalSha256": "ada0ff26b2327cd5a4b453d9cb9a4d9e8ededc730f2420fd368e56308cf01eba",
-      "pageVisibleTextSha256": "be9cc72a7e3af773c159f6eda5f64086a737e0041bc755294a218ac858ef9b65"
+      "pageVisibleTextSha256": "892068bb774e649a0ade991d92ede33325c813a907ed8e4e0e981cbb5361447c"
     },
     "UCUNCU_KISI_AYDINLATMA_METNI": {
       "page": "ucuncu-kisi-aydinlatma.html",

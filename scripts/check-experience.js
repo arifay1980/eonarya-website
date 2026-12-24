@@ -289,7 +289,8 @@ for (const contract of [
 
 const processDeliveries = read(appRoot, 'supabase/functions/process-deliveries/index.ts');
 for (const contract of [
-  /view_access_days:\s*snapshotErisimGununuCoz\(vars\.__view_access_days\)\s*\?\?\s*MESAJ_ERISIM_FREE_GUN/,
+  /const viewAccessDays = snapshotErisimGununuCoz\(vars\.__view_access_days\)\s*\?\?\s*MESAJ_ERISIM_FREE_GUN;/,
+  /view_access_days:\s*viewAccessDays,/,
   /base\.__view_access_days\s*=\s*String\(mesajErisimGunSayisi\(profilRec\?\.is_plus === true\)\)/,
 ]) requireMatch(processDeliveries, contract, `teslimat anı erişim snapshot sözleşmesi eksik: ${contract}`);
 
