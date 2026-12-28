@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T10:53:22.844Z",
+  "generatedAt": "2026-12-28T17:33:51.861Z",
   "sourceNote": "GENERATED — DO NOT EDIT. Kaynak: Eonarya/shared/content/helpContent.data.js (npm run sync:help ile üretildi).",
   "categories": [
     {
@@ -138,6 +138,11 @@
           "id": "gk-kac-onay",
           "question": "Kaç onay gerekir?",
           "answer": "Varsayılan olarak 3 güvenilir kişinin \"hayatta değil\" demesi gerekir. Bu eşik karşılanırsa sistem hemen mesaj göndermez; önce final bekleme süreci başlar. \"Hayatta\" yanıtları ve cevapsız kalan kişiler bu eşik hesabına dahil edilmez."
+        },
+        {
+          "id": "gk-yanit-yok",
+          "question": "Güvenilir kişilerim yanıt vermezse ne olur?",
+          "answer": "Yeterli sayıda \"hayatta değil\" yanıtı gelmezse Benden Sonra mesajların gönderilmez. Süreç başa döner ve sana yeniden hatırlatma gönderilir. Bu yüzden kolay ulaşılan ve seni yakından tanıyan kişileri seçmen önemlidir."
         },
         {
           "id": "gk-mesaj-gorebilir-mi",
@@ -302,7 +307,7 @@
         {
           "id": "hd-neden-dogrulama",
           "question": "Hesabımı neden doğrulamam gerekiyor?",
-          "answer": "Eonarya yalnızca kendi hesabında veri sakladığın bir uygulama değildir; belirlediğin koşullarda senin adına başka insanlara mesaj ulaştırabilir. Bu yüzden üçüncü kişilere yapılan teslimatlarda hesabının gerçekten senin tarafından kontrol edildiğine dair ek güven gerekir — doğrulama yöntemlerin kullanabileceğin teslimat kanallarını belirler. Hiç doğrulama yapmasan da Eonarya'yı kullanmaya devam edebilir, kendine yönelik içerikler oluşturabilir ve başka kişileri alıcı olarak seçip Mesaj veya Plan niyetini kaydedebilirsin. Ancak gerekli doğrulama tamamlanmadan üçüncü kişilere gerçek teslimat yapılmaz ve Hayattayım Ek Protokolü açılamaz."
+          "answer": "Eonarya yalnızca kendi hesabında veri sakladığın bir uygulama değildir; belirlediğin koşullarda senin adına başka insanlara mesaj ulaştırabilir. Bu yüzden üçüncü kişilere yapılan teslimatlarda hesabının gerçekten senin tarafından kontrol edildiğine dair ek güven gerekir — doğrulama yöntemlerin kullanabileceğin teslimat kanallarını belirler. Hiç doğrulama yapmasan da Eonarya'yı kullanmaya devam edebilir, kendine yönelik içerikler oluşturabilir ve başka kişileri alıcı olarak seçip Mesaj veya Plan niyetini kaydedebilirsin. Ancak gerekli doğrulama tamamlanmadan üçüncü kişilere gerçek teslimat yapılmaz ve Hayattayım'da Güvenilir Kişiler açılamaz."
         },
         {
           "id": "hd-eposta-dogrulama",
@@ -322,7 +327,7 @@
         {
           "id": "hd-nfc",
           "question": "T.C. Kimlik Kartı + NFC ile doğrulama neyi sağlar?",
-          "answer": "Kimlik kartını NFC ile eşleştirmek, Eonarya'daki en yüksek güven seviyesini sağlayan doğrulama yöntemidir. Başka bir kişiye mesaj gönderebilmen için gereklidir; tamamlandığında desteklenen tüm gönderim yöntemleri kullanılabilir hale gelir. Kimlik kartından okunan bilgiler saklanmaz — yalnızca doğrulama sırasında hesabındaki bilgilerle karşılaştırılır, tamamlandığında ise yalnızca başarı bilgisi hesabına işlenir."
+          "answer": "Kimlik kartını NFC ile eşleştirmek, Eonarya'daki en yüksek güven seviyesini sağlayan doğrulama yöntemidir. Başka bir kişiye mesaj gönderebilmen için gereklidir; diğer gönderim koşulları ayrıca kontrol edilir. Kimlik kartından okunan bilgiler saklanmaz — yalnızca doğrulama sırasında hesabındaki bilgilerle karşılaştırılır, tamamlandığında ise yalnızca başarı bilgisi hesabına işlenir."
         },
         {
           "id": "hd-nfc-hangi-bilgiler",

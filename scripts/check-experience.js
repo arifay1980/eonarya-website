@@ -307,8 +307,10 @@ const optOut = read(appRoot, 'supabase/functions/message-opt-out/index.ts');
 for (const contract of [
   /recipient_type/,
   /message_opt_outs/,
-  /onayGrubuEsikKontrolu/,
+  /await optOutSonuclariniTamamla\(/,
 ]) requireMatch(optOut, contract, `opt-out kapsam sözleşmesi eksik: ${contract}`);
+// Eşik denetimi ortak tamamlayıcıdadır; iki halka birlikte aranır.
+requireMatch(read(appRoot, 'supabase/functions/_shared/bekleyenSahipBildirimi.ts'), /await onayGrubuEsikKontrolu\(/, 'opt-out eşik denetimi eksik');
 
 const contactUpdate = read(appRoot, 'supabase/functions/recipient-contact-update/index.ts');
 for (const contract of [

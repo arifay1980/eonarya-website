@@ -353,7 +353,7 @@
       <p class="lead">Yanıtınız güvenli şekilde kaydedildi. Hayattayım Protokolü kapsamında gerekli değerlendirmeler sistem tarafından sürdürülecektir.</p>
       <p class="lead">Bu aşamada başka bir işlem yapmanız gerekmemektedir.</p>
 
-      <button class="cta" id="kapatBtn" type="button">Ekranı Kapat</button>
+      <p class="lead">Bu sayfayı kapatabilirsiniz.</p>
       <p class="note">Bu bağlantı artık kullanılamaz.</p>
     </section>
 
@@ -413,6 +413,7 @@
     suresi_dolmus:       'Bu linkin süresi dolmuştur.',
     protokol_bulunamadi: 'Protokol bulunamadı.',
     yanlis_adim:         'Bu link artık geçerli değil.',
+    gruptan_cikarildi:   'Bu bağlantı artık geçerli değildir.',
     tur_uyusmuyor:       'Bu link güncel doğrulama turuna ait değil.',
     zaten_oy_verdi:      'Bu tur için yanıtınız zaten kaydedilmiştir.',
     gecersiz_yanit:      'Geçersiz yanıt.',
@@ -484,7 +485,6 @@
   document.getElementById('baslaBtn').addEventListener('click', () => goster('soru'));
   document.getElementById('evetBtn').addEventListener('click', () => gonder('confirmed_alive'));
   document.getElementById('hayirBtn').addEventListener('click', () => gonder('confirmed_not_alive'));
-  document.getElementById('kapatBtn').addEventListener('click', () => window.close());
 
   init();
 </script>

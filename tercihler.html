@@ -254,7 +254,7 @@
 
       <div class="aksiyon-kart">
         <h2>Mesaj Almayı Durdur</h2>
-        <p>Bu kişiden Eonarya üzerinden gelecek mesajları almayı durdurabilirsiniz.</p>
+        <p>Bu kişiden Eonarya üzerinden gelecek bütün iletileri almayı durdurabilirsiniz.</p>
         <button class="cevap-btn cevap-hayir" id="optOutAcBtn" type="button">Mesaj Almayı Durdur</button>
       </div>
 
@@ -272,7 +272,7 @@
       <div class="badge">İLETİŞİM TERCİHİ</div>
       <h1>Bu kişiden mesaj almak istemiyor musunuz?</h1>
       <p class="lead" id="optOutMetin"></p>
-      <p class="lead">Bu işlemden sonra bu kişiden Eonarya üzerinden yeni mesaj almayacaksınız.</p>
+      <p class="lead">Bu kişiden artık hiçbir ileti almayacaksınız; Hayattayım doğrulama talepleri de buna dahildir. Bu tercih bu sayfadan geri alınamaz.</p>
 
       <div class="cevap-butonlar">
         <button class="cevap-btn cevap-hayir" id="optOutBtn" type="button">Mesaj almak istemiyorum</button>
@@ -285,7 +285,7 @@
       <div class="badge">KAYDEDİLDİ</div>
       <h1>Tercihiniz kaydedildi</h1>
       <p class="lead" id="optOutTesekkurMetin"></p>
-      <button class="cevap-btn cevap-evet" id="optOutKapatBtn" type="button" style="max-width:320px;margin:0 auto">Ekranı Kapat</button>
+      <p class="lead">Bu sayfayı kapatabilirsiniz.</p>
     </section>
 
     <!-- Opt-out: vazgecildi -->
@@ -320,7 +320,7 @@
       <div class="badge">ONAY BEKLİYOR</div>
       <h1>Talebiniz alındı</h1>
       <p class="lead">Kayıtlı e-postanıza bir onay linki gönderdik. Bu değişikliği siz istediyseniz oradaki linke tıklayın — adresiniz ancak onaylandıktan sonra değişir.</p>
-      <button class="cta" id="iletisimKapatBtn" type="button">Ekranı Kapat</button>
+      <p class="lead">Bu sayfayı kapatabilirsiniz.</p>
     </section>
 
     <!-- Çift onay zinciri: onay bekliyor (GET-MUTATION-GUARD-01 — mutasyon yalnızca bu butona basılınca POST ile olur) -->
@@ -505,7 +505,7 @@
   // ── Opt-out alt akışı ──────────────────────────────────────────────────────
   function optOutAc() {
     document.getElementById('optOutMetin').textContent =
-      senderName + ' tarafından Eonarya üzerinden gönderilen mesajları artık almak istemediğinizi belirtebilirsiniz.';
+      senderName + ' tarafından Eonarya üzerinden gönderilen iletileri artık almak istemediğinizi belirtebilirsiniz.';
     goster('optOutOnay');
   }
 
@@ -522,7 +522,7 @@
 
       if (data.ok) {
         document.getElementById('optOutTesekkurMetin').textContent =
-          'Artık ' + senderName + ' tarafından Eonarya üzerinden gönderilen mesajları almayacaksınız.';
+          'Artık ' + senderName + ' tarafından Eonarya üzerinden gönderilen hiçbir iletiyi almayacaksınız.';
         goster('optOutTesekkur');
       } else {
         gosterHata(data.hata);
@@ -584,13 +584,11 @@
   document.getElementById('optOutAcBtn').addEventListener('click', optOutAc);
   document.getElementById('optOutBtn').addEventListener('click', optOutGonder);
   document.getElementById('vazgecBtn').addEventListener('click', () => goster('vazgecildi'));
-  document.getElementById('optOutKapatBtn').addEventListener('click', () => window.close());
   document.getElementById('optOutGeriLink').addEventListener('click', (e) => { e.preventDefault(); goster('hub'); });
   document.getElementById('vazgecGeriLink').addEventListener('click', (e) => { e.preventDefault(); goster('hub'); });
 
   document.getElementById('iletisimAcBtn').addEventListener('click', iletisimAc);
   document.getElementById('form').addEventListener('submit', iletisimKaydet);
-  document.getElementById('iletisimKapatBtn').addEventListener('click', () => window.close());
   document.getElementById('iletisimGeriLink').addEventListener('click', (e) => { e.preventDefault(); goster('hub'); });
 
   document.getElementById('confirmOnayBtn').addEventListener('click', confirmOnayla);
