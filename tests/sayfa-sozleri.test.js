@@ -52,3 +52,26 @@ test('ana sayfa Android takvimi ve hatırlatma tarihi sözü vermez', () => {
     assert.doesNotMatch(html, /seçtiğin tarihte özelleştirilebilir|on the date you choose/, sayfa);
   }
 });
+
+test('onay sayfaları ada ek getirmez, bağlantının öncekiyle aynı olduğunu söylemez (B35)', () => {
+  for (const sayfa of ['onay.html', 'onay-hatirlatma.html']) {
+    const html = oku(sayfa);
+    assert.doesNotMatch(html, /<\/strong>['’]/, sayfa);
+    assert.doesNotMatch(html, /gönderilen bağlantıyla aynı/, sayfa);
+  }
+});
+
+test('iletişim güncelleme sonucundan tercihlere dönülür; jeton adrese yazılmaz (A8)', () => {
+  const html = oku('tercihler.html');
+  const sonuc = html.slice(html.indexOf('id="iletisimTesekkur"'), html.indexOf('id="confirmOnay"'));
+  assert.match(sonuc, /<a href="#" class="geri-link" id="iletisimSonucGeriLink">‹ Mesaj Tercihlerine Dön<\/a>/);
+  const satir = html.split('\n').find(s => s.includes("getElementById('iletisimSonucGeriLink')"));
+  let ekran; let engellendi = false; let isle;
+  vm.runInNewContext(satir, {
+    document: { getElementById: () => ({ addEventListener: (_, f) => { isle = f; } }) },
+    goster: id => { ekran = id; },
+  });
+  isle({ preventDefault: () => { engellendi = true; } });
+  assert.equal(ekran, 'hub');
+  assert.equal(engellendi, true);
+});

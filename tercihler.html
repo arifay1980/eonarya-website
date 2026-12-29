@@ -329,6 +329,7 @@
       <h1>Talebiniz alındı</h1>
       <p class="lead">Kayıtlı e-postanıza bir onay linki gönderdik. Bu değişikliği siz istediyseniz oradaki linke tıklayın — adresiniz ancak onaylandıktan sonra değişir.</p>
       <p class="lead">Bu sayfayı kapatabilirsiniz.</p>
+      <a href="#" class="geri-link" id="iletisimSonucGeriLink">‹ Mesaj Tercihlerine Dön</a>
     </section>
 
     <!-- Çift onay zinciri: onay bekliyor (GET-MUTATION-GUARD-01 — mutasyon yalnızca bu butona basılınca POST ile olur) -->
@@ -604,6 +605,7 @@
   document.getElementById('iletisimAcBtn').addEventListener('click', iletisimAc);
   document.getElementById('form').addEventListener('submit', iletisimKaydet);
   document.getElementById('iletisimGeriLink').addEventListener('click', (e) => { e.preventDefault(); goster('hub'); });
+  document.getElementById('iletisimSonucGeriLink').addEventListener('click', (e) => { e.preventDefault(); goster('hub'); });
 
   document.getElementById('confirmOnayBtn').addEventListener('click', confirmOnayla);
 
