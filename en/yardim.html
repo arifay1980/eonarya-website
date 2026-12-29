@@ -298,7 +298,7 @@ h1,h2,h3{font-family:var(--font-head),sans-serif;letter-spacing:-.01em;line-heig
         {
           "id": "mesaj-duzenleme",
           "question": "Can I edit a message?",
-          "answer": "You can edit a one-time message before an actual delivery attempt begins. Once delivery starts, the content, recipient and schedule are locked. You can edit annual, birthday and special occasion messages for future occurrences."
+          "answer": "You can edit a one-time message before an actual delivery attempt begins. Once delivery starts, the content, recipient and schedule are locked. You can edit annual, birthday and special occasion messages for future occurrences. You cannot choose a past date or time for a one-time message. For a recurring message, if it is due today and the time you chose has passed, the first delivery moves to the next occurrence."
         },
         {
           "id": "mesaj-silme",
@@ -313,7 +313,7 @@ h1,h2,h3{font-family:var(--font-head),sans-serif;letter-spacing:-.01em;line-heig
         {
           "id": "mesaj-akilli-teslimat",
           "question": "How does Smart Delivery work?",
-          "answer": "You set a separate channel order for each actual recipient. There is no default order. If a message is unopened on one channel, Eonarya moves to that recipient’s next channel after 24 hours. Opening the message stops the remaining steps. If Repeat Delivery is on, the entire sequence can run one more time at most. Messages currently go by email, while SMS and WhatsApp are inactive. This means there is currently one step, and if Repeat Delivery is on, the email can be sent once more if it remains unopened. Smart Delivery does not apply to deliveries to yourself. Any channels you select are used together in the standard delivery step."
+          "answer": "You set a separate channel order for each actual recipient. There is no default order. If a message is unopened on one channel, Eonarya moves to that recipient’s next channel after 24 hours. Opening the message stops the remaining steps. If Repeat Delivery is on, the entire sequence can run one more time at most. Messages currently go by email, while SMS and WhatsApp are inactive. This means there is currently one step, and if Repeat Delivery is on, the email can be sent once more if it remains unopened. Smart Delivery does not apply to deliveries to yourself. Any channels you select are used together in the standard delivery step. Smart Delivery is a Plus feature. Follow-up starts only if Smart Delivery was already set up for the message and Plus is active at the time of the first send. It continues for that delivery even if your membership ends later. If Plus is not active at the time of the first send, getting Plus later does not start follow-up for that delivery. For recurring messages, each occurrence is evaluated separately."
         },
         {
           "id": "mesaj-on-okuma",
@@ -370,7 +370,7 @@ h1,h2,h3{font-family:var(--font-head),sans-serif;letter-spacing:-.01em;line-heig
         {
           "id": "ht-yanit-verirsem",
           "question": "What happens if I respond?",
-          "answer": "The process resets and the timer starts again."
+          "answer": "If you open Eonarya before your After I’m Gone messages start going out, the process resets and the timer starts again. Your messages are kept. If you open it after sending has started, After I’m Gone messages whose sending has not started are canceled. Messages already sent cannot be recalled, and a message being sent at that moment may still reach its recipient. In this case, the I’m Alive Protocol does not restart. It turns off, and you need to set it up again to use it."
         },
         {
           "id": "ht-yanit-vermezsem",
@@ -395,7 +395,7 @@ h1,h2,h3{font-family:var(--font-head),sans-serif;letter-spacing:-.01em;line-heig
         {
           "id": "ht-kapatma",
           "question": "What happens if I turn off I’m Alive?",
-          "answer": "Pending checks are canceled, and your Trusted People list, time periods and channel choices are deleted. Your After I’m Gone messages are not deleted, but they will not be sent until you set up the protocol again."
+          "answer": "Pending checks are canceled, and your Trusted People list, time periods and channel choices are deleted. If you turn it off before your After I’m Gone messages start going out, the messages are not deleted, but they will not be sent until you set up the protocol again. If you turn it off after sending has started, After I’m Gone messages whose sending has not started are canceled and will not be sent even if you set up the protocol again. Messages already sent cannot be recalled, and a message being sent at that moment may still reach its recipient."
         }
       ]
     },
@@ -431,7 +431,7 @@ h1,h2,h3{font-family:var(--font-head),sans-serif;letter-spacing:-.01em;line-heig
         {
           "id": "gk-listeden-cikma",
           "question": "What happens if a Trusted Person leaves the list?",
-          "answer": "Your number of active Trusted People is recalculated. If it approaches the approval threshold, you receive an email warning. If it drops below the threshold, the I’m Alive Protocol stops automatically and you are notified."
+          "answer": "Your number of active Trusted People is recalculated. If it approaches the approval threshold, you receive an email warning. If it drops below the threshold, the I’m Alive Protocol stops automatically and you are notified. You cannot change the list yourself while the protocol is active. To change it, you need to reset the protocol and set it up again with the new list."
         },
         {
           "id": "gk-iletisim-durdurma",
@@ -457,7 +457,7 @@ h1,h2,h3{font-family:var(--font-head),sans-serif;letter-spacing:-.01em;line-heig
         {
           "id": "plan-silme",
           "question": "What happens if I delete a plan?",
-          "answer": "The plan is deleted permanently."
+          "answer": "The plan is deleted permanently. Any reminders and alerts linked to it that have not been sent are canceled."
         },
         {
           "id": "plan-otomatik-mesaj",
@@ -524,7 +524,7 @@ h1,h2,h3{font-family:var(--font-head),sans-serif;letter-spacing:-.01em;line-heig
         {
           "id": "teslimat-ne-zaman-baslar",
           "question": "When does delivery start?",
-          "answer": "Depending on the message type, it starts on the date you chose, on the recipient’s birthday, on the important day or when the I’m Alive Protocol is complete."
+          "answer": "Depending on the message type, it starts on the date you chose, on the recipient’s birthday, on the important day or when the conditions set under the I’m Alive Protocol are met."
         },
         {
           "id": "teslimat-nasil-anlarim",
@@ -551,6 +551,11 @@ h1,h2,h3{font-family:var(--font-head),sans-serif;letter-spacing:-.01em;line-heig
           "id": "hg-pin",
           "question": "What does a PIN protect?",
           "answer": "It protects access to the app on this device."
+        },
+        {
+          "id": "hg-pin-unutma",
+          "question": "What should I do if I forget my PIN?",
+          "answer": "Tap “I forgot my PIN” on the lock screen. You need an internet connection and must verify your phone’s own screen lock. If your phone has no screen lock, set one in your phone settings first. After verification, you are signed out on this phone and the PIN is removed. You can then sign in to your account again and set a new PIN. The data in your account is not deleted."
         },
         {
           "id": "hg-biyometrik",

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T17:33:51.861Z",
+  "generatedAt": "2026-12-29T20:19:23.147Z",
   "sourceNote": "GENERATED — DO NOT EDIT. Kaynak: Eonarya/shared/content/helpContent.data.js (npm run sync:help ile üretildi).",
   "categories": [
     {
@@ -19,7 +19,7 @@
         {
           "id": "mesaj-duzenleme",
           "question": "Mesajı düzenleyebilir miyim?",
-          "answer": "Tek seferlik bir mesajı gerçek teslimat girişimi başlamadan önce düzenleyebilirsin. Teslimat süreci başladığında içerik, alıcı ve zamanlama kilitlenir. Her Yıl Aynı Tarihte, Doğum Gününde ve Önemli Gün mesajları ise sonraki tekrarları için düzenlenebilir."
+          "answer": "Tek seferlik bir mesajı gerçek teslimat girişimi başlamadan önce düzenleyebilirsin. Teslimat süreci başladığında içerik, alıcı ve zamanlama kilitlenir. Her Yıl Aynı Tarihte, Doğum Gününde ve Önemli Gün mesajları ise sonraki tekrarları için düzenlenebilir. Tek seferlik mesaj için geçmiş bir tarih veya saat seçilemez. Tekrarlanan mesajda gönderim günü bugünse ve seçtiğin saat geçtiyse ilk gönderim sonraki döneme kalır."
         },
         {
           "id": "mesaj-silme",
@@ -34,7 +34,7 @@
         {
           "id": "mesaj-akilli-teslimat",
           "question": "Akıllı Teslimat nasıl çalışır?",
-          "answer": "Her gerçek alıcı için kanal sırasını ayrı belirlersin; varsayılan bir sıra yoktur. Mesaj bir kanalda açılmazsa 24 saat sonra o alıcının sıradaki kanalına geçilir. Mesaj açıldığında kalan kanal adımları durur. Teslimat Yinele açıksa tüm sıra en fazla bir kez daha çalışır. Şu anda mesajlar e-posta yoluyla gönderilir; SMS ve WhatsApp henüz etkin değil. Bu nedenle sıra bugün tek adımdır ve Teslimat Yinele açıksa açılmayan mesaj için e-posta bir kez daha gönderilebilir. Kendime teslimatında Akıllı Teslimat uygulanmaz; seçtiğin kanallar standart teslimat adımında birlikte kullanılır."
+          "answer": "Her gerçek alıcı için kanal sırasını ayrı belirlersin; varsayılan bir sıra yoktur. Mesaj bir kanalda açılmazsa 24 saat sonra o alıcının sıradaki kanalına geçilir. Mesaj açıldığında kalan kanal adımları durur. Teslimat Yinele açıksa tüm sıra en fazla bir kez daha çalışır. Şu anda mesajlar e-posta yoluyla gönderilir; SMS ve WhatsApp henüz etkin değil. Bu nedenle sıra bugün tek adımdır ve Teslimat Yinele açıksa açılmayan mesaj için e-posta bir kez daha gönderilebilir. Kendime teslimatında Akıllı Teslimat uygulanmaz; seçtiğin kanallar standart teslimat adımında birlikte kullanılır. Akıllı Teslimat bir Plus özelliğidir. Takip, mesaj için Akıllı Teslimat önceden ayarlanmışsa ve ilk gönderim anında Plus etkinse başlar; üyeliğin sonradan bitse de o gönderimin takibi sürer. İlk gönderim anında Plus etkin değilse sonradan Plus alman o gönderim için takip başlatmaz. Tekrarlanan mesajlarda her gönderim dönemi ayrı değerlendirilir."
         },
         {
           "id": "mesaj-on-okuma",
@@ -91,7 +91,7 @@
         {
           "id": "ht-yanit-verirsem",
           "question": "Yanıt verirsem ne olur?",
-          "answer": "Süreç sıfırlanır ve sayaç yeniden başlar."
+          "answer": "Benden Sonra mesajlarının gönderimi başlamadan Eonarya’yı açarsan süreç sıfırlanır ve sayaç yeniden başlar; mesajların korunur. Gönderim başladıktan sonra açarsan gönderimi henüz başlamamış Benden Sonra mesajların iptal edilir. Gönderilmiş mesajlar geri alınamaz; o sırada gönderilmekte olan bir mesaj da alıcısına ulaşabilir. Bu durumda Hayattayım Protokolü yeniden başlamaz, kapanır; kullanmak için baştan kurman gerekir."
         },
         {
           "id": "ht-yanit-vermezsem",
@@ -116,7 +116,7 @@
         {
           "id": "ht-kapatma",
           "question": "Hayattayım'ı kapatırsam ne olur?",
-          "answer": "Bekleyen kontroller iptal edilir; güvenilir kişi listen, sürelerin ve kanal seçimlerin silinir. Benden Sonra mesajların silinmez ama protokolü yeniden kurana kadar gönderilmez."
+          "answer": "Bekleyen kontroller iptal edilir; güvenilir kişi listen, sürelerin ve kanal seçimlerin silinir. Benden Sonra mesajlarının gönderimi başlamadan kapatırsan mesajların silinmez ama protokolü yeniden kurana kadar gönderilmez. Gönderim başladıktan sonra kapatırsan gönderimi henüz başlamamış Benden Sonra mesajların iptal edilir ve protokolü yeniden kursan da gönderilmez. Gönderilmiş mesajlar geri alınamaz; o sırada gönderilmekte olan bir mesaj da alıcısına ulaşabilir."
         }
       ]
     },
@@ -152,7 +152,7 @@
         {
           "id": "gk-listeden-cikma",
           "question": "Güvenilir kişi listeden çıkarsa ne olur?",
-          "answer": "Aktif Güvenilir Kişi sayın yeniden hesaplanır. Sayı onay eşiğine yaklaşırsa e-postayla uyarılırsın; eşiğin altına düşerse Hayattayım Protokolü otomatik olarak durdurulur ve sana bilgi verilir."
+          "answer": "Aktif Güvenilir Kişi sayın yeniden hesaplanır. Sayı onay eşiğine yaklaşırsa e-postayla uyarılırsın; eşiğin altına düşerse Hayattayım Protokolü otomatik olarak durdurulur ve sana bilgi verilir. Protokol etkinken listeyi kendin değiştiremezsin; bunun için önce protokolü sıfırlayıp yeni listeyle yeniden kurman gerekir."
         },
         {
           "id": "gk-iletisim-durdurma",
@@ -178,7 +178,7 @@
         {
           "id": "plan-silme",
           "question": "Planı silersem ne olur?",
-          "answer": "Plan silinir. Bu işlem geri alınamaz."
+          "answer": "Plan silinir. Plana bağlı, henüz gönderilmemiş hatırlatmalar ve uyarılar iptal edilir. Bu işlem geri alınamaz."
         },
         {
           "id": "plan-otomatik-mesaj",
@@ -245,7 +245,7 @@
         {
           "id": "teslimat-ne-zaman-baslar",
           "question": "Teslimat ne zaman başlar?",
-          "answer": "Mesajın türüne göre belirlediğin tarihte, doğum gününde, önemli günde veya Hayattayım Protokolü tamamlandığında başlar."
+          "answer": "Mesajın türüne göre belirlediğin tarihte, doğum gününde, önemli günde veya Hayattayım Protokolü kapsamında belirlenen koşullar sağlandığında başlar."
         },
         {
           "id": "teslimat-nasil-anlarim",
@@ -272,6 +272,11 @@
           "id": "hg-pin",
           "question": "PIN neyi korur?",
           "answer": "Bu cihazdaki uygulama erişimini korur."
+        },
+        {
+          "id": "hg-pin-unutma",
+          "question": "PIN'imi unutursam ne yapmalıyım?",
+          "answer": "Kilit ekranında “PIN'imi unuttum” seçeneğine dokun. Bunun için internet bağlantısı ve telefonunun ekran kilidini doğrulaman gerekir; ekran kilidin yoksa önce telefon ayarlarından belirlemelisin. Doğrulamadan sonra bu telefonda oturumun kapatılır ve PIN kaldırılır. Hesabına yeniden giriş yapıp yeni bir PIN belirleyebilirsin. Hesabındaki veriler silinmez."
         },
         {
           "id": "hg-biyometrik",
