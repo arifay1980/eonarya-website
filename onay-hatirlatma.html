@@ -357,6 +357,7 @@
 
     <!-- Hata -->
     <div id="hata" class="card center-card" style="display:none">
+      <h1 id="hataBaslik" style="display:none">Doğrulama talebi sona erdi</h1>
       <p class="hata-mesaj" id="hataMesaj"></p>
     </div>
 
@@ -409,15 +410,15 @@
     gecersiz_token:      'Bu link geçersiz.',
     kullanilmis_link:    'Bu link daha önce kullanılmıştır. Yanıtınız zaten kaydedilmiştir.',
     suresi_dolmus:       'Bu linkin süresi dolmuştur.',
-    protokol_bulunamadi: 'Protokol bulunamadı.',
-    yanlis_adim:         'Bu link artık geçerli değil.',
-    gruptan_cikarildi:   'Bu bağlantı artık geçerli değildir.',
-    tur_uyusmuyor:       'Bu link güncel doğrulama turuna ait değil.',
     zaten_oy_verdi:      'Bu tur için yanıtınız zaten kaydedilmiştir.',
     gecersiz_yanit:      'Geçersiz yanıt.',
     kayit_hatasi:        'Yanıtınız kaydedilemedi. Lütfen tekrar deneyin.',
     baglanti_hatasi:     'Bağlantı hatası. Lütfen sayfayı yenileyin.',
   };
+
+  // Yanıta artık gerek yok: neden ayırt edilmez, kişiye açıklanmaz.
+  const TALEP_SONA_ERDI = ['yanlis_adim', 'tur_uyusmuyor', 'gruptan_cikarildi', 'protokol_bulunamadi'];
+  const TALEP_SONA_ERDI_METNI = 'Bu doğrulama talebini yanıtlamanıza artık gerek yoktur. Sizden beklenen herhangi bir işlem bulunmamaktadır.';
 
   function goster(id) {
     ['yukleniyor', 'karsilama', 'soru', 'tesekkur', 'hata'].forEach(x => {
@@ -426,7 +427,9 @@
   }
 
   function gosterHata(kod) {
-    document.getElementById('hataMesaj').textContent = HATALAR[kod] || 'Bir hata oluştu.';
+    const sonaErdi = TALEP_SONA_ERDI.includes(kod);
+    document.getElementById('hataBaslik').style.display = sonaErdi ? '' : 'none';
+    document.getElementById('hataMesaj').textContent = sonaErdi ? TALEP_SONA_ERDI_METNI : (HATALAR[kod] || 'Bir hata oluştu.');
     goster('hata');
   }
 

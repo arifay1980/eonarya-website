@@ -7,22 +7,31 @@ const path = require('node:path');
 // T8 SORUN-10, T21 SORUN-04/05/10/11: sayfaların kullanıcıya verdiği sözler gerçek davranışla aynı kalır.
 const oku = ad => fs.readFileSync(path.join(__dirname, '..', ad), 'utf8');
 
-function hataMetni(sayfa, kod) {
+function hataEkrani(sayfa, kod) {
   const html = oku(sayfa);
   const bas = html.indexOf('  const HATALAR = {');
-  const govde = html.slice(bas, html.indexOf('};', bas) + 2);
+  const govde = html.slice(bas, html.indexOf('  function goster(', bas));
   const islev = html.slice(html.indexOf('  function gosterHata('));
   const ogeler = {};
   vm.runInNewContext(`${govde}\n${islev.slice(0, islev.indexOf('\n  }') + 4)}\ngosterHata(${JSON.stringify(kod)});`, {
-    document: { getElementById: id => (ogeler[id] ??= {}) },
+    document: { getElementById: id => (ogeler[id] ??= { style: {} }) },
     goster: () => {},
   });
-  return ogeler.hataMesaj.textContent;
+  return ogeler;
 }
+const hataMetni = (sayfa, kod) => hataEkrani(sayfa, kod).hataMesaj.textContent;
 
-test('gruptan çıkarılan kişi iki onay sayfasında da aynı nedeni görür', () => {
+test('yanıtına gerek kalmayan kişi neden açıklanmadan talebin sona erdiğini görür (B1/H11)', () => {
   for (const sayfa of ['onay.html', 'onay-hatirlatma.html']) {
-    assert.equal(hataMetni(sayfa, 'gruptan_cikarildi'), 'Bu bağlantı artık geçerli değildir.');
+    assert.match(oku(sayfa), /<h1 id="hataBaslik" style="display:none">Doğrulama talebi sona erdi<\/h1>/);
+    for (const kod of ['yanlis_adim', 'tur_uyusmuyor', 'gruptan_cikarildi', 'protokol_bulunamadi']) {
+      const e = hataEkrani(sayfa, kod);
+      assert.equal(e.hataBaslik.style.display, '');
+      assert.equal(e.hataMesaj.textContent, 'Bu doğrulama talebini yanıtlamanıza artık gerek yoktur. Sizden beklenen herhangi bir işlem bulunmamaktadır.');
+    }
+    const oyVeren = hataEkrani(sayfa, 'kullanilmis_link');
+    assert.equal(oyVeren.hataBaslik.style.display, 'none');
+    assert.match(oyVeren.hataMesaj.textContent, /zaten kaydedilmiştir/);
   }
 });
 
