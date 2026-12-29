@@ -69,3 +69,33 @@ test('bağlantı hatası ve başarı yolu değişmez', async () => {
   await iyi.iletisimKaydet({ preventDefault() {} });
   assert.deepEqual(iyi.ekranlar, ['iletisimTesekkur']);
 });
+
+// B31 (29.12.2026): daha önce durduran kişiye durdurma düğmesi değil, güncel tercihi gösterilir.
+const acilisKaynagi = kesit("  let senderName = 'Eonarya';", '  // R16/RECIPIENT-CONTACT-VERIFY-01')
+  + kesit('  async function init(', '  // ── Opt-out alt akışı');
+async function acilis(yanit) {
+  const ogeler = {};
+  const ekranlar = [];
+  await vm.runInNewContext(`${acilisKaynagi}\ninit()`, {
+    document: { getElementById: id => (ogeler[id] ??= { style: {}, textContent: '' }) },
+    window: { EonaryaPrivate: { readWithToken: async () => ({ json: async () => yanit }) } },
+    goster: id => ekranlar.push(id), gosterHata: kod => ekranlar.push(`hata:${kod}`),
+    confirmAdim: null, PREVIEW: false, token: 'tkn', OPT_OUT_EDGE: 'https://ornek.invalid',
+  });
+  return { ogeler, ekranlar };
+}
+test('mesaj almayı durdurmuş kişi: güncel tercih görünür, durdurma ekranı açılmaz', async () => {
+  const s = await acilis({ ok: true, sender_name: 'Ayşe Yılmaz', mesaj_durduruldu: true, iletisim_guncelleme_uygun: true });
+  assert.deepEqual(s.ekranlar, ['zatenDurduruldu']);
+  assert.equal(s.ogeler.zatenDurdurulduMetin.textContent, 'Ayşe Yılmaz tarafından Eonarya üzerinden gönderilen iletileri almıyorsunuz.');
+});
+for (const deger of [false, null, undefined]) {
+  test(`tercih durumu ${deger}: durdurma yolu açık kalır`, async () => {
+    const s = await acilis({ ok: true, sender_name: 'Ayşe Yılmaz', mesaj_durduruldu: deger });
+    assert.deepEqual(s.ekranlar, ['hub']);
+  });
+}
+test('durdurulmuş tercih ekranı sayfada ve ekran listesinde vardır', () => {
+  assert.match(html, /TUM_EKRANLAR = \[[^\]]*'zatenDurduruldu'/);
+  assert.match(html, /<section id="zatenDurduruldu"/);
+});

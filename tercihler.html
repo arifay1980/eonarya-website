@@ -266,6 +266,14 @@
       </div>
     </section>
 
+    <!-- Opt-out: daha önce durdurulmuş -->
+    <section id="zatenDurduruldu" class="card center-card" style="display:none">
+      <div class="badge">MESAJ TERCİHLERİ</div>
+      <h1>Mesaj almayı durdurdunuz</h1>
+      <p class="lead" id="zatenDurdurulduMetin"></p>
+      <p class="lead">Bu tercih bu sayfadan geri alınamaz. Bu sayfayı kapatabilirsiniz.</p>
+    </section>
+
     <!-- Opt-out: onay ekranı -->
     <section id="optOutOnay" class="card center-card" style="display:none">
       <a href="#" class="geri-link" id="optOutGeriLink">‹ Mesaj Tercihlerine Dön</a>
@@ -401,7 +409,7 @@
     onay_suresi_gecti:         'Bu onay linkinin süresi geçti. Lütfen değişiklik talebini yeniden başlatın.',
   };
 
-  const TUM_EKRANLAR = ['yukleniyor', 'hub', 'optOutOnay', 'optOutTesekkur', 'vazgecildi', 'iletisimForm', 'iletisimTesekkur', 'confirmOnay', 'confirmEskiOnaylandi', 'confirmYeniOnaylandi', 'hata'];
+  const TUM_EKRANLAR = ['yukleniyor', 'hub', 'zatenDurduruldu', 'optOutOnay', 'optOutTesekkur', 'vazgecildi', 'iletisimForm', 'iletisimTesekkur', 'confirmOnay', 'confirmEskiOnaylandi', 'confirmYeniOnaylandi', 'hata'];
   function goster(id) {
     TUM_EKRANLAR.forEach(x => { document.getElementById(x).style.display = (x === id) ? '' : 'none'; });
   }
@@ -489,6 +497,12 @@
       if (!data.ok) { gosterHata(data.hata); return; }
 
       senderName = data.sender_name || 'Eonarya';
+      if (data.mesaj_durduruldu === true) {
+        document.getElementById('zatenDurdurulduMetin').textContent =
+          senderName + ' tarafından Eonarya üzerinden gönderilen iletileri almıyorsunuz.';
+        goster('zatenDurduruldu');
+        return;
+      }
       document.getElementById('hubMetin').textContent =
         'Bu sayfadan ' + senderName + ' tarafından Eonarya üzerinden gönderilen mesajlarla ilgili tercihlerinizi yönetebilirsiniz.';
 
