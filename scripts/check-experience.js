@@ -296,7 +296,7 @@ for (const contract of [
 
 const approval = read(appRoot, 'supabase/functions/approval-response/index.ts');
 for (const contract of [
-  /used_at\)\s+return \{ ok: false, hata: 'kullanilmis_link' \}/,
+  /used_at\)\s+return \{ ok: false, hata: \(link as any\)\.response_id \? 'kullanilmis_link' : 'yanlis_adim' \}/,
   /expires_at\)[\s\S]*hata: 'suresi_dolmus'/,
   /current_step !== 'onay_grubunda'/,
   /attempt_number !== \(protokol as any\)\.verification_attempt_count/,
