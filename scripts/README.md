@@ -58,31 +58,37 @@ no-store ve logo/link sözleşmelerini doğrular.
 node scripts/sync-help-content.js
 ```
 
-`npm run check:help`, committed `generated/help-content.json` ve `yardim.html`
+`npm run check:help`, committed `generated/help-content.json`, `yardim.html` ve `en/yardim.html`
 veri bloğunun canonical uygulama kaynağıyla aynı olduğunu dosya yazmadan doğrular.
 
 **Kaynak:** `Eonarya/shared/content/helpContent.data.js` (kategori/soru/cevap) +
 canonical “nedir?” yanıtları için `Eonarya/supabase/functions/_shared/experience/content.json`
-+ `Eonarya/shared/uiSabitleri.js` → `TELEFON_DOGRULAMA_AKTIF` flag'i. Script,
-modülleri çalıştırmadan bu kaynakları AST/JSON üzerinden çözümler.
++ `Eonarya/shared/uiSabitleri.js` → `TELEFON_DOGRULAMA_AKTIF` ve
+`DOGRULAMA_YONTEM_AKTIF`. Script, modülleri çalıştırmadan bu kaynakları AST/JSON
+üzerinden çözümler. İngilizce metin `content/help-content.en.json` dosyasında
+elle tutulur; görünür bir sorunun İngilizcesi eksikse veya uygulamada olmayan
+soru kalmışsa script hata verir.
 
 **Çıktı:**
 - `generated/help-content.json` — üretilen veri, insan tarafından okunabilir kontrol için.
-- `yardim.html` içindeki `<!-- GENERATED:HELP-CONTENT:START -->` … `END` bloğu —
+- `yardim.html` ve `en/yardim.html` içindeki `<!-- GENERATED:HELP-CONTENT:START -->` … `END` bloğu —
   sayfa bu bloktaki JSON'ı çalışma zamanında okuyup kategori/accordion/arama
   arayüzünü JS ile oluşturur.
 
 **Davranış paritesi (K41 — uygulamayla aynı kural):**
 - `answer: null` olan sorular gizlenmez; `"Bu sorunun cevabı henüz hazırlanıyor."`
   metniyle gösterilir (bkz. `docs/S-YARDIM-MERKEZI.md` → Bölüm 6).
-- `flag: 'TELEFON_DOGRULAMA_AKTIF'` taşıyan sorular, o flag `false` olduğu sürece
-  çıktıya hiç dahil edilmez.
+- `flag` taşıyan sorular, özellik kapalı olduğu sürece çıktıya hiç dahil edilmez.
+  Site statiktir: Apple/Google sorusu `DOGRULAMA_YONTEM_AKTIF` yayın varsayılanını
+  izler. Panelden Apple veya Google açılırsa varsayılan güncellenip script yeniden
+  çalıştırılır.
+- `oncekiKimlikler`, birleştirilen soruların eski bağlantılarını yeni soruya açar.
 
 ## Ne zaman çalıştırılmalı
 
 `Eonarya/shared/content/helpContent.data.js` her değiştiğinde (yeni soru, silinen
 soru, metin düzeltmesi) bu script yeniden çalıştırılıp `yardim.html` + `generated/`
-commit'lenmelidir. Aksi halde web sitesindeki Yardım Merkezi uygulamadan geride kalır.
+commit'lenmelidir; değişen cevabın İngilizcesi aynı işte güncellenir. Aksi halde web sitesindeki Yardım Merkezi uygulamadan geride kalır.
 
 ## Hukuki metinler — `npm run sync:legal`
 

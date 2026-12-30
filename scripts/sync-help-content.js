@@ -7,7 +7,8 @@
  *
  * Çıktı:
  *  - generated/help-content.json   (GENERATED — DO NOT EDIT)
- *  - yardim.html içindeki <!-- GENERATED:HELP-CONTENT:START --> ... END bloğu
+ *  - yardim.html ve en/yardim.html içindeki <!-- GENERATED:HELP-CONTENT:START --> ... END bloğu
+ *    (İngilizce metin: content/help-content.en.json; sıra, görünürlük ve eski kimlikler uygulamadan gelir)
  */
 'use strict';
 
@@ -52,6 +53,8 @@ const EXPERIENCE_CONTENT_PATH = path.join(
 );
 const OUTPUT_JSON = path.join(__dirname, '../generated/help-content.json');
 const YARDIM_HTML = path.join(__dirname, '../yardim.html');
+const EN_CONTENT_PATH = path.join(__dirname, '../content/help-content.en.json');
+const EN_YARDIM_HTML = path.join(__dirname, '../en/yardim.html');
 const CHECK_ONLY = process.argv.includes('--check');
 
 function parseFile(filePath) {
@@ -72,6 +75,20 @@ function getBooleanFlag(ast, name) {
     throw new Error(`${name}, ${UI_SABITLERI_PATH} içinde boolean literal olarak bulunamadı.`);
   }
   return value;
+}
+
+// DOGRULAMA_YONTEM_AKTIF: site statiktir, uygulamadaki yayın varsayılanını izler.
+function sosyalGirisAcikMi(ast) {
+  let nesne;
+  traverse(ast, {
+    VariableDeclarator(p) {
+      if (p.node.id.name === 'DOGRULAMA_YONTEM_AKTIF') nesne = objectExpressionToJs(p.node.init, {});
+    },
+  });
+  if (typeof nesne?.apple !== 'boolean' || typeof nesne?.google !== 'boolean') {
+    throw new Error(`DOGRULAMA_YONTEM_AKTIF.apple/google, ${UI_SABITLERI_PATH} içinde boolean olarak bulunamadı.`);
+  }
+  return nesne.apple || nesne.google;
 }
 
 function memberPath(node) {
@@ -185,9 +202,8 @@ function extractHelpCategories(ast, ctx) {
   return categories;
 }
 
-// shared/content/helpContent.data.js'te bazı sorular `flag: 'TELEFON_DOGRULAMA_AKTIF'`
-// taşır — o flag false ise soru web çıktısına hiç dahil edilmez (uygulamadaki
-// TELEFON_DOGRULAMA_AKTIF filtrelemesiyle aynı davranış, K41).
+// shared/content/helpContent.data.js'te bazı sorular `flag` taşır; özellik kapalıysa
+// soru web çıktısına hiç dahil edilmez (services/helpContent.js ile aynı kural).
 function filterFlaggedQuestions(categories, ctx) {
   for (const cat of categories) {
     cat.questions = cat.questions.filter((q) => {
@@ -202,6 +218,40 @@ function filterFlaggedQuestions(categories, ctx) {
   return categories;
 }
 
+// Kategori, soru, sıra ve görünürlük Türkçe kaynaktan; yalnız metin çeviri dosyasından gelir.
+function ingilizceKategoriler(categories, ham) {
+  const en = JSON.parse(fs.readFileSync(EN_CONTENT_PATH, 'utf8'));
+  const cevir = (tablo, id) => {
+    if (!en[tablo][id]) throw new Error(`İngilizce karşılık eksik: ${tablo}.${id} (${EN_CONTENT_PATH})`);
+    return en[tablo][id];
+  };
+  const kimlikler = new Set(ham.flatMap((c) => c.questions.map((q) => q.id)));
+  const fazla = Object.keys(en.questions).filter((id) => !kimlikler.has(id));
+  if (fazla.length) throw new Error(`Uygulamada olmayan İngilizce soru: ${fazla.join(', ')}`);
+  return categories.map((cat) => ({
+    ...cat,
+    label: cevir('categories', cat.id),
+    questions: cat.questions.map((q) => ({ ...q, ...cevir('questions', q.id) })),
+  }));
+}
+
+function sayfayaYerlestir(dosya, payload) {
+  const START = '<!-- GENERATED:HELP-CONTENT:START -->';
+  const END = '<!-- GENERATED:HELP-CONTENT:END -->';
+  const html = satirSonuLf(fs.readFileSync(dosya, 'utf8'));
+  const startIdx = html.indexOf(START);
+  const endIdx = html.indexOf(END);
+  if (startIdx === -1 || endIdx === -1) {
+    throw new Error(`${dosya} içinde ${START} / ${END} işaretleri bulunamadı.`);
+  }
+  const jsonBlock = JSON.stringify(payload)
+    .replace(/</g, '\\u003c')
+    .replace(/-->/g, '--\\u003e');
+  return html.slice(0, startIdx) + START +
+    '\n    <script id="help-content-data" type="application/json">' + jsonBlock + '</script>\n    ' +
+    html.slice(endIdx);
+}
+
 function main() {
   const uiAst = parseFile(UI_SABITLERI_PATH);
   const telefonFlag = getBooleanFlag(uiAst, 'TELEFON_DOGRULAMA_AKTIF');
@@ -209,10 +259,12 @@ function main() {
   const helpAst = parseFile(HELP_CONTENT_PATH);
   const experienceContent = JSON.parse(fs.readFileSync(EXPERIENCE_CONTENT_PATH, 'utf8'));
   const ctx = {
-    flags: { TELEFON_DOGRULAMA_AKTIF: telefonFlag },
+    flags: { TELEFON_DOGRULAMA_AKTIF: telefonFlag, SOSYAL_GIRIS_AKTIF: sosyalGirisAcikMi(uiAst) },
     productCopy: experienceContent.PRODUCT_COPY,
   };
-  const categories = filterFlaggedQuestions(extractHelpCategories(helpAst, ctx), ctx);
+  const ham = extractHelpCategories(helpAst, ctx);
+  const tumSorular = ham.map((cat) => ({ questions: [...cat.questions] }));
+  const categories = filterFlaggedQuestions(ham, ctx);
 
   let totalQuestions = 0;
   for (const cat of categories) {
@@ -239,33 +291,20 @@ function main() {
     categories,
   };
 
-  const START = '<!-- GENERATED:HELP-CONTENT:START -->';
-  const END = '<!-- GENERATED:HELP-CONTENT:END -->';
-  if (!fs.existsSync(YARDIM_HTML)) {
-    throw new Error(`yardim.html bulunamadı (önce sayfa şablonu oluşturulmalı): ${YARDIM_HTML}`);
-  }
-  let html = satirSonuLf(fs.readFileSync(YARDIM_HTML, 'utf8'));
-  const startIdx = html.indexOf(START);
-  const endIdx = html.indexOf(END);
-  if (startIdx === -1 || endIdx === -1) {
-    throw new Error(`yardim.html içinde ${START} / ${END} işaretleri bulunamadı.`);
-  }
-  const jsonBlock = JSON.stringify(payload)
-    .replace(/</g, '\\u003c')
-    .replace(/-->/g, '--\\u003e');
-  const replacement =
-    START +
-    '\n    <script id="help-content-data" type="application/json">' +
-    jsonBlock +
-    '</script>\n    ';
-  html = html.slice(0, startIdx) + replacement + html.slice(endIdx);
+  const html = sayfayaYerlestir(YARDIM_HTML, payload);
+  const enHtml = sayfayaYerlestir(EN_YARDIM_HTML, {
+    ...payload,
+    sourceNote: 'GENERATED — DO NOT EDIT. English text: content/help-content.en.json (npm run sync:help).',
+    categories: ingilizceKategoriler(categories, tumSorular),
+  });
 
   const outputJson = JSON.stringify(payload, null, 2) + '\n';
   if (CHECK_ONLY) {
     // Satır sonundan bağımsız: Windows CRLF kopyası içerik aynıyken FAIL vermez.
     const mevcutJson = satirSonuLf(fs.existsSync(OUTPUT_JSON) ? fs.readFileSync(OUTPUT_JSON, 'utf8') : '');
     const mevcutHtml = satirSonuLf(fs.readFileSync(YARDIM_HTML, 'utf8'));
-    if (mevcutJson !== outputJson || mevcutHtml !== html) {
+    const mevcutEnHtml = satirSonuLf(fs.readFileSync(EN_YARDIM_HTML, 'utf8'));
+    if (mevcutJson !== outputJson || mevcutHtml !== html || mevcutEnHtml !== enHtml) {
       throw new Error('Yardım Merkezi çıktıları canonical kaynaklarla eşleşmiyor. npm run sync:help çalıştırın.');
     }
     console.log(`✓ Yardım Merkezi parity: ${categories.length} kategori, ${totalQuestions} soru`);
@@ -275,6 +314,7 @@ function main() {
   fs.mkdirSync(path.dirname(OUTPUT_JSON), { recursive: true });
   fs.writeFileSync(OUTPUT_JSON, outputJson, 'utf8');
   fs.writeFileSync(YARDIM_HTML, html, 'utf8');
+  fs.writeFileSync(EN_YARDIM_HTML, enHtml, 'utf8');
 
   console.log(
     `Yardım Merkezi senkronize edildi: ${categories.length} kategori, ${totalQuestions} soru ` +
@@ -282,6 +322,7 @@ function main() {
   );
   console.log(`  → ${path.relative(process.cwd(), OUTPUT_JSON)}`);
   console.log(`  → ${path.relative(process.cwd(), YARDIM_HTML)} (GENERATED bloğu güncellendi)`);
+  console.log(`  → ${path.relative(process.cwd(), EN_YARDIM_HTML)} (İngilizce)`);
 }
 
 main();
