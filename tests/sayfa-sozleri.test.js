@@ -84,3 +84,37 @@ test('iletişim güncelleme sonucundan tercihlere dönülür; jeton adrese yazı
   assert.equal(ekran, 'hub');
   assert.equal(engellendi, true);
 });
+
+test('alıcı teyidi: ad sorulur, "Ben değilim" mesajı açmaz ve sunucuya istek atmaz, geri dönülebilir', async () => {
+  const html = oku('mesaj.html');
+  const betik = html.slice(html.lastIndexOf('<script>') + 8, html.lastIndexOf('</script>'));
+  for (const [ad, soru] of [['Ayşe Y.', 'Bu mesaj Ayşe Y. için bırakıldı. Siz misiniz?'], ['', 'Bu mesaj size mi bırakıldı?']]) {
+    const ogeler = {};
+    const istekler = [];
+    const oge = id => (ogeler[id] ??= { style: {}, focus() {}, replaceChildren() {}, addEventListener(_, f) { this.tikla = f; } });
+    vm.runInNewContext(betik, {
+      URLSearchParams, encodeURIComponent,
+      document: { getElementById: oge, createTextNode: x => x, createElement: () => ({ append() {} }) },
+      window: {
+        location: { search: '' },
+        EonaryaPrivate: {
+          captureSensitiveParams: () => ({ token: 'a b' }),
+          readWithToken: async (_, g) => { istekler.push(g); return { json: async () => ({ ok: true, sender_name: 'G', recipient_name: ad }) }; },
+        },
+      },
+    });
+    await new Promise(setImmediate);
+    const gorunen = () => ['karsilama', 'degilim', 'icerik', 'hata'].filter(id => ogeler[id].style.display === '');
+    assert.equal(ogeler.teyitMetin.textContent, soru);
+    assert.deepEqual(gorunen(), ['karsilama']);
+    ogeler.degilimBtn.tikla();
+    assert.deepEqual(gorunen(), ['degilim']);
+    assert.equal(ogeler.degilimTercih.href, 'tercihler.html#token=a%20b');
+    assert.equal(istekler.length, 1);
+    ogeler.geriBtn.tikla();
+    assert.deepEqual(gorunen(), ['karsilama']);
+    await ogeler.acBtn.tikla();
+    assert.deepEqual(gorunen(), ['icerik']);
+    assert.equal(istekler[1].ac, '1');
+  }
+});

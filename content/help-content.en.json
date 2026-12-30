@@ -70,7 +70,7 @@
     },
     "ht-guvenilir-kisi-yok": {
       "question": "What happens if there are no Trusted People?",
-      "answer": "If you haven’t added Trusted People, the final waiting period begins 24 hours after the last notification. It lasts 24 hours, or 72 hours if you choose this with Plus. If you open the app during that time, the process resets. Otherwise, the delivery process for your After I’m Gone messages begins."
+      "answer": "If you haven’t added Trusted People, the final waiting period begins 24 hours after the last notification. It lasts 24 hours, or 72 hours if you choose this with Plus. If you open the app during that time, the process resets. Otherwise, the delivery process for your After I’m Gone messages begins. In this case, no one’s approval is required before delivery, and a sent message can’t be taken back."
     },
     "ht-uygulama-silme": {
       "question": "Does uninstalling the app stop the I’m Alive Protocol?",

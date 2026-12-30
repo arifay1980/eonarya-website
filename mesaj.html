@@ -161,6 +161,24 @@
       box-shadow: 0 10px 28px rgba(89,76,133,.18);
       transition: opacity .2s;
     }
+    .teyit { margin: 0 0 18px; color: var(--text); font-weight: 600; overflow-wrap: anywhere; }
+    .ikincil {
+      display: block;
+      min-height: 44px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      border: none;
+      background: none;
+      color: var(--purple);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 650;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    #degilim.card { padding: 42px; text-align: center; }
+    #degilim h1 { margin: 0 0 16px; font-size: 26px; line-height: 1.2; font-weight: 800; }
+    #degilim .lead a { color: var(--purple); text-decoration: underline; }
     .cta:disabled { opacity: .6; cursor: default; }
 
     .note {
@@ -324,7 +342,7 @@
     @media (max-width: 620px) {
       .page { padding: 22px 14px; align-items: flex-start; }
       .card { border-radius: 22px; }
-      #karsilama.card { padding: 30px 22px; }
+      #karsilama.card, #degilim.card { padding: 30px 22px; }
       #karsilama h1 { font-size: 26px; }
       .info { grid-template-columns: 1fr; }
       .cta { max-width: none; }
@@ -379,8 +397,9 @@
         </p>
       </div>
 
-      <button class="cta" id="acBtn" type="button">Mesajı Görüntüle</button>
-      <p class="note">Bu mesaj yalnızca sizin görüntülemeniz için hazırlanmıştır.</p>
+      <p class="lead teyit" id="teyitMetin"></p>
+      <button class="cta" id="acBtn" type="button">Evet, Mesajı Görüntüle</button>
+      <button class="ikincil" id="degilimBtn" type="button">Ben değilim</button>
 
       <div class="bilgi-blok">
         <p class="bilgi-baslik">Bu iletiyi neden aldım?</p>
@@ -393,6 +412,14 @@
         <p data-content-path="PRODUCT_COPY.Eonarya.recipient"></p>
         <p data-content-path="PRODUCT_COPY.Trust.canonical"></p>
       </div>
+    </section>
+
+    <!-- Alici teyidi: "Ben degilim". Kimlik dogrulamasi degildir; sunucuya kayit yazmaz, mesaj acilmaz. -->
+    <section id="degilim" class="card" style="display:none">
+      <h1 tabindex="-1" id="degilimBaslik">Mesaj açılmadı</h1>
+      <p class="lead">Bu ileti size yanlışlıkla ulaşmış olabilir. Bağlantıyı kimseyle paylaşmayın; iletiyi silebilirsiniz.</p>
+      <p class="lead">Bu göndericiden gelecek iletileri <a id="degilimTercih" href="/tercihler.html">Mesaj Tercihleri</a> sayfasından durdurabilir veya durumu <a data-support-href="message" href="/yardim.html#destek">bize bildirebilirsiniz</a>.</p>
+      <button class="ikincil" id="geriBtn" type="button">Geri Dön</button>
     </section>
 
     <!-- Mesaj icerigi ekrani -->
@@ -471,6 +498,7 @@
     sender_name:    'Arif Ay',
     delivery_badge: 'Planlanmış Mesaj',
     delivery_date:  '9 Haziran 2026',
+    recipient_name: 'Ayşe Y.',
   };
 
   function previewVerisi() {
@@ -487,7 +515,7 @@
   };
 
   function goster(id) {
-    ['yukleniyor', 'karsilama', 'icerik', 'hata'].forEach(x => {
+    ['yukleniyor', 'karsilama', 'degilim', 'icerik', 'hata'].forEach(x => {
       document.getElementById(x).style.display = (x === id) ? '' : 'none';
     });
   }
@@ -501,6 +529,12 @@
   function dolduRBilgi(prefix, data) {
     document.getElementById(prefix + 'Sender').textContent = data.sender_name || 'Eonarya';
     document.getElementById(prefix + 'Date').textContent   = data.delivery_date || '';
+  }
+
+  function teyitSorusunuYaz(data) {
+    document.getElementById('teyitMetin').textContent = data.recipient_name
+      ? 'Bu mesaj ' + data.recipient_name + ' için bırakıldı. Siz misiniz?'
+      : 'Bu mesaj size mi bırakıldı?';
   }
 
   // MESAJ-TERCIHLERI-01: footer'da, onay.html/e-posta ile AYNI konumda — opt-out
@@ -518,6 +552,7 @@
       document.getElementById('karsilamaAd').textContent  = data.sender_name || 'Eonarya';
       document.getElementById('karsilamaAd2').textContent = data.sender_name || 'Eonarya';
       dolduRBilgi('info', data);
+      teyitSorusunuYaz(data);
       document.getElementById('footerOptOut').innerHTML =
         '<a href="tercihler.html?preview=1">Mesaj Tercihleri</a>';
       goster('karsilama');
@@ -534,6 +569,7 @@
       document.getElementById('karsilamaAd').textContent  = data.sender_name || 'Eonarya';
       document.getElementById('karsilamaAd2').textContent = data.sender_name || 'Eonarya';
       dolduRBilgi('info', data);
+      teyitSorusunuYaz(data);
       footerLinkleriDoldur(data);
 
       goster('karsilama');
@@ -613,11 +649,22 @@
       gosterHata('baglanti_hatasi');
     } finally {
       btn.disabled = false;
-      btn.textContent = 'Mesajı Aç';
+      btn.textContent = 'Evet, Mesajı Görüntüle';
     }
   }
 
   document.getElementById('acBtn').addEventListener('click', mesajiAc);
+  document.getElementById('degilimBtn').addEventListener('click', () => {
+    document.getElementById('degilimTercih').href = PREVIEW
+      ? 'tercihler.html?preview=1'
+      : 'tercihler.html#token=' + encodeURIComponent(token);
+    goster('degilim');
+    document.getElementById('degilimBaslik').focus();
+  });
+  document.getElementById('geriBtn').addEventListener('click', () => {
+    goster('karsilama');
+    document.getElementById('degilimBtn').focus();
+  });
 
   karsilamaGetir();
 </script>

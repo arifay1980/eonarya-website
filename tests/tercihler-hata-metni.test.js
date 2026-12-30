@@ -21,7 +21,7 @@ const SINIR = 'Kısa sürede çok fazla güncelleme talebi gönderildi. Lütfen 
 const BEKLENEN = {
   token_eksik: 'Link eksik veya hatalı. Lütfen orijinal linki kullanın.',
   gecersiz_token: 'Bu link geçersiz.',
-  kapsam_disi: 'Bu işlem yalnızca ölüm sonrası teslimatlar için geçerlidir.',
+  kapsam_disi: 'Bu ileti için adres güncellemesi kullanılamıyor.',
   dogrulama_tamamlanmamis: 'Bu işlem yalnızca doğrulama tamamlandıktan sonra kullanılabilir.',
   bilgi_eksik: 'E-posta adresinizi girmelisiniz.',
   gecersiz_email: 'Girdiğiniz e-posta adresi geçerli değil.',

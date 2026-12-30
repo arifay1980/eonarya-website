@@ -77,7 +77,7 @@ soru kalmışsa script hata verir.
 
 **Davranış paritesi (K41 — uygulamayla aynı kural):**
 - `answer: null` olan sorular gizlenmez; `"Bu sorunun cevabı henüz hazırlanıyor."`
-  metniyle gösterilir (bkz. `docs/S-YARDIM-MERKEZI.md` → Bölüm 6).
+  metniyle gösterilir (bkz. `docs/sistemler/S-YARDIM-MERKEZI.md` → Bölüm 6).
 - `flag` taşıyan sorular, özellik kapalı olduğu sürece çıktıya hiç dahil edilmez.
   Site statiktir: Apple/Google sorusu `DOGRULAMA_YONTEM_AKTIF` yayın varsayılanını
   izler. Panelden Apple veya Google açılırsa varsayılan güncellenip script yeniden
@@ -153,3 +153,5 @@ write yetkisine sahip dar kapsamlı bir token olmalıdır. Opsiyonel
 `BLOG_GITHUB_REF` değerlerinin varsayılanları sırasıyla `arifay1980`,
 `eonarya-website`, `blog-pages.yml` ve `main`'dir. Admin arayüzüne bu teknik
 ayrıntıların hiçbiri gönderilmez.
+
+`main` push'u siteyi canlıya yayınlar; ayrı yayın izni ister.

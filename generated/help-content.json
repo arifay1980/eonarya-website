@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T09:46:10.637Z",
+  "generatedAt": "2026-12-30T11:55:02.439Z",
   "sourceNote": "GENERATED — DO NOT EDIT. Kaynak: Eonarya/shared/content/helpContent.data.js (npm run sync:help ile üretildi).",
   "categories": [
     {
@@ -123,7 +123,7 @@
         {
           "id": "ht-guvenilir-kisi-yok",
           "question": "Güvenilir Kişi yoksa ne olur?",
-          "answer": "Güvenilir Kişi eklemediysen, son bildirimden 24 saat sonra final bekleme süreci başlar. Bu süre 24 saattir; Plus ile 72 saat seçebilirsin. Bu süre içinde uygulamayı açarsan süreç sıfırlanır; açmazsan Benden Sonra mesajlarının gönderim süreci başlatılır."
+          "answer": "Güvenilir Kişi eklemediysen, son bildirimden 24 saat sonra final bekleme süreci başlar. Bu süre 24 saattir; Plus ile 72 saat seçebilirsin. Bu süre içinde uygulamayı açarsan süreç sıfırlanır; açmazsan Benden Sonra mesajlarının gönderim süreci başlatılır. Bu durumda gönderim için hiç kimsenin onayı alınmaz; gönderilen mesaj geri alınamaz."
         },
         {
           "id": "ht-uygulama-silme",

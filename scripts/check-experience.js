@@ -96,7 +96,8 @@ const messagePage = read(root, 'mesaj.html');
 for (const removedGate of ['Bilgilendirmeyi okudum', 'id="okuduOnay"', 'onay-checkbox']) {
   if (messagePage.includes(removedGate)) throw new Error(`mesaj.html: kaldırılan aydınlatma kapısı kaldı: ${removedGate}`);
 }
-requireText(messagePage, 'id="acBtn" type="button">Mesajı Görüntüle</button>', 'mesaj.html: mesaj görüntüleme butonu koşulsuz değil');
+requireText(messagePage, 'id="acBtn" type="button">Evet, Mesajı Görüntüle</button>', 'mesaj.html: mesaj görüntüleme butonu koşulsuz değil');
+requireText(messagePage, 'id="degilimBtn" type="button">Ben değilim</button>', 'mesaj.html: alıcı teyidinde "Ben değilim" seçeneği eksik');
 requireText(messagePage, 'data-content-path="THIRD_PARTY_NOTICE.short"', 'mesaj.html: kısa üçüncü kişi katmanı eksik');
 requireText(messagePage, 'href="/ucuncu-kisi-aydinlatma"', 'mesaj.html: doğrudan üçüncü kişi aydınlatma linki eksik');
 if (/ucuncu-kisi-aydinlatma[^"'\s>]*\?(?:token|ot|confirm)=/.test(messagePage)) {
