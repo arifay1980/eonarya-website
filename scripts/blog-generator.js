@@ -170,13 +170,25 @@ function preparePosts(rows, { supabaseUrl } = {}) {
   return posts.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 }
 
-function renderHead({ title, description, canonical, image = DEFAULT_SOCIAL_IMAGE, imageAlt = "Eonarya", type = "website", jsonLdValue = null }) {
+/** Arama motoruna açık sabit sayfalar: [Türkçe yol, İngilizce karşılığı, sıklık, öncelik]. Rehber yazıları yalnız Türkçedir. */
+const PUBLIC_PAGES = [
+  ["/", "/en/", "weekly", "1.0"],
+  ["/blog/", "/en/blog/", "weekly", "0.9"],
+  ["/yardim.html", "/en/yardim.html", "weekly", "0.9"],
+  ["/gizlilik.html", "/en/gizlilik.html", "monthly", "0.3"],
+  ["/kullanim-sartlari.html", "/en/kullanim-sartlari.html", "monthly", "0.3"],
+  ["/kvkk.html", "/en/kvkk.html", "monthly", "0.3"],
+  ["/aydinlatma.html", "/en/aydinlatma.html", "monthly", "0.3"],
+  ["/cerez-politikasi.html", "/en/cerez-politikasi.html", "monthly", "0.3"],
+];
+
+function renderHead({ title, description, canonical, alternates = [], image = DEFAULT_SOCIAL_IMAGE, imageAlt = "Eonarya", type = "website", jsonLdValue = null }) {
   return `
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>${escapeHtml(title)}</title>
   <meta name="description" content="${escapeHtml(description)}">
-  <link rel="canonical" href="${escapeHtml(canonical)}">
+  <link rel="canonical" href="${escapeHtml(canonical)}">${alternates.map(([language, url]) => `\n  <link rel="alternate" hreflang="${language}" href="${escapeHtml(url)}">`).join("")}
   <meta name="theme-color" content="#121218">
   <meta property="og:type" content="${escapeHtml(type)}">
   <meta property="og:locale" content="tr_TR">
@@ -234,6 +246,7 @@ function renderList(posts) {
     title: "Rehber | Eonarya",
     description: "Dijital süreklilik, geleceğe bırakılan mesajlar ve Eonarya kullanımına ilişkin sade rehberler.",
     canonical,
+    alternates: [["tr", canonical], ["en", `${SITE_ORIGIN}/en/blog/`]],
     imageAlt: "Eonarya Rehber",
   })}
 </head>
@@ -303,17 +316,7 @@ function renderDetail(post, postById) {
 }
 
 function renderSitemap(posts) {
-  const fixed = [
-    ["/", "weekly", "1.0"],
-    ["/blog/", "weekly", "0.9"],
-    ["/yardim.html", "weekly", "0.9"],
-    ["/gizlilik.html", "monthly", "0.3"],
-    ["/kullanim-sartlari.html", "monthly", "0.3"],
-    ["/kvkk.html", "monthly", "0.3"],
-    ["/aydinlatma.html", "monthly", "0.3"],
-    ["/cerez-politikasi.html", "monthly", "0.3"],
-  ];
-  const urls = fixed.map(([pathname, changefreq, priority]) => `  <url>\n    <loc>${xml(`${SITE_ORIGIN}${pathname}`)}</loc>\n    <changefreq>${changefreq}</changefreq>\n    <priority>${priority}</priority>\n  </url>`);
+  const urls = PUBLIC_PAGES.flatMap(([tr, en, ...rest]) => [[tr, ...rest], [en, ...rest]]).map(([pathname, changefreq, priority]) => `  <url>\n    <loc>${xml(`${SITE_ORIGIN}${pathname}`)}</loc>\n    <changefreq>${changefreq}</changefreq>\n    <priority>${priority}</priority>\n  </url>`);
   for (const post of posts) {
     urls.push(`  <url>\n    <loc>${xml(`${SITE_ORIGIN}/blog/${post.slug}/`)}</loc>\n    <lastmod>${xml(post.modifiedAt.slice(0, 10))}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>`);
   }
@@ -342,6 +345,7 @@ async function buildBlog({ rows, outputDir, supabaseUrl, fetchImpl = globalThis.
 }
 
 module.exports = {
+  PUBLIC_PAGES,
   buildBlog,
   checkRemoteImages,
   preparePosts,

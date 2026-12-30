@@ -6,7 +6,7 @@
   "scripts": {
     "build:blog": "node scripts/build-blog.js",
     "check:blog": "node scripts/build-blog.js --check",
-    "test:blog": "node --test tests/blog-generator.test.js tests/blog-publication.test.js",
+    "test:blog": "node --test tests/blog-generator.test.js tests/blog-publication.test.js tests/dil-baglantilari.test.js",
     "sync:help": "node scripts/sync-help-content.js",
     "check:help": "node scripts/sync-help-content.js --check",
     "sync:experience": "node scripts/sync-experience.js",
