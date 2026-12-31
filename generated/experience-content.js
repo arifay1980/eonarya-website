@@ -71,7 +71,7 @@ window.EONARYA_EXPERIENCE = Object.freeze({
       "Bu e-posta, Eonarya'nın ne yaptığını ve sistemin hangi ilkelerle çalıştığını açıkça anlatmak için gönderilmiştir."
     ],
     "trustedPersonIntro": "{{sender_name}}, sizi Eonarya’da Güvenilir Kişi olarak belirlediği için bu iletiyi aldınız. Gerektiğinde Hayattayım Protokolü kapsamında sizden doğrulama istenebilir.",
-    "aliveApproval": "{{sender_name}}’na Hayattayım Protokolü kapsamında ulaşılamadığı için bu iletiyi aldınız. Daha önce Güvenilir Kişi olarak belirlendiğiniz için sizden sürecin doğrulanmasına yardımcı olmanız isteniyor.",
+    "aliveApproval": "Hayattayım Protokolü kapsamında {{sender_name}} adlı kişiye ulaşılamadığı için bu iletiyi aldınız. Daha önce Güvenilir Kişi olarak belirlendiğiniz için sizden sürecin doğrulanmasına yardımcı olmanız isteniyor.",
     "approvalReminder": "Bu doğrulama süreci henüz tamamlanmadığı ve sizden yanıt alınamadığı için bu hatırlatma gönderilmektedir.",
     "messageOrReminder": "{{sender_name}}, Eonarya üzerinden size ulaştırılmak üzere bir mesaj veya hatırlatma hazırladığı için bu iletiyi aldınız.",
     "messageDelivery": "{{sender_name}}, Eonarya üzerinden size ulaştırılmak üzere bir mesaj hazırladığı için bu iletiyi aldınız.",

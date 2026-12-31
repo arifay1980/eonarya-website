@@ -4,7 +4,7 @@
   "contentVersion": 4,
   "sources": {
     "designTokensSha256": "65dd5a6c989c1948f5333628951a854d9fea8e69bcdd792cb0e2baea0cad9699",
-    "contentSha256": "c69137f276742ba04eab4455690a85420d42904b4990edfa6a4ddaff9a474190"
+    "contentSha256": "ac04911514bb400b532280dc046fc73c5ea747bae1908d6a4fe7b1b598bb2aa6"
   },
   "outputs": {
     "assets/brand/logo-dark.png": "77d5ea40899361a9a1d97b84e0341fd96f91bd2cd9d9627df04364c773855767",
@@ -13,6 +13,6 @@
     "assets/email/footer-logo.png": "e5f315b0e45861cfa93984d315a79ccf15a2cb129edd6c85fb1a4474caeb76cb",
     "assets/email/header-logo.png": "8828c7ff93d4996f9dd7aed73c8c0b8b9edccbc9b4b6a8e7263270013921408d",
     "assets/experience-tokens.css": "ab46ab12f1f0a53961d2cb22da1e4f1f1eb72dc13e1ecb86570fab8932b1986e",
-    "generated/experience-content.js": "383d7061722bded140f8e04b05eb99a9f0a1210b14e9868a496f03bfb2f58d1a"
+    "generated/experience-content.js": "7406ae41474f290da6336045ba60232be12d285d8b052ce25e518473f35952d8"
   }
 }

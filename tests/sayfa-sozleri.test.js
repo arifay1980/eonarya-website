@@ -118,3 +118,27 @@ test('alıcı teyidi: ad sorulur, "Ben değilim" mesajı açmaz ve sunucuya iste
     assert.equal(istekler[1].ac, '1');
   }
 });
+
+// Tarama 21 (31.12.2026)
+test('kendine mesajda durdurma sözü verilmez; eski sunucu yanıtında bağlantı durur', () => {
+  const html = oku('mesaj.html').replace(/\r\n/g, '\n');
+  const bas = html.indexOf('  function footerLinkleriDoldur(data) {');
+  const islev = html.slice(bas, html.indexOf('\n  }', bas) + 4);
+  const ciz = (veri) => {
+    const ogeler = {};
+    vm.runInNewContext(islev + '\nfooterLinkleriDoldur(' + JSON.stringify(veri) + ');', {
+      token: 'tkn', document: { getElementById: id => (ogeler[id] ??= { style: {} }) },
+    });
+    return [ogeler.footerOptOut.innerHTML.includes('tercihler.html#token=tkn'), ogeler.degilimTercihMetni.style.display];
+  };
+  assert.deepEqual(ciz({ mesaj_tercihi_uygun: false }), [false, 'none']);
+  assert.deepEqual(ciz({ mesaj_tercihi_uygun: true }), [true, '']);
+  assert.deepEqual(ciz({}), [true, '']);
+  assert.match(hataMetni('tercihler.html', 'kendine_mesaj'), /kendiniz için hazırladığınız/);
+});
+
+test('adres değişikliği yalnız tekrar eden mesajlar için söz verir', () => {
+  const html = oku('tercihler.html');
+  assert.doesNotMatch(html, /Bundan sonraki teslimatlar/);
+  assert.match(html, /tekrar eden mesajlar yeni adresinize gönderilecek/);
+});

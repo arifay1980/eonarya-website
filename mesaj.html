@@ -418,7 +418,7 @@
     <section id="degilim" class="card" style="display:none">
       <h1 tabindex="-1" id="degilimBaslik">Mesaj açılmadı</h1>
       <p class="lead">Bu ileti size yanlışlıkla ulaşmış olabilir. Bağlantıyı kimseyle paylaşmayın; iletiyi silebilirsiniz.</p>
-      <p class="lead">Bu göndericiden gelecek iletileri <a id="degilimTercih" href="/tercihler.html">Mesaj Tercihleri</a> sayfasından durdurabilir veya durumu <a data-support-href="message" href="/yardim.html#destek">bize bildirebilirsiniz</a>.</p>
+      <p class="lead"><span id="degilimTercihMetni">Bu göndericiden gelecek iletileri <a id="degilimTercih" href="/tercihler.html">Mesaj Tercihleri</a> sayfasından durdurabilirsiniz. </span>Durumu <a data-support-href="message" href="/yardim.html#destek">bize bildirebilirsiniz</a>.</p>
       <button class="ikincil" id="geriBtn" type="button">Geri Dön</button>
     </section>
 
@@ -540,8 +540,11 @@
   // MESAJ-TERCIHLERI-01: footer'da, onay.html/e-posta ile AYNI konumda — opt-out
   // ve iletişim güncelleme (death_after teslimatlarda) artık tek sayfada
   // (tercihler.html) birleşti, tek link gösteriliyor.
+  // Kendine mesajda durdurma uygulanmaz; bağlantı yalnız sunucu kesin `false` dediğinde gizlenir.
   function footerLinkleriDoldur(data) {
-    document.getElementById('footerOptOut').innerHTML =
+    const tercihVar = data.mesaj_tercihi_uygun !== false;
+    document.getElementById('degilimTercihMetni').style.display = tercihVar ? '' : 'none';
+    document.getElementById('footerOptOut').innerHTML = !tercihVar ? '' :
       '<a href="tercihler.html#token=' + encodeURIComponent(token) + '">Mesaj Tercihleri</a>';
   }
 

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T11:55:02.439Z",
+  "generatedAt": "2026-12-31T07:34:21.953Z",
   "sourceNote": "GENERATED — DO NOT EDIT. Kaynak: Eonarya/shared/content/helpContent.data.js (npm run sync:help ile üretildi).",
   "categories": [
     {
@@ -44,7 +44,7 @@
         {
           "id": "mesaj-alici-acma",
           "question": "Alıcı mesajımı nasıl açar?",
-          "answer": "Alıcıya e-posta gider. E-postadaki bağlantı tarayıcıda açılır ve alıcı “Mesajı Aç”a dokunur. Eonarya uygulaması veya hesabı gerekmez. Bağlantıyı başkasıyla paylaşırsa o kişi de mesajı açabilir."
+          "answer": "Alıcıya e-posta gider. E-postadaki “Mesajı Görüntüle” düğmesi tarayıcıda teslimat sayfasını açar; alıcı orada “Evet, Mesajı Görüntüle”ye dokunur. Eonarya uygulaması veya hesabı gerekmez. Bağlantıyı başkasıyla paylaşırsa o kişi de mesajı açabilir."
         },
         {
           "id": "mesaj-baglanti-suresi",
@@ -118,7 +118,7 @@
         {
           "id": "ht-internetsiz",
           "question": "Uzun süre internetsiz kalacaksam ne yapmalıyım?",
-          "answer": "Gitmeden önce Eonarya’yı aç ve gerekiyorsa Hayattayım sürelerini uzat; ilk süre için 90 güne kadar seçebilirsin. Dönünce uygulamayı açman yanıt sayılır."
+          "answer": "Gitmeden önce Eonarya’yı aç. Hayattayım sürelerin yetmeyecekse protokolü sıfırlayıp daha uzun sürelerle yeniden kur; protokol etkinken süreler değiştirilemez. İlk süre için 90 güne kadar seçebilirsin. Dönünce uygulamayı açman yanıt sayılır."
         },
         {
           "id": "ht-guvenilir-kisi-yok",
@@ -220,7 +220,7 @@
         {
           "id": "plan-takvim-senkronizasyonu",
           "question": "Takvim senkronizasyonu nasıl çalışır?",
-          "answer": "Plus ile mesaj ve plan tarihlerini iPhone’undaki Apple Takvim’e aktarabilirsin. Aktarım tek yönlüdür; takvimde yaptığın değişiklik Eonarya’daki kaydı değiştirmez. Apple Takvim’den elle sildiğin etkinlikler otomatik olarak yeniden oluşturulmaz. Kurulumda Senkronize Et’i seçersen uygun etkinlikler yeniden eklenebilir. Tekrarlayan etkinliklerde bugün ve sonrası için üst sınır günlükte 30, haftalıkta 52, aylıkta 24, yıllıkta 12 etkinliktir. Bitiş tarihi veya tekrar sayısı daha az etkinliğe izin veriyorsa o sınır geçerlidir."
+          "answer": "Plus ile mesaj ve plan tarihlerini iPhone’undaki Apple Takvim’e aktarabilirsin. Aktarım tek yönlüdür; takvimde yaptığın değişiklik Eonarya’daki kaydı değiştirmez. Apple Takvim’den elle sildiğin etkinlikler otomatik olarak yeniden oluşturulmaz. Kurulumda Senkronize Et’i seçersen uygun etkinlikler yeniden eklenebilir. Yalnız Mesajlar’ı veya Planlar’ı kapatırsan takvimindeki mevcut kayıtları kalır, ama güncellenmez. Tekrarlayan etkinliklerde bugün ve sonrası için üst sınır günlükte 30, haftalıkta 52, aylıkta 24, yıllıkta 12 etkinliktir. Bitiş tarihi veya tekrar sayısı daha az etkinliğe izin veriyorsa o sınır geçerlidir."
         }
       ]
     },
@@ -280,7 +280,7 @@
         {
           "id": "teslimat-goruntulendi-mi",
           "question": "Görüntülendiğini görebilir miyim?",
-          "answer": "Evet. Teslimat geçmişinde “Görüldü”, alıcının teslimat sayfasını açtığını ancak mesajı henüz açmadığını gösterir. “Açıldı” ise alıcının “Mesajı Aç” adımıyla içeriği açtığını gösterir; bu, kişinin içeriğin tamamını kesin olarak okuduğunu kanıtlamaz."
+          "answer": "Evet. Teslimat geçmişinde “Görüldü”, alıcının teslimat sayfasını açtığını ancak mesajı henüz açmadığını gösterir. “Açıldı” ise alıcının “Evet, Mesajı Görüntüle” adımıyla içeriği açtığını gösterir; bu, kişinin içeriğin tamamını kesin olarak okuduğunu kanıtlamaz."
         },
         {
           "id": "teslimat-basarisiz",
@@ -340,7 +340,7 @@
         {
           "id": "hg-kayip-telefon",
           "question": "Telefonumu kaybettim, oturumumu nasıl kapatırım?",
-          "answer": "Başka bir telefonda hesabına gir. Ayarlar > Güvenlik > Aktif Oturumlar’dan eski cihazın oturumunu kapat."
+          "answer": "Başka bir telefonda hesabına gir. Ayarlar > Güvenlik > Aktif Oturumlar’da “Diğer tüm cihazlardan çıkış yap”a dokun. Kullandığın telefon dışındaki bütün cihazların oturumu kapanır."
         },
         {
           "id": "hg-bildirim-gelmiyor",

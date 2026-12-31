@@ -166,7 +166,7 @@
     },
     "teslimat-goruntulendi-mi": {
       "question": "Can I see whether it was viewed?",
-      "answer": "Yes. “Viewed” in Delivery History means the recipient opened the delivery page but hasn’t opened the message. “Opened” means they used “Open Message” to open the content. This does not prove they read it in full."
+      "answer": "Yes. “Viewed” in Delivery History means the recipient opened the delivery page but hasn’t opened the message. “Opened” means they used “Evet, Mesajı Görüntüle” (Yes, View Message) to open the content. This does not prove they read it in full."
     },
     "teslimat-basarisiz": {
       "question": "What happens if my message can’t be delivered?",
@@ -238,7 +238,7 @@
     },
     "mesaj-alici-acma": {
       "question": "How does the recipient open my message?",
-      "answer": "They get an email. The link in the email opens in a browser, and they tap “Open Message.” They do not need the Eonarya app or an account. If they share the link with someone else, that person can open the message too."
+      "answer": "They get an email. The “Mesajı Görüntüle” (View Message) button in the email opens the delivery page in a browser, where they tap “Evet, Mesajı Görüntüle” (Yes, View Message). They do not need the Eonarya app or an account. If they share the link with someone else, that person can open the message too."
     },
     "mesaj-baglanti-suresi": {
       "question": "What happens if the message link expires?",
@@ -254,7 +254,7 @@
     },
     "ht-internetsiz": {
       "question": "What should I do if I will be offline for a long time?",
-      "answer": "Open Eonarya before you leave and extend your I’m Alive intervals if needed. The first interval can be up to 90 days. When you are back, opening the app counts as a response."
+      "answer": "Open Eonarya before you leave. If your I’m Alive intervals won’t be long enough, reset the protocol and set it up again with longer ones; intervals can’t be changed while the protocol is active. The first interval can be up to 90 days. When you are back, opening the app counts as a response."
     },
     "gk-haber-verilir-mi": {
       "question": "Are Trusted People told?",
@@ -286,7 +286,7 @@
     },
     "hg-kayip-telefon": {
       "question": "I lost my phone. How do I sign it out?",
-      "answer": "Sign in to your account on another phone. In Settings > Güvenlik (Security) > Aktif Oturumlar (Active Sessions), end the session of the old device."
+      "answer": "Sign in to your account on another phone. In Settings > Güvenlik (Security) > Aktif Oturumlar (Active Sessions), tap “Diğer tüm cihazlardan çıkış yap” (Sign out of all other devices). This signs out every device except the phone you are using."
     },
     "hg-bildirim-gelmiyor": {
       "question": "What should I do if I don’t get notifications?",
