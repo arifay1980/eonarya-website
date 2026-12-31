@@ -134,7 +134,7 @@
     },
     "plan-takvim-senkronizasyonu": {
       "question": "How does calendar sync work?",
-      "answer": "With Plus, you can add message and plan dates to Apple Calendar on your iPhone. Sync is one-way: changes you make in the calendar do not change the record in Eonarya. Events you delete manually from Apple Calendar are not recreated automatically. If you choose to sync during setup, eligible events may be added again. For recurring events, the limit from today onward is 30 events for daily, 52 for weekly, 24 for monthly and 12 for yearly recurrence. If the end date or number of repeats allows fewer events, that limit applies."
+      "answer": "With Plus, you can add message and plan dates to Apple Calendar on your iPhone. Sync is one-way: changes you make in the calendar do not change the record in Eonarya. If you turn off only Messages or only Plans, their existing calendar entries stay but are no longer updated. Events you delete manually from Apple Calendar are not recreated automatically. If you choose to sync during setup, eligible events may be added again. For recurring events, the limit from today onward is 30 events for daily, 52 for weekly, 24 for monthly and 12 for yearly recurrence. If the end date or number of repeats allows fewer events, that limit applies."
     },
     "kisi-eklemek": {
       "question": "What does adding a contact do?",
